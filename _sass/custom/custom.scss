@@ -1,4 +1,10 @@
-// Small additions to the Just the Docs defaults.
+// Technical documentation retains the pinned Just the Docs layout.
+@import "research/tokens";
+.site-title { color: $michigan-blue; font-weight: 650; }
+.main-content a { text-underline-offset: 0.15em; }
+.main-content :focus-visible { outline: 3px solid $research-focus; outline-offset: 3px; }
+.main-content mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.original-link { display: inline-block; margin-top: 0.5rem; font-size: 0.875rem; }
 
 // Figures: centered image with a numbered caption underneath.
 .figure {

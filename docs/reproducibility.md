@@ -156,8 +156,8 @@ Full-run validation outcomes and unavailable checks are recorded in the
 ## Website validation
 
 The site uses the existing `_config.yml` and its pinned Just the Docs theme.
-For an optional local preview, install Ruby and Bundler, then create a root
-`Gemfile` with:
+For an optional local preview, install Ruby and Bundler. The root `Gemfile`
+contains:
 
 ```ruby
 source "https://rubygems.org"

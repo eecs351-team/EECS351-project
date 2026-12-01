@@ -1,0 +1,13 @@
+<div class="pipeline-panel">
+  <p class="eyebrow">Face classification workflow</p>
+  <ol class="pipeline" aria-label="Classification pipeline">
+    <li><strong>Input image</strong><span>Native 256 × 256</span></li>
+    <li><strong>Preprocess</strong><span>Grayscale · [0, 1]</span></li>
+    <li><strong>Transform</strong><span>FFT · DCT · DWT</span></li>
+    <li><strong>Describe</strong><span>Spectral feature vector</span></li>
+    <li><strong>Prepare</strong><span>Scale · conditional PCA*</span></li>
+    <li><strong>Classify</strong><span>Training-fold selection</span></li>
+    <li><strong>Evaluate</strong><span>REAL / FAKE predictions</span></li>
+  </ol>
+  <p class="small">* In classifier comparison, feature sets wider than 200 columns use 100 PCA components. The feature-comparison Logistic Regression procedure uses scaling without PCA. The exploratory DSP workflows stop at features and statistics.</p>
+</div>

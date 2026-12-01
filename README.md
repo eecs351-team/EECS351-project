@@ -312,14 +312,19 @@ status. This README is the repository overview and is not a website page.
 
 ```text
 _config.yml              Site settings, theme version, navigation links, footer
-index.md                 Home page and grader cheat sheet
+index.md                 Research overview, headline findings, and course mapping
 pages/                   One Markdown file per website page
   methods/, results/     Section pages; index.md is the section landing page
 docs/experiments/        Current workflow guides; original discussion URLs remain
 docs/architecture.md     Software responsibilities and extension instructions
 docs/figures/            Figures shown on the site
-_includes/               figure.html (numbered figures) and MathJax setup
-_sass/custom/custom.scss Small style additions
+_layouts/research*.html  Shared research presentation layouts
+_includes/research_*.html Navigation, pipeline, and source-driven charts
+_includes/figure.html    Scientific figures; MathJax setup is in head_custom.html
+_sass/research/          Shared Michigan tokens, layout, components, and charts
+assets/js/               Mobile navigation and classifier chart controls
+_data/research.json      Generated presentation data from published CSV/JSON
+scripts/                 Website data synchronization and rendered link checks
 ```
 
 To edit a page, change its Markdown file. To add a page, create a `.md` file in `pages/`
@@ -339,10 +344,11 @@ GitHub Pages converts them to site URLs. Add figures with
 and math with `$$ ... $$`. Code, data, and this README are excluded from the site in
 `_config.yml`.
 
-For an optional local preview, follow the
-[website validation guide](docs/reproducibility.md#website-validation) to create
-a development Gemfile and build with the GitHub Pages bundle. Run
-`bundle exec jekyll serve` and open `http://localhost:4000/EECS351-project/`.
+For an optional local preview, use the included development `Gemfile`, run
+`python scripts/sync_site_data.py --check`, `bundle install`, and
+`bundle exec jekyll serve`. Open `http://localhost:4000/EECS351-project/`.
+The [website maintenance guide](docs/website-maintenance.md) explains content
+ownership, design tokens, chart synchronization, validation, and Pages publication.
 
 ## References
 

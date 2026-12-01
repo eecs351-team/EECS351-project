@@ -1,6 +1,6 @@
 ---
 title: "DSP feature comparison"
-parent: Progress
+parent: Reproducibility
 nav_order: 1
 ---
 

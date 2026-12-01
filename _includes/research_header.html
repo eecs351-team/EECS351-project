@@ -1,0 +1,10 @@
+<header class="research-header">
+  <div class="container header-inner">
+    <a class="research-brand" href="{{ '/' | relative_url }}" aria-label="EECS 351 research overview"><strong>EECS <span>351</span></strong><span>Signal processing &amp; image detection</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="research-navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <nav id="research-navigation" class="research-navigation" aria-label="Primary navigation">
+      {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if page.nav_section == item.section %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+      <a class="repository-link" href="https://github.com/eecs351-team/EECS351-project">GitHub<span class="sr-only"> repository</span></a>
+    </nav>
+  </div>
+</header>

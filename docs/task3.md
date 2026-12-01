@@ -1,6 +1,6 @@
 ---
 title: "Classifier comparison"
-parent: Progress
+parent: Reproducibility
 nav_order: 2
 ---
 

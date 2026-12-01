@@ -1,73 +1,45 @@
 ---
-title: Home
-layout: home
+title: Overview
+layout: research_home
 nav_order: 1
-description: "EECS 351 project: detecting AI-generated face images with Fourier, cosine, and wavelet features."
+nav_section: overview
+description: "AI-Generated Image Detection Using DSP and Machine Learning. A University of Michigan EECS 351 student research project."
 permalink: /
 ---
-
-# AI-Generated Image Detection Using DSP and Machine Learning
-{: .fs-9 }
-
-Can simple, interpretable frequency features tell real photographs from AI-generated images?
-{: .fs-6 .fw-300 }
-
-[Read the method](pages/methods/index.md){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[See the results](pages/results/index.md){: .btn .fs-5 .mb-4 .mb-md-0 }
-
-**University of Michigan · EECS 351 · Fall 2026**<br>
-Ethan Kocheril, Jiayuan Zhu, Zhirui Wang, Ziyi Xie
-
----
-
-## Project overview
-
-AI-generated images can look real to people, but they may still differ from photographs in how
-their brightness changes from pixel to pixel: their **frequency content**. Our question is:
-**can compact, interpretable digital signal processing (DSP) features help tell real images
-from AI-generated ones?** We describe each image with three standard transforms, the Fast
-Fourier Transform (FFT), the Discrete Cosine Transform (DCT), and the Discrete Wavelet Transform
-(DWT), and then test with machine-learning classifiers whether those descriptions are enough to
-detect generated images.
-
-Our main dataset is **140k Real and Fake Faces**: real face photographs and faces made by
-StyleGAN, an image generator.
-
-{% include figure.html src="/docs/figures/faces/face_examples.png" alt="A real and a generated face in grayscale, each next to its Fourier power spectrum" caption="**Figure 1.** A real face (top) and a generated face (bottom), each shown in grayscale next to its Fourier power spectrum. The center of each spectrum is low frequency (smooth, slow changes); the edges are high frequency (fine detail). The two spectra look very similar, so the differences have to be measured, not seen." %}
-
-{: .status }
-**Done:** feature extraction with all three transforms; Logistic Regression and five other
-classifiers on 10,000 training and 2,000 held-out test face images. The best result so far is
-**74% test accuracy** (50% would be guessing).<br>
-**Next:** set aside a final untouched test set, measure how compression and resizing affect
-detection, try a noise-residual feature, and explain which frequencies the model relies on.
-See [Progress](pages/progress.md).
-
-## Grader cheat sheet
-
-Where each course requirement is implemented, so it can be found without reading every page.
-
-<!-- Team: confirm with the instructor how FFT/DCT/DWT count toward the in-class requirement
-     before the final submission. We do not automatically count them as three separate tools. -->
-
-| Requirement | What we use | Where |
-| --- | --- | --- |
-| Basis representations and frequency analysis | 2D Fast Fourier Transform, Discrete Cosine Transform, and Discrete Wavelet Transform features; a Hann window before the Fourier transform to reduce spectral leakage | [Methods](pages/methods/index.md), [Fourier](pages/methods/fft.md), [Cosine](pages/methods/dct.md), [Wavelet](pages/methods/dwt.md) |
-| Linear filtering | Finite impulse response (FIR) low-pass filter and high-pass residual (synthetic demo); noise residual on face images (planned) | [Filtering and sampling](pages/methods/filtering-sampling.md) |
-| Sampling and aliasing | Downsampling by 2 with and without an anti-aliasing filter (synthetic demo); resizing experiment on face images (planned) | [Filtering and sampling](pages/methods/filtering-sampling.md) |
-| Out-of-class technique | Logistic Regression, Support Vector Machines, K-Nearest Neighbors, Naive Bayes, and Decision Tree classifiers | [Classification](pages/classification.md) |
-{: .cheat-sheet }
-
-## On this site
-
-| Page | Contents |
-| --- | --- |
-| [Background](pages/background.md) | Why frequency content may reveal generated images; signal processing vs. machine learning |
-| [Datasets](pages/datasets.md) | The face dataset we focus on, and CIFAKE, used to check the method |
-| [Methods](pages/methods/index.md) | Preprocessing, the three transforms, and the features we extract |
-| [Classification](pages/classification.md) | Classifiers, how we evaluate them, and their accuracy |
-| [Results](pages/results/index.md) | What the frequency analysis shows for real and generated faces |
-| [Progress](pages/progress.md) | What is done and what comes next |
-| [Team](pages/team.md) | Members and contributions |
-| [Reproducibility](pages/reproducibility.md) | How to get the datasets |
-| [References](pages/references.md) | Papers and datasets |
+<div id="ai-generated-image-detection-using-dsp-and-machine-learning" class="legacy-anchor" aria-hidden="true"></div>
+<div id="on-this-site" class="legacy-anchor" aria-hidden="true"></div>
+{% assign research = site.data.research %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">University of Michigan · EECS 351 · Fall 2026</p>
+      <h1>Detecting AI-generated images through signal processing</h1>
+      <p class="lede">Can interpretable frequency-domain features distinguish real photographs from AI-generated images?</p>
+      <p>We investigate what Fourier, cosine, and wavelet representations reveal—and test those observations with conventional machine learning.</p>
+      <div class="actions"><a class="button button-primary" href="{{ '/pages/results/index.html' | relative_url }}">Explore results</a><a class="button button-secondary" href="{{ '/pages/methods/index.html' | relative_url }}">View methodology</a></div>
+    </div>
+    <figure class="hero-figure">
+      <a href="{{ '/docs/figures/faces/real_vs_fake.png' | relative_url }}" aria-label="View original real and generated face examples"><img src="{{ '/docs/figures/faces/real_vs_fake.png' | relative_url }}" width="1440" height="780" alt="Four FFHQ photographs in the top row and four StyleGAN-generated faces in the bottom row" fetchpriority="high"></a>
+      <figcaption><strong>Similar appearance. Different statistical signatures?</strong> REAL photographs above; StyleGAN faces below. Seeded examples from the training shard.</figcaption>
+    </figure>
+  </div>
+</section>
+{% if research %}
+<section class="metric-strip" aria-label="Current experimental scope and headline results"><div class="container">
+  <dl class="metrics"><div><dt>Best observed test accuracy</dt><dd>{{ research.best.accuracy_display }}</dd></div><div><dt>ROC AUC · same configuration</dt><dd>{{ research.best.auc_display }}</dd></div><div><dt>Training / test images</dt><dd>{{ research.totals_display.train }} / {{ research.totals_display.test }}</dd></div><div><dt>Balanced chance baseline</dt><dd>50%</dd></div></dl>
+  <p class="small metric-note">{{ research.best.classifier }} · combined spectral features · StandardScaler + 100-component PCA. Current face test set; generalization to other generators is unestablished.</p>
+</div></section>
+{% endif %}
+<section class="section" id="project-overview"><div class="container split-layout">
+  <div><p class="eyebrow">Research question</p><h2>Measure the image beyond its appearance.</h2><p>A generated face may look convincing while differing from a photograph in the distribution of energy across frequencies, scales, and directions.</p><p>Our contribution is a reproducible comparison of interpretable DSP representations and six conventional classifiers. We investigate the evidence in a defined face dataset, rather than assume a universal generator fingerprint.</p><a href="{{ '/pages/background.html' | relative_url }}">Read the research background</a></div>
+  <div><h3>From coarse bands to richer representations</h3>{% include research_progression.html %}<p class="small">Selected historical test results. The LogisticRegressionCV feature experiment and the PCA/classifier comparison use different training procedures; this is a research progression, not a controlled one-variable ablation. <a href="{{ '/pages/results/index.html#dsp-feature-comparison' | relative_url }}">Read the comparison context.</a></p></div>
+</div></section>
+<section class="section section-tint"><div class="container"><div class="section-intro"><p class="eyebrow">From pixels to evidence</p><h2>An interpretable research pipeline.</h2><p>All image transformations preserve the native input resolution. Feature definitions and model selection are explicit and reproducible.</p></div>{% include research_pipeline.html %}</div></section>
+<section class="section"><div class="container"><p class="eyebrow">What the experiments show</p><h2>Structure matters more than a single frequency band.</h2><div class="findings">
+  <article class="finding"><h3>Wide bands lose useful detail</h3><p>Basic energy ratios provide limited class separation. Keeping finer spectral structure improves Logistic Regression on the current face test set.</p><a href="{{ '/pages/results/index.html#dsp-feature-comparison' | relative_url }}">Compare all feature groups</a></article>
+  <article class="finding"><h3>Boundary handling matters</h3><p>Hann tapering reduces edge-related frequency-axis artifacts. Windowed radial features are evaluated separately from the combined representation.</p><a href="{{ '/pages/results/index.html#hann-window-comparison' | relative_url }}">Inspect the window comparison</a></article>
+  <article class="finding"><h3>A nonlinear boundary performs best</h3><p>RBF SVM has the highest observed test accuracy among the evaluated configurations. The current test set has informed research decisions.</p><a href="{{ '/pages/results/index.html#classifier-comparison' | relative_url }}">Explore classifiers and limitations</a></article>
+</div></div></section>
+<section class="section section-tint"><div class="container"><p class="eyebrow">Experimental scope</p><h2>Two datasets, distinct roles.</h2><div class="dataset-panels"><article class="dataset-panel"><h3>140k Real and Fake Faces</h3><p><strong>256 × 256 · FFHQ / StyleGAN</strong></p><p>Main classification study: balanced training and testing from separate files. The source contains 140,000 images; the reported classification run uses 12,000.</p><a href="{{ '/pages/datasets.html#140k-real-and-fake-faces-main-dataset' | relative_url }}">View face dataset and split</a></article><article class="dataset-panel"><h3>CIFAKE</h3><p><strong>32 × 32 · CIFAR-10 / Stable Diffusion 1.4</strong></p><p>Initial validation of shared DSP extraction. Its image content, resolution, and generator differ from the face experiment.</p><a href="{{ '/pages/datasets.html#cifake-method-check' | relative_url }}">View the method-check dataset</a></article></div></div></section>
+<section class="section"><div class="container split-layout"><div><p class="eyebrow">Selected scientific view</p><h2>The spectrum is a measurement, not a verdict.</h2><p>Real and generated faces have broadly similar Fourier spectra. Class-level summaries and held-out classification quantify differences that are difficult to establish from a single image.</p><a href="{{ '/pages/results/index.html#frequency-domain-observations' | relative_url }}">Read frequency-domain observations</a></div><div>{% include figure.html src="/docs/figures/faces/face_examples.png" width="1500" height="1400" alt="A real and generated face, each with grayscale, Fourier power, and cosine coefficient representations" caption="Training examples from the main face experiment. Similar spectra motivate numerical features rather than visual authenticity judgments." %}</div></div></section>
+<section class="section section-tint" id="grader-cheat-sheet"><div class="container"><p class="eyebrow">Connection to EECS 351</p><h2>Course concepts in the implementation.</h2><div class="resource-grid"><article class="resource"><h3>Representations &amp; frequency</h3><p>FFT, DCT, DWT, and a Hann window connect image statistics to basis representations.</p><a href="{{ '/pages/methods/index.html' | relative_url }}">Transform methods</a></article><article class="resource"><h3>Filtering, sampling &amp; aliasing</h3><p>An implemented synthetic FIR and decimation demonstration. Face resizing and residual studies remain planned.</p><a href="{{ '/pages/methods/filtering-sampling.html' | relative_url }}">Filtering and sampling demonstration</a></article><article class="resource"><h3>Machine learning beyond class</h3><p>Logistic Regression and five additional classifiers evaluate the extracted representations.</p><a href="{{ '/pages/classification.html' | relative_url }}">Model and evaluation details</a></article></div><p class="small">This mapping documents implementation; formal course-requirement coverage remains subject to instructor confirmation.</p></div></section>

@@ -1,0 +1,6 @@
+{% if site.data.research %}
+<div class="bar-chart progression-chart" role="group" aria-label="Selected test accuracy configurations, zero to one hundred percent">
+  <div class="chart-axis" aria-hidden="true"><span>0%</span><span>50% chance</span><span>100%</span></div>
+  {% for row in site.data.research.progression %}<div class="bar-row {{ row.kind }}"><div class="bar-label">{{ row.label }}</div><div class="bar-track"><span class="bar-fill" style="--bar-value: {{ row.value | times: 100 }}%"></span></div><strong class="bar-value">{{ row.display }}</strong></div>{% endfor %}
+</div>
+{% else %}<p>Summary data is unavailable. <a href="{{ '/docs/results/task3_metrics.csv' | relative_url }}">Read the published classifier CSV.</a></p>{% endif %}

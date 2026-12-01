@@ -1,6 +1,6 @@
 ---
 title: References
-nav_order: 10
+nav_exclude: true
 ---
 
 # References

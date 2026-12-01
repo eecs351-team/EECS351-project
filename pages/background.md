@@ -1,6 +1,6 @@
 ---
 title: Background
-nav_order: 2
+nav_exclude: true
 ---
 
 # Background

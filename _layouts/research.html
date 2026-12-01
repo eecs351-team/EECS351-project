@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00274c">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}">
+  {% include head_custom.html %}
+  <script defer src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
+  {% if page.research_charts %}<script defer src="{{ '/assets/js/results.js' | relative_url }}"></script>{% endif %}
+</head>
+<body class="research-site">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% include research_header.html %}
+  <main id="main-content" tabindex="-1">{{ content }}</main>
+  {% include research_footer.html %}
+</body>
+</html>

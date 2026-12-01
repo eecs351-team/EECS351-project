@@ -17,7 +17,7 @@ plugins:
   - jekyll-seo-tag
   - jekyll-include-cache
 
-color_scheme: light
+color_scheme: michigan
 search_enabled: true
 heading_anchors: true
 back_to_top: true
@@ -81,3 +81,4 @@ exclude:
   - Gemfile.lock
   - vendor/
   - node_modules/
+  - scripts/

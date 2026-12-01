@@ -1,6 +1,6 @@
 ---
 title: Progress
-nav_order: 7
+nav_exclude: true
 has_children: true
 ---
 
@@ -21,8 +21,8 @@ What is done, what changed along the way, and what comes next.
 | Dataset: CIFAKE | Done | Used to check the feature extraction on small 32x32 images |
 | Dataset: 140k Real and Fake Faces | Done | Main dataset: 256x256 real and StyleGAN-generated faces |
 | Feature extraction (Task 1) | Done | 11 basic energy-share features from the Fast Fourier, Discrete Cosine, and Discrete Wavelet Transforms |
-| [Logistic Regression (Task 2)](../docs/task2.md) | Done | Basic features by transform (up to 55.5%), finer frequency features (68.2%), Hann window |
-| [Other classifiers (Task 3)](../docs/task3.md) | Done | Support Vector Machines, K-Nearest Neighbors, Naive Bayes, Decision Tree; best 74.2% |
+| [Logistic Regression (Task 2)](../docs/task2.md) | Done | Basic and finer spectral features; Hann window; see canonical Results |
+| [Other classifiers (Task 3)](../docs/task3.md) | Done | Six-classifier comparison; see canonical Results |
 | Final untouched test set | Next | See below |
 | Compression and resizing tests | Next | See below |
 | Noise-residual feature | Next | See below |
@@ -35,8 +35,8 @@ What is done, what changed along the way, and what comes next.
   a check of the method.
 - **Finer features.** Three wide frequency bands per transform turned out to be too coarse. We
   added features that keep the shape of the spectrum (see [Methods](methods/index.md)).
-- **Hann window.** We found that edge effects in the Fourier transform (spectral leakage) were
-  hiding real differences, and added a window before the transform.
+- **Hann window.** We observed edge-related Fourier structure and added a Hann window to reduce
+  boundary leakage. The measured comparison is on the Results page.
 - **Wavelet transform.** The prototype's one-dimensional wavelet decomposition was replaced by a
   true two-dimensional one.
 
@@ -66,6 +66,8 @@ What is done, what changed along the way, and what comes next.
   removed the finest generator traces.
 - All results come from one dataset and one generator (StyleGAN), so they do not show how well
   the method works on other generators.
-- Each test accuracy is uncertain by about ±2 percentage points.
+- Formal uncertainty intervals have not been reported; small score differences need independent evaluation.
 - CIFAKE and the face dataset differ in content, resolution, and generator, so they cannot be
   compared directly.
+
+[Canonical results and limitations](results/index.md) · [Course deliverables](team.md#course-deliverables)

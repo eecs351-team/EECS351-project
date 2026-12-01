@@ -4,8 +4,10 @@ Usage:
 src is a site path starting with "/"; caption accepts Markdown.
 {%- endcomment -%}
 <figure class="figure">
-  <a href="{{ include.src | relative_url }}"><img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy"></a>
+  {% assign figure_size = site.data.research.figure_sizes[include.src] %}
+  <a href="{{ include.src | relative_url }}" aria-label="View full-resolution figure: {{ include.alt | escape }}"><img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async"{% if include.width or figure_size.width %} width="{{ include.width | default: figure_size.width }}"{% endif %}{% if include.height or figure_size.height %} height="{{ include.height | default: figure_size.height }}"{% endif %}></a>
   {%- if include.caption %}
   <figcaption class="caption">{{ include.caption | markdownify | remove: "<p>" | remove: "</p>" }}</figcaption>
   {%- endif %}
+  <a class="original-link" href="{{ include.src | relative_url }}">View full-resolution figure</a>
 </figure>

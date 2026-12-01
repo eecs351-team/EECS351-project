@@ -1,0 +1,20 @@
+{% assign research = site.data.research %}
+{% if research %}
+<div class="interactive-results" data-classifier-chart>
+  <div class="chart-controls">
+    <label>Feature group<select id="feature-select" disabled><option value="band">Basic bands · 11 dimensions</option><option value="radial_hann">Hann radial · 127 dimensions</option><option value="combined" selected>Combined · 1,194 → 100 PCA</option></select></label>
+    <label>Evaluation metric<select id="metric-select" disabled><option value="test_accuracy">Test accuracy</option><option value="roc_auc">ROC AUC</option><option value="f1">F1 score</option><option value="precision">Precision</option><option value="recall">Recall</option></select></label>
+  </div>
+  <p class="chart-status small" aria-live="polite" aria-atomic="true">Combined features · test accuracy · 2,000 test images. The exact results table below is available without JavaScript.</p>
+  <div class="bar-chart" data-chart-bars role="group" aria-label="Classifier test accuracy with combined features">
+    <div class="chart-axis" aria-hidden="true"><span>0%</span><span>50% chance</span><span>100%</span></div>
+    {% assign rows = research.classifiers | where: 'set_key', 'combined' %}
+    {% for row in rows %}<div class="bar-row{% if row.clf_key == research.best.clf_key %} best{% endif %}"><div class="bar-label">{{ row.classifier }}</div><div class="bar-track"><span class="bar-fill" style="--bar-value: {{ row.test_accuracy | times: 100 }}%"></span></div><strong class="bar-value">{{ row.accuracy_display }}</strong></div>{% endfor %}
+  </div>
+  <script type="application/json" id="research-chart-data">{{ research | jsonify }}</script>
+  <noscript><p>Interactive controls require JavaScript. All 18 configurations remain available in the table below and the original CSV.</p></noscript>
+</div>
+<details class="data-details"><summary>Exact results · all 18 configurations</summary>
+<div class="table-scroll" tabindex="0" role="region" aria-label="All classifier results"><table><caption>Published classifier comparison; FAKE is the positive class.</caption><thead><tr><th scope="col">Features</th><th scope="col">Classifier</th><th scope="col">Accuracy</th><th scope="col">AUC</th><th scope="col">F1</th><th scope="col">Inputs</th></tr></thead><tbody>{% for row in research.classifiers %}<tr><th scope="row">{{ row.label }}</th><td>{{ row.classifier }}</td><td>{{ row.accuracy_display }}</td><td>{{ row.auc_display }}</td><td>{{ row.f1_display }}</td><td>{{ row.n_inputs }}</td></tr>{% endfor %}</tbody></table></div>
+</details>
+{% else %}<p>Chart data is unavailable. <a href="{{ '/docs/results/task3_metrics.csv' | relative_url }}">Download the original classifier CSV.</a></p>{% endif %}
