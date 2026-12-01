@@ -1,13 +1,14 @@
 """Fine-grained spectral features for larger images.
 
-Task 1's band ratios sum energy over wide radial bands, which averages away
+The basic band ratios sum energy over wide radial bands, which averages away
 narrow spectral peaks left by generator upsampling. These features keep the
 spectrum's shape instead (Durall et al. 2020; Frank et al. 2020).
 """
 
 import numpy as np
 
-from .dsp_features import dct_transform, extract_features, validate_image
+from .transforms import dct_transform, validate_image
+from .band_features import extract_features
 
 LOG_EPS = 1e-12
 DCT_BLOCK = 8
@@ -16,7 +17,10 @@ GRID_FEATURES = ("fft_high_energy_ratio", "dwt_level1_energy_ratio")
 
 
 def hann_2d(shape: tuple[int, int]) -> np.ndarray:
-    """Separable 2D Hann window, scaled to unit mean power so spectra stay comparable."""
+    """Return an H x W float64 separable Hann window scaled to unit mean power.
+
+    Degenerate dimensions retain NumPy's original zero-power division behavior.
+    """
     window = np.outer(np.hanning(shape[0]), np.hanning(shape[1]))
     return window / np.sqrt(np.mean(window ** 2))
 
@@ -28,6 +32,9 @@ def power_spectrum(image: np.ndarray, window: bool = False) -> np.ndarray:
     like a sharp step and leaks power along the frequency axes (a bright "+" in the
     spectrum). Tapering the edges to zero with a Hann window removes that leakage
     at the cost of slightly wider spectral peaks.
+
+    Accepts H x W grayscale in [0, 1]; returns H x W float64 squared magnitudes
+    using NumPy's unnormalized forward FFT. No per-pixel energy rescaling is used.
     """
     image = validate_image(image)
     signal = image - image.mean()
@@ -69,6 +76,8 @@ def dct_log_blocks(image: np.ndarray, block: int = DCT_BLOCK) -> np.ndarray:
     A 256x256 image gives a 32x32 map (1024 values), ordered low -> high
     frequency along each axis. Averaging keeps the dimension practical for a
     linear classifier while preserving where in the spectrum energy sits.
+    Input is float64 grayscale in [0, 1]; output is a float64 vector in row-major
+    block order. Magnitudes use a 1e-12 floor before log10; DC is retained.
     """
     image = validate_image(image)
     height, width = image.shape
@@ -79,7 +88,7 @@ def dct_log_blocks(image: np.ndarray, block: int = DCT_BLOCK) -> np.ndarray:
 
 
 def grid_features(image: np.ndarray, grid: int = GRID) -> np.ndarray:
-    """Task 1 high-frequency features computed on each tile of a grid x grid split.
+    """Basic high-frequency features computed on each tile of a grid x grid split.
 
     Faces are aligned, so each tile covers roughly the same content (background,
     hair, skin, eyes) in every image. Order: tile row, tile column, feature.

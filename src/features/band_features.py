@@ -1,12 +1,9 @@
-"""Label-independent transforms and a fixed, compact feature schema."""
+"""The original ordered eleven non-DC energy, concentration, and wavelet ratios."""
 
 import numpy as np
-import pywt
-from scipy.fft import dctn
 
-WAVELET = "db4"
-DWT_LEVEL = 2
-DWT_MODE = "symmetric"
+from .transforms import validate_image, fft_transform, dct_transform, dwt_transform
+
 ENERGY_EPS = 1e-24
 FEATURE_COLUMNS = (
     "fft_low_energy_ratio", "fft_mid_energy_ratio", "fft_high_energy_ratio",
@@ -16,42 +13,17 @@ FEATURE_COLUMNS = (
 )
 
 
-def validate_image(image: np.ndarray) -> np.ndarray:
-    """Require a finite 2D grayscale signal in [0, 1]; never resize it."""
-    image = np.asarray(image, dtype=np.float64)
-    if image.ndim != 2 or min(image.shape) < 2:
-        raise ValueError("Expected a 2D grayscale image with both dimensions >= 2.")
-    if not np.isfinite(image).all() or image.min() < 0 or image.max() > 1:
-        raise ValueError("Image must contain finite values in [0, 1].")
-    return image
-
-
-def fft_transform(image: np.ndarray) -> np.ndarray:
-    return np.fft.fftshift(np.fft.fft2(validate_image(image)))
-
-
-def dct_transform(image: np.ndarray) -> np.ndarray:
-    return dctn(validate_image(image), type=2, norm="ortho")
-
-
-def dwt_transform(image: np.ndarray) -> list:
-    image = validate_image(image)
-    maximum = pywt.dwtn_max_level(image.shape, WAVELET)
-    if DWT_LEVEL > maximum:
-        raise ValueError(
-            f"{WAVELET} level {DWT_LEVEL} requires larger input; "
-            f"shape {image.shape} supports at most level {maximum}."
-        )
-    return pywt.wavedec2(image, WAVELET, mode=DWT_MODE, level=DWT_LEVEL)
-
-
 def _ratios(energies: np.ndarray) -> np.ndarray:
     total = float(np.sum(energies))
     return energies / total if total > ENERGY_EPS else np.zeros_like(energies)
 
-
 def extract_features(image: np.ndarray) -> dict[str, float]:
-    """Extract 11 fixed features; energy <= 1e-24 yields zero ratios."""
+    """Map an H x W grayscale signal in [0, 1] to eleven ordered Python floats.
+
+    Computation uses float64. FFT/DCT DC and the DWT approximation are excluded
+    from energy denominators. Total energy <= 1e-24 yields zero ratios and
+    concentration. FEATURE_COLUMNS fixes the dictionary/CSV column order.
+    """
     image = validate_image(image)
     height, width = image.shape
 

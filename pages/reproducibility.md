@@ -48,3 +48,10 @@ Download CIFAKE from
 
 All code is in the [GitHub repository](https://github.com/eecs351-team/EECS351-project). The
 pages below give more technical detail for the first experiments.
+
+## Running the experiments
+
+See [installation, all four commands, outputs and tests](../docs/reproducibility.md),
+[software architecture](../docs/architecture.md), and the
+[migration and validation report](../docs/refactoring-report.md).
+The original technical page URLs and published results remain available.

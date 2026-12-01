@@ -15,11 +15,11 @@ import numpy as np
 from PIL import Image
 import pywt
 
-from src.dataset import preprocess_image
-from src.dsp_features import (FEATURE_COLUMNS, extract_features, fft_transform,
-                              dct_transform, dwt_transform)
-from src.rajuface import CSV_COLUMNS, run
-from src.rajuface_dataset import buffered_samples, iter_balanced, open_stream
+from src.data.preprocessing import preprocess_image
+from src.features.band_features import FEATURE_COLUMNS, extract_features
+from src.features.transforms import fft_transform, dct_transform, dwt_transform
+from src.experiments.rajuface_analysis import CSV_COLUMNS, run
+from src.data.rajuface_stream import buffered_samples, iter_balanced, open_stream
 
 SCHEMA = Features({"image": HFImage(decode=False), "label": ClassLabel(names=["real", "fake"]),
                    "generator": ClassLabel(names=["Real", "StyleGAN"])})
@@ -184,7 +184,7 @@ class ExportTests(unittest.TestCase):
     def test_small_synthetic_run_csv_figures_summary_metadata_and_overwrite_guard(self):
         with TemporaryDirectory() as temporary:
             output = Path(temporary) / "synthetic"
-            with patch("src.rajuface.open_stream", return_value=(make_stream(), SOURCE)):
+            with patch("src.experiments.rajuface_analysis.open_stream", return_value=(make_stream(), SOURCE)):
                 metadata = run(output, per_class=3, buffer_size=8, max_scan=40)
             self.assertEqual(metadata["counts"]["processed"], {"REAL": 3, "FAKE": 3})
             with (output / "features/test_features.csv").open(newline="") as handle:
@@ -217,7 +217,7 @@ class ExportTests(unittest.TestCase):
     def test_failed_stream_and_bad_split_publish_nothing(self):
         with TemporaryDirectory() as temporary:
             output = Path(temporary) / "incomplete"
-            with patch("src.rajuface.open_stream", return_value=(make_rows(2), SOURCE)):
+            with patch("src.experiments.rajuface_analysis.open_stream", return_value=(make_rows(2), SOURCE)):
                 with self.assertRaisesRegex(ValueError, "actual counts"):
                     run(output, per_class=2, buffer_size=2, max_scan=4)
             self.assertFalse(output.exists())

@@ -1,10 +1,12 @@
 ---
-title: "Task 3: Other classifiers"
+title: "Classifier comparison"
 parent: Progress
 nav_order: 2
 ---
 
-# Task 3: Other Classification Methods
+<a id="task-3-other-classification-methods"></a>
+
+# Classifier Comparison
 
 Ethan Kocheril, Jiayuan Zhu, Zhirui Wang, Ziyi Xie
 
@@ -49,7 +51,7 @@ AUC = area under the receiver operating characteristic curve (0.5 = chance,
 
 ```bash
 # Task 2 must have run first; it saves features/{train,test}_features.npz
-.venv/bin/python -m src.task3 --features-dir outputs/faces_hann/features --output-dir outputs/task3
+.venv/bin/python -m src.experiments.classifier_comparison --features-dir outputs/faces_hann/features --output-dir outputs/task3
 ```
 
 About 7 minutes on an 8-core laptop, most of it the RBF SVM search.
@@ -115,3 +117,5 @@ The best model, RBF SVM on the combined set, reaches **0.742 test accuracy and
 - **One dataset and one generator.** These results do not show how the
   classifiers generalize to other generators or to further compression or
   resizing.
+
+Current commands and package locations: [classifier comparison workflow](experiments/classifier_comparison.md). This technical discussion keeps its original published URL.

@@ -13,7 +13,8 @@ import numpy as np
 from PIL import Image, UnidentifiedImageError
 import pyarrow.parquet as pq
 
-from .dataset import LABELS
+from ..config import LABELS
+from .preprocessing import to_grayscale
 
 IMAGE_SIZE = (256, 256)
 
@@ -39,7 +40,7 @@ def decode_face(data: bytes, recompress_quality: int | None = None
         with Image.open(buffer) as image:
             table_sum = int(sum(image.quantization[0]))
             rgb = image.convert("RGB")
-    return np.asarray(rgb.convert("L"), dtype=np.float64) / 255.0, table_sum
+    return to_grayscale(rgb), table_sum
 
 
 def iter_faces(shard: Path, split: str, per_class: int, seed: int, report: dict,
@@ -77,3 +78,19 @@ def iter_faces(shard: Path, split: str, per_class: int, seed: int, report: dict,
             yield record, label, image, table_sum
         if counts["processed"] < per_class:
             raise ValueError(f"{shard.name}/{name}: only {counts['processed']} valid images")
+
+
+def load_rgb_examples(shard: Path, split: str, per_class: int, seed: int) -> dict:
+    """Select the original plot's RGB examples, preserving row shuffle and decode errors."""
+    table = pq.read_table(shard, columns=["image", "label"])
+    labels = table.column("label").to_numpy()
+    images = table.column("image")
+    examples = {}
+    for name, label in LABELS.items():
+        rows = np.flatnonzero(labels == label).tolist()
+        random.Random(f"{seed}:{split}:{name}").shuffle(rows)
+        examples[label] = []
+        for index in rows[:per_class]:
+            with Image.open(BytesIO(images[index].as_py()["bytes"])) as image:
+                examples[label].append(np.asarray(image.convert("RGB")))
+    return examples

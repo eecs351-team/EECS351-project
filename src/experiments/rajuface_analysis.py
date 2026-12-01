@@ -2,18 +2,21 @@
 
 import argparse
 import csv
-from importlib.metadata import version
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from .analysis import plot_distributions, plot_transforms, summarize_training
-from .dataset import LABELS
-from .dsp_features import FEATURE_COLUMNS, DWT_LEVEL, DWT_MODE, WAVELET, extract_features
-from .rajuface_dataset import DATASET_ID, iter_balanced, open_stream
-from .task1 import positive_int
+from ..config import LABELS
+from ..data.rajuface_stream import DATASET_ID, iter_balanced, open_stream
+from ..features.registry import FEATURE_COLUMNS
+from ..features.transforms import DWT_LEVEL, DWT_MODE, WAVELET
+from ..features.band_features import extract_features
+from ..evaluation.statistics import summarize_training
+from ..visualization.transforms import plot_transforms
+from ..visualization.distributions import plot_distributions
+from ..utils.cli import positive_sample_count as positive_int
+from ..utils.io import dependency_versions, save_metadata
 
 CSV_COLUMNS = ("dataset_id", "split", "sample_id", "label", "generator", *FEATURE_COLUMNS)
 
@@ -80,10 +83,9 @@ def run(output_dir: Path, per_class: int = 10, seed: int = 42, *,
             "summary": "exploratory selected split; sample std ddof=1, singleton std=0; no tuning",
             "representatives": {str(label): value[0] for label, value in representatives.items()},
             "classification": {"status": "skipped", "reason": "No trained CIFAKE classifier or saved model preprocessing exists in this repository."},
-            "versions": {name: version(name) for name in
-                         ("numpy", "scipy", "PyWavelets", "matplotlib", "Pillow", "datasets")},
+            "versions": dependency_versions(('numpy', 'scipy', 'PyWavelets', 'matplotlib', 'Pillow', 'datasets')),
         }
-        (stage / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+        save_metadata(stage / "metadata.json", metadata)
         stage.rename(output_dir)
     print(f"Saved {report['processed']} native 256x256 images, CSVs, two figures, metadata to {output_dir}")
     print("Classifier evaluation skipped: no trained CIFAKE classifier/configuration found.")

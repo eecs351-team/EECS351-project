@@ -6,7 +6,8 @@ import warnings
 
 from PIL import Image
 
-from .dataset import LABELS, preprocess_image
+from ..config import LABELS
+from .preprocessing import preprocess_image
 
 DATASET_ID = "RajuFace/140k-Real-and-Fake-Faces"
 EXPECTED_SHAPE = (256, 256)

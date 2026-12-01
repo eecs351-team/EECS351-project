@@ -17,7 +17,7 @@ metadata and never enter the numerical feature extractor.
 ## Reproduce
 
 Run the small demo first and proceed only if it succeeds. Use the Python and
-virtual environment setup in the [installation instructions](../pages/reproducibility.md#installation), including
+virtual environment setup in the [installation instructions](reproducibility.md#installation), including
 the `datasets` dependency in `requirements.txt`.
 The commands below pin the dataset commit used for the reported measurements:
 
@@ -26,10 +26,10 @@ The commands below pin the dataset commit used for the reported measurements:
 $env:HF_HOME = Join-Path (Get-Location) '.cache/huggingface'
 
 # Quick demo: 10 REAL + 10 FAKE, native resolution
-.venv/Scripts/python.exe -m src.rajuface --per-class 10 --seed 42 --revision 1f99c8e831601e3a300dd3de670df23384a9be6c --output-dir outputs/rajuface/demo
+.venv/Scripts/python.exe -m src.experiments.rajuface_analysis --per-class 10 --seed 42 --revision 1f99c8e831601e3a300dd3de670df23384a9be6c --output-dir outputs/rajuface/demo
 
 # After the demo passes: 200 REAL + 200 FAKE
-.venv/Scripts/python.exe -m src.rajuface --per-class 200 --seed 42 --revision 1f99c8e831601e3a300dd3de670df23384a9be6c --output-dir outputs/rajuface/initial
+.venv/Scripts/python.exe -m src.experiments.rajuface_analysis --per-class 200 --seed 42 --revision 1f99c8e831601e3a300dd3de670df23384a9be6c --output-dir outputs/rajuface/initial
 
 # Offline checks for both datasets
 .venv/Scripts/python.exe -m unittest discover -s tests -v
@@ -146,3 +146,5 @@ original experiment outputs remain unchanged in `outputs/rajuface/initial/`.
 - [Dataset schema, commit, settings, and counts](results/rajuface_metadata.json).
 
 Return to the [project overview](../index.md).
+
+Current commands and package locations: [rajuface analysis workflow](experiments/rajuface_analysis.md). This technical discussion keeps its original published URL.

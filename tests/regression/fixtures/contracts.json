@@ -1,0 +1,2781 @@
+{
+  "commit": "37c0d02ab6c86ff50709ca88b750e135f4d3ed2c",
+  "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "PyWavelets": "1.10.0",
+    "matplotlib": "3.11.2",
+    "Pillow": "12.3.0",
+    "datasets": "4.8.5",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "huggingface-hub": "1.33.0"
+  },
+  "protected_sha256": {
+    "0000-10-real-dct.png": "1580fb77aa0e9b02ca154dc7d354c1b75e0a0398b7dfd4a3f01d4c3b1dc4fe91",
+    "0000-10-real-dwt.png": "df50ff7bc741b3948f48844e3e9e117b88752ea729298cc414c916f2a7030cea",
+    "1000-10-fake-dwt.png": "324699cb3827b84b15192bb3d1fe3cfd26f23f33f3f971598654652f35410ee7",
+    "docs/EECS351_Finalized.pdf": "82e7f2122adbb304b2c11537bf436f071376cb46c6eef5f44ae0f2564e79dffd",
+    "docs/EECS351_ProjectRequirements.pdf": "354cc188b6ce68ffb2095c647066c894a71cab25bcdb0f8859f29cdfe47ed0a6",
+    "docs/figures/faces/band_features.png": "2509b4c5f260fbd7dd76251d6dfd70633b263e643027aea2b3025901df75d219",
+    "docs/figures/faces/classification.png": "67794f41878c9708e4ed17a927dc53382326f29169751c1d5001a203018278bf",
+    "docs/figures/faces/classification_basic.png": "0c9bad460d1cc545d776148a35fadac40817492f0ffadd1cefac947b5243549d",
+    "docs/figures/faces/face_examples.png": "3846fae8a8bb009393c4b63fa950f51141ddcff615eb71dac2eece6586b32701",
+    "docs/figures/faces/grid_effects.png": "d14af539e0d4cba9e51e8649eee32b136ab826ac219e9ac9ccde1b3f1c6e5890",
+    "docs/figures/faces/mean_spectra.png": "49bd7e510d38ce6d4f8f86e7ed147dec5d6e1b340abedd97eaea60b572822b86",
+    "docs/figures/faces/mean_spectra_hann.png": "0c7fab9dcc80e108733470f7e3dd1b458d787b74a334011668cbf5f980448a01",
+    "docs/figures/faces/radial_spectrum.png": "d679b264b9b3980a00d52e657a9a4323756370e928207ef70689b8cf3c2a9dae",
+    "docs/figures/faces/real_vs_fake.png": "45cf8e0d304f1a2d7ee74ca8739e546f05acf06955fc5bdff812ac367cd5b007",
+    "docs/figures/filtering_sampling.png": "ae3547f1c853eb393c41bbc4af8b5a34227c9e88f6226544d964e7f02ff4958d",
+    "docs/figures/rajuface_distributions.png": "25745b3ca8110c0c9358f723ece53f28d76d66fb23e745105b7e0a5abc1894aa",
+    "docs/figures/rajuface_transforms.png": "9368c129b5eba03c1da702bcad6e9c5a2cc55c456b06cf91be36edbc69d9abfa",
+    "docs/figures/task3/classifiers.png": "d47254a862849c2041ecdd0979f17cc7985097d98752f385e13dbb83d0f6ff16",
+    "docs/figures/train_distributions.png": "99f5966fa29a1674b5b48284e7bd67f9f197f6b2948fa872a07dd7793ff741d4",
+    "docs/figures/transforms.png": "db3d1e2bbaf2a4e3edce2a81da8aeb98d46648dc3336954b510f2d208cd86b78",
+    "docs/results/faces_metadata.json": "4e5b676155758221e84134a18ca3fc2f84863a1bdd5c50074ecd4323abaf7633",
+    "docs/results/faces_metrics.csv": "46b8a4b0a956eb1ba4b1ebba36293924001b58128eb1ae46cc3d24df4c080502",
+    "docs/results/metadata.json": "28b72696c0cd109a9ae8ecf8bee087f8d0f7683fb1049f76991699c779253849",
+    "docs/results/rajuface_metadata.json": "477a068e73bba9e68628ca0d9d8e9f599ac98373974b5afe8cf1aec1eced84aa",
+    "docs/results/rajuface_test_summary.csv": "7cfc107e208c19b7968e7ea092b38bf3d2df37e906963868d303109a4a817884",
+    "docs/results/task3_metadata.json": "abf67c3f18ecc5f7a761280f334201e9f6ee5fdc1b5d2e2eb061b360343c0b2a",
+    "docs/results/task3_metrics.csv": "defecd7873fdcfacbc6c65c5ca67b0b3ec45c2fd56175244237283da182984ec",
+    "docs/results/train_summary.csv": "8673ddf10a87311d151b664b34f949fa2bb76090565d18613940e3cb554a1db8",
+    "finalization-task-1.png": "7d304dd9b64b0bd5e67c015b53d7ff8185ae317c8bbff273958668ede3658886"
+  },
+  "cli_arguments": {
+    "src.task1": [
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--data-dir')], keywords=[keyword(arg='type', value=Name(id='Path', ctx=Load())), keyword(arg='default', value=Call(func=Name(id='Path', ctx=Load()), args=[Constant(value='datasets/CIFAKE')], keywords=[]))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--output-dir')], keywords=[keyword(arg='type', value=Name(id='Path', ctx=Load())), keyword(arg='default', value=Call(func=Name(id='Path', ctx=Load()), args=[IfExp(test=Name(id='demo', ctx=Load()), body=Constant(value='outputs/demo'), orelse=Constant(value='outputs'))], keywords=[]))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--train-per-class')], keywords=[keyword(arg='type', value=Name(id='positive_int', ctx=Load())), keyword(arg='default', value=IfExp(test=Name(id='demo', ctx=Load()), body=Constant(value=5), orelse=Constant(value=1000)))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--test-per-class')], keywords=[keyword(arg='type', value=Name(id='positive_int', ctx=Load())), keyword(arg='default', value=IfExp(test=Name(id='demo', ctx=Load()), body=Constant(value=2), orelse=Constant(value=200)))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--seed')], keywords=[keyword(arg='type', value=Name(id='int', ctx=Load())), keyword(arg='default', value=Constant(value=42))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--all')], keywords=[keyword(arg='action', value=Constant(value='store_true')), keyword(arg='help', value=Constant(value='Process every image; require balanced classes'))])"
+    ],
+    "src.rajuface": [
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--dataset-id')], keywords=[keyword(arg='default', value=Name(id='DATASET_ID', ctx=Load()))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--split')], keywords=[keyword(arg='default', value=Constant(value='test'))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--revision')], keywords=[keyword(arg='default', value=Constant(value='main')), keyword(arg='help', value=Constant(value='Hub revision; resolved commit is recorded'))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--per-class')], keywords=[keyword(arg='type', value=Name(id='positive_int', ctx=Load())), keyword(arg='default', value=Constant(value=10))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--seed')], keywords=[keyword(arg='type', value=Name(id='int', ctx=Load())), keyword(arg='default', value=Constant(value=42))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--buffer-size')], keywords=[keyword(arg='type', value=Name(id='positive_int', ctx=Load())), keyword(arg='default', value=Constant(value=128))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--max-scan')], keywords=[keyword(arg='type', value=Name(id='positive_int', ctx=Load())), keyword(arg='default', value=Constant(value=10000)), keyword(arg='help', value=Constant(value='Maximum source rows fetched; limits scanning of class-ordered streams'))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--cache-dir')], keywords=[keyword(arg='type', value=Name(id='Path', ctx=Load())), keyword(arg='default', value=Call(func=Name(id='Path', ctx=Load()), args=[Constant(value='.cache/huggingface')], keywords=[]))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--output-dir')], keywords=[keyword(arg='type', value=Name(id='Path', ctx=Load())), keyword(arg='default', value=Call(func=Name(id='Path', ctx=Load()), args=[Constant(value='outputs/rajuface/demo')], keywords=[]))])"
+    ],
+    "src.task2": [
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--train-file')], keywords=[keyword(arg='type', value=Name(id='Path', ctx=Load())), keyword(arg='default', value=Call(func=Name(id='Path', ctx=Load()), args=[Constant(value='datasets/140k/validation-00000-of-00002.parquet')], keywords=[]))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--test-file')], keywords=[keyword(arg='type', value=Name(id='Path', ctx=Load())), keyword(arg='default', value=Call(func=Name(id='Path', ctx=Load()), args=[Constant(value='datasets/140k/test-00000-of-00002.parquet')], keywords=[]))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--output-dir')], keywords=[keyword(arg='type', value=Name(id='Path', ctx=Load())), keyword(arg='default', value=Call(func=Name(id='Path', ctx=Load()), args=[Constant(value='outputs/faces')], keywords=[]))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--train-per-class')], keywords=[keyword(arg='type', value=Name(id='positive_int', ctx=Load())), keyword(arg='default', value=Constant(value=2500))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--test-per-class')], keywords=[keyword(arg='type', value=Name(id='positive_int', ctx=Load())), keyword(arg='default', value=Constant(value=1000))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--seed')], keywords=[keyword(arg='type', value=Name(id='int', ctx=Load())), keyword(arg='default', value=Constant(value=42))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--recompress-quality')], keywords=[keyword(arg='type', value=Name(id='positive_int', ctx=Load())), keyword(arg='default', value=Constant(value=None)), keyword(arg='help', value=Constant(value='Re-encode every image as JPEG at this quality (compression control)'))])"
+    ],
+    "src.task3": [
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--features-dir')], keywords=[keyword(arg='type', value=Name(id='Path', ctx=Load())), keyword(arg='default', value=Call(func=Name(id='Path', ctx=Load()), args=[Constant(value='outputs/faces/features')], keywords=[])), keyword(arg='help', value=Constant(value='Directory with train_features.npz and test_features.npz'))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--output-dir')], keywords=[keyword(arg='type', value=Name(id='Path', ctx=Load())), keyword(arg='default', value=Call(func=Name(id='Path', ctx=Load()), args=[Constant(value='outputs/task3')], keywords=[]))])",
+      "Call(func=Attribute(value=Name(id='parser', ctx=Load()), attr='add_argument', ctx=Load()), args=[Constant(value='--seed')], keywords=[keyword(arg='type', value=Name(id='int', ctx=Load())), keyword(arg='default', value=Constant(value=42))])"
+    ]
+  },
+  "feature_columns": [
+    "fft_low_energy_ratio",
+    "fft_mid_energy_ratio",
+    "fft_high_energy_ratio",
+    "dct_low_energy_ratio",
+    "dct_high_energy_ratio",
+    "dct_ac_concentration",
+    "dwt_horizontal_energy_ratio",
+    "dwt_vertical_energy_ratio",
+    "dwt_diagonal_energy_ratio",
+    "dwt_level1_energy_ratio",
+    "dwt_level2_energy_ratio"
+  ],
+  "eval_groups": [
+    [
+      "fft",
+      "FFT band ratios (3)",
+      "basic"
+    ],
+    [
+      "dct",
+      "DCT band ratios (3)",
+      "basic"
+    ],
+    [
+      "dwt",
+      "DWT band ratios (5)",
+      "basic"
+    ],
+    [
+      "band",
+      "All 11 band ratios",
+      "basic"
+    ],
+    [
+      "radial",
+      "Radial FFT spectrum (127)",
+      "extended"
+    ],
+    [
+      "dct_blocks",
+      "log-DCT blocks (1024)",
+      "extended"
+    ],
+    [
+      "grid",
+      "Tile high-freq (32)",
+      "extended"
+    ],
+    [
+      "combined",
+      "Combined spectral (1194)",
+      "extended"
+    ],
+    [
+      "radial_hann",
+      "Radial FFT, Hann window (127)",
+      "diagnostic"
+    ],
+    [
+      "radial_shape",
+      "Radial shape only, Hann (127)",
+      "diagnostic"
+    ],
+    [
+      "radial_level",
+      "Radial level only, Hann (1)",
+      "diagnostic"
+    ],
+    [
+      "jpeg",
+      "JPEG table only (control)",
+      "control"
+    ]
+  ],
+  "grid_columns": [
+    "tile_r0_c0_fft_high_energy_ratio",
+    "tile_r0_c0_dwt_level1_energy_ratio",
+    "tile_r0_c1_fft_high_energy_ratio",
+    "tile_r0_c1_dwt_level1_energy_ratio",
+    "tile_r0_c2_fft_high_energy_ratio",
+    "tile_r0_c2_dwt_level1_energy_ratio",
+    "tile_r0_c3_fft_high_energy_ratio",
+    "tile_r0_c3_dwt_level1_energy_ratio",
+    "tile_r1_c0_fft_high_energy_ratio",
+    "tile_r1_c0_dwt_level1_energy_ratio",
+    "tile_r1_c1_fft_high_energy_ratio",
+    "tile_r1_c1_dwt_level1_energy_ratio",
+    "tile_r1_c2_fft_high_energy_ratio",
+    "tile_r1_c2_dwt_level1_energy_ratio",
+    "tile_r1_c3_fft_high_energy_ratio",
+    "tile_r1_c3_dwt_level1_energy_ratio",
+    "tile_r2_c0_fft_high_energy_ratio",
+    "tile_r2_c0_dwt_level1_energy_ratio",
+    "tile_r2_c1_fft_high_energy_ratio",
+    "tile_r2_c1_dwt_level1_energy_ratio",
+    "tile_r2_c2_fft_high_energy_ratio",
+    "tile_r2_c2_dwt_level1_energy_ratio",
+    "tile_r2_c3_fft_high_energy_ratio",
+    "tile_r2_c3_dwt_level1_energy_ratio",
+    "tile_r3_c0_fft_high_energy_ratio",
+    "tile_r3_c0_dwt_level1_energy_ratio",
+    "tile_r3_c1_fft_high_energy_ratio",
+    "tile_r3_c1_dwt_level1_energy_ratio",
+    "tile_r3_c2_fft_high_energy_ratio",
+    "tile_r3_c2_dwt_level1_energy_ratio",
+    "tile_r3_c3_fft_high_energy_ratio",
+    "tile_r3_c3_dwt_level1_energy_ratio"
+  ],
+  "searches": {
+    "lr": {
+      "11": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "LogisticRegression",
+            {
+              "C": "1.0",
+              "class_weight": "None",
+              "dual": "False",
+              "fit_intercept": "True",
+              "intercept_scaling": "1",
+              "l1_ratio": "0.0",
+              "max_iter": "5000",
+              "n_jobs": "None",
+              "penalty": "'deprecated'",
+              "random_state": "None",
+              "solver": "'lbfgs'",
+              "tol": "0.0001",
+              "verbose": "0",
+              "warm_start": "False"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "200": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "LogisticRegression",
+            {
+              "C": "1.0",
+              "class_weight": "None",
+              "dual": "False",
+              "fit_intercept": "True",
+              "intercept_scaling": "1",
+              "l1_ratio": "0.0",
+              "max_iter": "5000",
+              "n_jobs": "None",
+              "penalty": "'deprecated'",
+              "random_state": "None",
+              "solver": "'lbfgs'",
+              "tol": "0.0001",
+              "verbose": "0",
+              "warm_start": "False"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "201": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "LogisticRegression",
+            {
+              "C": "1.0",
+              "class_weight": "None",
+              "dual": "False",
+              "fit_intercept": "True",
+              "intercept_scaling": "1",
+              "l1_ratio": "0.0",
+              "max_iter": "5000",
+              "n_jobs": "None",
+              "penalty": "'deprecated'",
+              "random_state": "None",
+              "solver": "'lbfgs'",
+              "tol": "0.0001",
+              "verbose": "0",
+              "warm_start": "False"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "1194": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "LogisticRegression",
+            {
+              "C": "1.0",
+              "class_weight": "None",
+              "dual": "False",
+              "fit_intercept": "True",
+              "intercept_scaling": "1",
+              "l1_ratio": "0.0",
+              "max_iter": "5000",
+              "n_jobs": "None",
+              "penalty": "'deprecated'",
+              "random_state": "None",
+              "solver": "'lbfgs'",
+              "tol": "0.0001",
+              "verbose": "0",
+              "warm_start": "False"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      }
+    },
+    "svm_linear": {
+      "11": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "LinearSVC",
+            {
+              "C": "1.0",
+              "class_weight": "None",
+              "dual": "'auto'",
+              "fit_intercept": "True",
+              "intercept_scaling": "1",
+              "loss": "'squared_hinge'",
+              "max_iter": "20000",
+              "multi_class": "'ovr'",
+              "penalty": "'l2'",
+              "random_state": "42",
+              "tol": "0.0001",
+              "verbose": "0"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "200": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "LinearSVC",
+            {
+              "C": "1.0",
+              "class_weight": "None",
+              "dual": "'auto'",
+              "fit_intercept": "True",
+              "intercept_scaling": "1",
+              "loss": "'squared_hinge'",
+              "max_iter": "20000",
+              "multi_class": "'ovr'",
+              "penalty": "'l2'",
+              "random_state": "42",
+              "tol": "0.0001",
+              "verbose": "0"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "201": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "LinearSVC",
+            {
+              "C": "1.0",
+              "class_weight": "None",
+              "dual": "'auto'",
+              "fit_intercept": "True",
+              "intercept_scaling": "1",
+              "loss": "'squared_hinge'",
+              "max_iter": "20000",
+              "multi_class": "'ovr'",
+              "penalty": "'l2'",
+              "random_state": "42",
+              "tol": "0.0001",
+              "verbose": "0"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "1194": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "LinearSVC",
+            {
+              "C": "1.0",
+              "class_weight": "None",
+              "dual": "'auto'",
+              "fit_intercept": "True",
+              "intercept_scaling": "1",
+              "loss": "'squared_hinge'",
+              "max_iter": "20000",
+              "multi_class": "'ovr'",
+              "penalty": "'l2'",
+              "random_state": "42",
+              "tol": "0.0001",
+              "verbose": "0"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      }
+    },
+    "svm_rbf": {
+      "11": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "SVC",
+            {
+              "C": "1.0",
+              "break_ties": "False",
+              "cache_size": "200",
+              "class_weight": "None",
+              "coef0": "0.0",
+              "decision_function_shape": "'ovr'",
+              "degree": "3",
+              "gamma": "'scale'",
+              "kernel": "'rbf'",
+              "max_iter": "-1",
+              "probability": "'deprecated'",
+              "random_state": "None",
+              "shrinking": "True",
+              "tol": "0.001",
+              "verbose": "False"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ],
+          "clf__gamma": [
+            0.0009090909090909091,
+            0.009090909090909092,
+            0.09090909090909091,
+            0.9090909090909091
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "200": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "SVC",
+            {
+              "C": "1.0",
+              "break_ties": "False",
+              "cache_size": "200",
+              "class_weight": "None",
+              "coef0": "0.0",
+              "decision_function_shape": "'ovr'",
+              "degree": "3",
+              "gamma": "'scale'",
+              "kernel": "'rbf'",
+              "max_iter": "-1",
+              "probability": "'deprecated'",
+              "random_state": "None",
+              "shrinking": "True",
+              "tol": "0.001",
+              "verbose": "False"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ],
+          "clf__gamma": [
+            5e-05,
+            0.0005,
+            0.005,
+            0.05
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "201": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "SVC",
+            {
+              "C": "1.0",
+              "break_ties": "False",
+              "cache_size": "200",
+              "class_weight": "None",
+              "coef0": "0.0",
+              "decision_function_shape": "'ovr'",
+              "degree": "3",
+              "gamma": "'scale'",
+              "kernel": "'rbf'",
+              "max_iter": "-1",
+              "probability": "'deprecated'",
+              "random_state": "None",
+              "shrinking": "True",
+              "tol": "0.001",
+              "verbose": "False"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ],
+          "clf__gamma": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "1194": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "SVC",
+            {
+              "C": "1.0",
+              "break_ties": "False",
+              "cache_size": "200",
+              "class_weight": "None",
+              "coef0": "0.0",
+              "decision_function_shape": "'ovr'",
+              "degree": "3",
+              "gamma": "'scale'",
+              "kernel": "'rbf'",
+              "max_iter": "-1",
+              "probability": "'deprecated'",
+              "random_state": "None",
+              "shrinking": "True",
+              "tol": "0.001",
+              "verbose": "False"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__C": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ],
+          "clf__gamma": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      }
+    },
+    "knn": {
+      "11": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "KNeighborsClassifier",
+            {
+              "algorithm": "'auto'",
+              "leaf_size": "30",
+              "metric": "'minkowski'",
+              "metric_params": "None",
+              "n_jobs": "None",
+              "n_neighbors": "5",
+              "p": "2",
+              "weights": "'uniform'"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__n_neighbors": [
+            5,
+            15,
+            45,
+            135
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "200": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "KNeighborsClassifier",
+            {
+              "algorithm": "'auto'",
+              "leaf_size": "30",
+              "metric": "'minkowski'",
+              "metric_params": "None",
+              "n_jobs": "None",
+              "n_neighbors": "5",
+              "p": "2",
+              "weights": "'uniform'"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__n_neighbors": [
+            5,
+            15,
+            45,
+            135
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "201": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "KNeighborsClassifier",
+            {
+              "algorithm": "'auto'",
+              "leaf_size": "30",
+              "metric": "'minkowski'",
+              "metric_params": "None",
+              "n_jobs": "None",
+              "n_neighbors": "5",
+              "p": "2",
+              "weights": "'uniform'"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__n_neighbors": [
+            5,
+            15,
+            45,
+            135
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "1194": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "KNeighborsClassifier",
+            {
+              "algorithm": "'auto'",
+              "leaf_size": "30",
+              "metric": "'minkowski'",
+              "metric_params": "None",
+              "n_jobs": "None",
+              "n_neighbors": "5",
+              "p": "2",
+              "weights": "'uniform'"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__n_neighbors": [
+            5,
+            15,
+            45,
+            135
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      }
+    },
+    "nb": {
+      "11": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "GaussianNB",
+            {
+              "priors": "None",
+              "var_smoothing": "1e-09"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__var_smoothing": [
+            1e-09
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "200": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "GaussianNB",
+            {
+              "priors": "None",
+              "var_smoothing": "1e-09"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__var_smoothing": [
+            1e-09
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "201": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "GaussianNB",
+            {
+              "priors": "None",
+              "var_smoothing": "1e-09"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__var_smoothing": [
+            1e-09
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "1194": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "GaussianNB",
+            {
+              "priors": "None",
+              "var_smoothing": "1e-09"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__var_smoothing": [
+            1e-09
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      }
+    },
+    "tree": {
+      "11": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "DecisionTreeClassifier",
+            {
+              "ccp_alpha": "0.0",
+              "class_weight": "None",
+              "criterion": "'gini'",
+              "max_depth": "None",
+              "max_features": "None",
+              "max_leaf_nodes": "None",
+              "min_impurity_decrease": "0.0",
+              "min_samples_leaf": "1",
+              "min_samples_split": "2",
+              "min_weight_fraction_leaf": "0.0",
+              "monotonic_cst": "None",
+              "random_state": "42",
+              "splitter": "'best'"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__max_depth": [
+            3,
+            5,
+            8,
+            12,
+            null
+          ],
+          "clf__min_samples_leaf": [
+            1,
+            20,
+            50,
+            100,
+            200
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "200": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "clf",
+            "DecisionTreeClassifier",
+            {
+              "ccp_alpha": "0.0",
+              "class_weight": "None",
+              "criterion": "'gini'",
+              "max_depth": "None",
+              "max_features": "None",
+              "max_leaf_nodes": "None",
+              "min_impurity_decrease": "0.0",
+              "min_samples_leaf": "1",
+              "min_samples_split": "2",
+              "min_weight_fraction_leaf": "0.0",
+              "monotonic_cst": "None",
+              "random_state": "42",
+              "splitter": "'best'"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__max_depth": [
+            3,
+            5,
+            8,
+            12,
+            null
+          ],
+          "clf__min_samples_leaf": [
+            1,
+            20,
+            50,
+            100,
+            200
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "201": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "DecisionTreeClassifier",
+            {
+              "ccp_alpha": "0.0",
+              "class_weight": "None",
+              "criterion": "'gini'",
+              "max_depth": "None",
+              "max_features": "None",
+              "max_leaf_nodes": "None",
+              "min_impurity_decrease": "0.0",
+              "min_samples_leaf": "1",
+              "min_samples_split": "2",
+              "min_weight_fraction_leaf": "0.0",
+              "monotonic_cst": "None",
+              "random_state": "42",
+              "splitter": "'best'"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__max_depth": [
+            3,
+            5,
+            8,
+            12,
+            null
+          ],
+          "clf__min_samples_leaf": [
+            1,
+            20,
+            50,
+            100,
+            200
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      },
+      "1194": {
+        "steps": [
+          [
+            "scale",
+            "StandardScaler",
+            {
+              "copy": "True",
+              "with_mean": "True",
+              "with_std": "True"
+            }
+          ],
+          [
+            "pca",
+            "PCA",
+            {
+              "copy": "True",
+              "iterated_power": "'auto'",
+              "n_components": "100",
+              "n_oversamples": "10",
+              "power_iteration_normalizer": "'auto'",
+              "random_state": "42",
+              "svd_solver": "'auto'",
+              "tol": "0.0",
+              "whiten": "False"
+            }
+          ],
+          [
+            "clf",
+            "DecisionTreeClassifier",
+            {
+              "ccp_alpha": "0.0",
+              "class_weight": "None",
+              "criterion": "'gini'",
+              "max_depth": "None",
+              "max_features": "None",
+              "max_leaf_nodes": "None",
+              "min_impurity_decrease": "0.0",
+              "min_samples_leaf": "1",
+              "min_samples_split": "2",
+              "min_weight_fraction_leaf": "0.0",
+              "monotonic_cst": "None",
+              "random_state": "42",
+              "splitter": "'best'"
+            }
+          ]
+        ],
+        "grid": {
+          "clf__max_depth": [
+            3,
+            5,
+            8,
+            12,
+            null
+          ],
+          "clf__min_samples_leaf": [
+            1,
+            20,
+            50,
+            100,
+            200
+          ]
+        },
+        "n_jobs": -1,
+        "scoring": "accuracy",
+        "refit": true,
+        "cv": {
+          "n_splits": 5,
+          "shuffle": true,
+          "random_state": 42
+        }
+      }
+    }
+  },
+  "faces": {
+    "metrics": [
+      {
+        "feature_group": "FFT band ratios (3)",
+        "key": "fft",
+        "stage": "basic",
+        "n_features": 3,
+        "C": 0.0001,
+        "cv_accuracy": 0.8333333333333334,
+        "train_accuracy": 0.8666666666666667,
+        "test_accuracy": 0.9,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "roc_auc": 0.93,
+        "tn": 10,
+        "fp": 0,
+        "fn": 2,
+        "tp": 8
+      },
+      {
+        "feature_group": "DCT band ratios (3)",
+        "key": "dct",
+        "stage": "basic",
+        "n_features": 3,
+        "C": 10.0,
+        "cv_accuracy": 0.7833333333333334,
+        "train_accuracy": 0.7666666666666667,
+        "test_accuracy": 0.8,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "roc_auc": 0.8300000000000001,
+        "tn": 8,
+        "fp": 2,
+        "fn": 2,
+        "tp": 8
+      },
+      {
+        "feature_group": "DWT band ratios (5)",
+        "key": "dwt",
+        "stage": "basic",
+        "n_features": 5,
+        "C": 0.0001,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "All 11 band ratios",
+        "key": "band",
+        "stage": "basic",
+        "n_features": 11,
+        "C": 0.0001,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Radial FFT spectrum (127)",
+        "key": "radial",
+        "stage": "extended",
+        "n_features": 127,
+        "C": 10.0,
+        "cv_accuracy": 0.7166666666666667,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.8,
+        "precision": 0.875,
+        "recall": 0.7,
+        "f1": 0.7777777777777778,
+        "roc_auc": 0.86,
+        "tn": 9,
+        "fp": 1,
+        "fn": 3,
+        "tp": 7
+      },
+      {
+        "feature_group": "log-DCT blocks (1024)",
+        "key": "dct_blocks",
+        "stage": "extended",
+        "n_features": 1024,
+        "C": 0.0001,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Tile high-freq (32)",
+        "key": "grid",
+        "stage": "extended",
+        "n_features": 32,
+        "C": 0.01,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Combined spectral (1194)",
+        "key": "combined",
+        "stage": "extended",
+        "n_features": 1194,
+        "C": 0.0001,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Radial FFT, Hann window (127)",
+        "key": "radial_hann",
+        "stage": "diagnostic",
+        "n_features": 127,
+        "C": 0.0001,
+        "cv_accuracy": 0.8666666666666666,
+        "train_accuracy": 0.9833333333333333,
+        "test_accuracy": 0.9,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "roc_auc": 0.97,
+        "tn": 9,
+        "fp": 1,
+        "fn": 1,
+        "tp": 9
+      },
+      {
+        "feature_group": "Radial shape only, Hann (127)",
+        "key": "radial_shape",
+        "stage": "diagnostic",
+        "n_features": 127,
+        "C": 0.001,
+        "cv_accuracy": 0.8666666666666666,
+        "train_accuracy": 0.9833333333333333,
+        "test_accuracy": 0.95,
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "f1": 0.9523809523809523,
+        "roc_auc": 0.9500000000000001,
+        "tn": 9,
+        "fp": 1,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Radial level only, Hann (1)",
+        "key": "radial_level",
+        "stage": "diagnostic",
+        "n_features": 1,
+        "C": 0.0001,
+        "cv_accuracy": 0.6499999999999999,
+        "train_accuracy": 0.65,
+        "test_accuracy": 0.6,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "roc_auc": 0.6200000000000001,
+        "tn": 6,
+        "fp": 4,
+        "fn": 4,
+        "tp": 6
+      },
+      {
+        "feature_group": "JPEG table only (control)",
+        "key": "jpeg",
+        "stage": "control",
+        "n_features": 1,
+        "C": 0.0001,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      }
+    ],
+    "metadata": {
+      "dataset": "140k Real and Fake Faces (FFHQ vs StyleGAN), Hugging Face parquet",
+      "train_file": "train.parquet",
+      "test_file": "test.parquet",
+      "seed": 0,
+      "labels": {
+        "REAL": 0,
+        "FAKE": 1
+      },
+      "counts": {
+        "train": {
+          "REAL": {
+            "available": 30,
+            "requested": 30,
+            "processed": 30,
+            "skipped": []
+          },
+          "FAKE": {
+            "available": 30,
+            "requested": 30,
+            "processed": 30,
+            "skipped": []
+          }
+        },
+        "test": {
+          "REAL": {
+            "available": 10,
+            "requested": 10,
+            "processed": 10,
+            "skipped": []
+          },
+          "FAKE": {
+            "available": 10,
+            "requested": 10,
+            "processed": 10,
+            "skipped": []
+          }
+        }
+      },
+      "preprocessing": "JPEG -> RGB -> Pillow L (ITU-R 601) -> float64 / 255; native 256x256",
+      "features": {
+        "band": [
+          "fft_low_energy_ratio",
+          "fft_mid_energy_ratio",
+          "fft_high_energy_ratio",
+          "dct_low_energy_ratio",
+          "dct_high_energy_ratio",
+          "dct_ac_concentration",
+          "dwt_horizontal_energy_ratio",
+          "dwt_vertical_energy_ratio",
+          "dwt_diagonal_energy_ratio",
+          "dwt_level1_energy_ratio",
+          "dwt_level2_energy_ratio"
+        ],
+        "fft": [
+          "fft_low_energy_ratio",
+          "fft_mid_energy_ratio",
+          "fft_high_energy_ratio"
+        ],
+        "dct": [
+          "dct_low_energy_ratio",
+          "dct_high_energy_ratio",
+          "dct_ac_concentration"
+        ],
+        "dwt": [
+          "dwt_horizontal_energy_ratio",
+          "dwt_vertical_energy_ratio",
+          "dwt_diagonal_energy_ratio",
+          "dwt_level1_energy_ratio",
+          "dwt_level2_energy_ratio"
+        ],
+        "radial": "log10 mean FFT power in 1-cycle/image rings, k = 1..127",
+        "dct_blocks": "log10 |orthonormal DCT-II| averaged in 8x8 blocks",
+        "grid": [
+          "tile_r0_c0_fft_high_energy_ratio",
+          "tile_r0_c0_dwt_level1_energy_ratio",
+          "tile_r0_c1_fft_high_energy_ratio",
+          "tile_r0_c1_dwt_level1_energy_ratio",
+          "tile_r0_c2_fft_high_energy_ratio",
+          "tile_r0_c2_dwt_level1_energy_ratio",
+          "tile_r0_c3_fft_high_energy_ratio",
+          "tile_r0_c3_dwt_level1_energy_ratio",
+          "tile_r1_c0_fft_high_energy_ratio",
+          "tile_r1_c0_dwt_level1_energy_ratio",
+          "tile_r1_c1_fft_high_energy_ratio",
+          "tile_r1_c1_dwt_level1_energy_ratio",
+          "tile_r1_c2_fft_high_energy_ratio",
+          "tile_r1_c2_dwt_level1_energy_ratio",
+          "tile_r1_c3_fft_high_energy_ratio",
+          "tile_r1_c3_dwt_level1_energy_ratio",
+          "tile_r2_c0_fft_high_energy_ratio",
+          "tile_r2_c0_dwt_level1_energy_ratio",
+          "tile_r2_c1_fft_high_energy_ratio",
+          "tile_r2_c1_dwt_level1_energy_ratio",
+          "tile_r2_c2_fft_high_energy_ratio",
+          "tile_r2_c2_dwt_level1_energy_ratio",
+          "tile_r2_c3_fft_high_energy_ratio",
+          "tile_r2_c3_dwt_level1_energy_ratio",
+          "tile_r3_c0_fft_high_energy_ratio",
+          "tile_r3_c0_dwt_level1_energy_ratio",
+          "tile_r3_c1_fft_high_energy_ratio",
+          "tile_r3_c1_dwt_level1_energy_ratio",
+          "tile_r3_c2_fft_high_energy_ratio",
+          "tile_r3_c2_dwt_level1_energy_ratio",
+          "tile_r3_c3_fft_high_energy_ratio",
+          "tile_r3_c3_dwt_level1_energy_ratio"
+        ],
+        "combined": "band + radial + dct_blocks + grid",
+        "radial_hann": "radial, after a unit-power 2D Hann window",
+        "radial_shape": "radial_hann minus its own mean over rings",
+        "radial_level": "mean of radial_hann over rings (1 value)",
+        "jpeg": "luminance quantization-table sum only (compression control)"
+      },
+      "classifier": "StandardScaler + LogisticRegressionCV (L2, lbfgs), 5-fold CV accuracy over C in [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0]; training only",
+      "jpeg_tables": {
+        "train": {
+          "REAL": {
+            "distinct_tables": 1,
+            "min": 369,
+            "median": 369.0,
+            "max": 369,
+            "most_common": {
+              "369": 30
+            }
+          },
+          "FAKE": {
+            "distinct_tables": 1,
+            "min": 736,
+            "median": 736.0,
+            "max": 736,
+            "most_common": {
+              "736": 30
+            }
+          }
+        },
+        "test": {
+          "REAL": {
+            "distinct_tables": 1,
+            "min": 369,
+            "median": 369.0,
+            "max": 369,
+            "most_common": {
+              "369": 10
+            }
+          },
+          "FAKE": {
+            "distinct_tables": 1,
+            "min": 736,
+            "median": 736.0,
+            "max": 736,
+            "most_common": {
+              "736": 10
+            }
+          }
+        }
+      },
+      "grid": 4,
+      "versions": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "PyWavelets": "1.10.0",
+        "matplotlib": "3.11.2",
+        "Pillow": "12.3.0",
+        "pyarrow": "26.0.1",
+        "scikit-learn": "1.9.1"
+      }
+    }
+  },
+  "faces-recompressed": {
+    "metrics": [
+      {
+        "feature_group": "FFT band ratios (3)",
+        "key": "fft",
+        "stage": "basic",
+        "n_features": 3,
+        "C": 0.0001,
+        "cv_accuracy": 0.8666666666666666,
+        "train_accuracy": 0.8833333333333333,
+        "test_accuracy": 0.95,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "roc_auc": 0.9800000000000001,
+        "tn": 10,
+        "fp": 0,
+        "fn": 1,
+        "tp": 9
+      },
+      {
+        "feature_group": "DCT band ratios (3)",
+        "key": "dct",
+        "stage": "basic",
+        "n_features": 3,
+        "C": 1.0,
+        "cv_accuracy": 0.8833333333333334,
+        "train_accuracy": 0.9,
+        "test_accuracy": 0.75,
+        "precision": 0.7777777777777778,
+        "recall": 0.7,
+        "f1": 0.7368421052631579,
+        "roc_auc": 0.8200000000000001,
+        "tn": 8,
+        "fp": 2,
+        "fn": 3,
+        "tp": 7
+      },
+      {
+        "feature_group": "DWT band ratios (5)",
+        "key": "dwt",
+        "stage": "basic",
+        "n_features": 5,
+        "C": 0.0001,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "All 11 band ratios",
+        "key": "band",
+        "stage": "basic",
+        "n_features": 11,
+        "C": 0.0001,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Radial FFT spectrum (127)",
+        "key": "radial",
+        "stage": "extended",
+        "n_features": 127,
+        "C": 0.0001,
+        "cv_accuracy": 0.8166666666666667,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.85,
+        "precision": 0.8888888888888888,
+        "recall": 0.8,
+        "f1": 0.8421052631578947,
+        "roc_auc": 0.96,
+        "tn": 9,
+        "fp": 1,
+        "fn": 2,
+        "tp": 8
+      },
+      {
+        "feature_group": "log-DCT blocks (1024)",
+        "key": "dct_blocks",
+        "stage": "extended",
+        "n_features": 1024,
+        "C": 0.0001,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Tile high-freq (32)",
+        "key": "grid",
+        "stage": "extended",
+        "n_features": 32,
+        "C": 0.01,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Combined spectral (1194)",
+        "key": "combined",
+        "stage": "extended",
+        "n_features": 1194,
+        "C": 0.0001,
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Radial FFT, Hann window (127)",
+        "key": "radial_hann",
+        "stage": "diagnostic",
+        "n_features": 127,
+        "C": 0.01,
+        "cv_accuracy": 0.8833333333333332,
+        "train_accuracy": 0.9833333333333333,
+        "test_accuracy": 0.9,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "roc_auc": 0.99,
+        "tn": 9,
+        "fp": 1,
+        "fn": 1,
+        "tp": 9
+      },
+      {
+        "feature_group": "Radial shape only, Hann (127)",
+        "key": "radial_shape",
+        "stage": "diagnostic",
+        "n_features": 127,
+        "C": 0.0001,
+        "cv_accuracy": 0.8666666666666666,
+        "train_accuracy": 0.9833333333333333,
+        "test_accuracy": 0.95,
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "f1": 0.9523809523809523,
+        "roc_auc": 0.9500000000000001,
+        "tn": 9,
+        "fp": 1,
+        "fn": 0,
+        "tp": 10
+      },
+      {
+        "feature_group": "Radial level only, Hann (1)",
+        "key": "radial_level",
+        "stage": "diagnostic",
+        "n_features": 1,
+        "C": 0.0001,
+        "cv_accuracy": 0.6833333333333333,
+        "train_accuracy": 0.6833333333333333,
+        "test_accuracy": 0.65,
+        "precision": 0.6363636363636364,
+        "recall": 0.7,
+        "f1": 0.6666666666666666,
+        "roc_auc": 0.7,
+        "tn": 6,
+        "fp": 4,
+        "fn": 3,
+        "tp": 7
+      }
+    ],
+    "metadata": {
+      "dataset": "140k Real and Fake Faces (FFHQ vs StyleGAN), Hugging Face parquet",
+      "train_file": "train.parquet",
+      "test_file": "test.parquet",
+      "seed": 0,
+      "labels": {
+        "REAL": 0,
+        "FAKE": 1
+      },
+      "counts": {
+        "train": {
+          "REAL": {
+            "available": 30,
+            "requested": 30,
+            "processed": 30,
+            "skipped": []
+          },
+          "FAKE": {
+            "available": 30,
+            "requested": 30,
+            "processed": 30,
+            "skipped": []
+          }
+        },
+        "test": {
+          "REAL": {
+            "available": 10,
+            "requested": 10,
+            "processed": 10,
+            "skipped": []
+          },
+          "FAKE": {
+            "available": 10,
+            "requested": 10,
+            "processed": 10,
+            "skipped": []
+          }
+        }
+      },
+      "preprocessing": "JPEG -> RGB -> re-encode JPEG q=85 -> Pillow L (ITU-R 601) -> float64 / 255; native 256x256",
+      "features": {
+        "band": [
+          "fft_low_energy_ratio",
+          "fft_mid_energy_ratio",
+          "fft_high_energy_ratio",
+          "dct_low_energy_ratio",
+          "dct_high_energy_ratio",
+          "dct_ac_concentration",
+          "dwt_horizontal_energy_ratio",
+          "dwt_vertical_energy_ratio",
+          "dwt_diagonal_energy_ratio",
+          "dwt_level1_energy_ratio",
+          "dwt_level2_energy_ratio"
+        ],
+        "fft": [
+          "fft_low_energy_ratio",
+          "fft_mid_energy_ratio",
+          "fft_high_energy_ratio"
+        ],
+        "dct": [
+          "dct_low_energy_ratio",
+          "dct_high_energy_ratio",
+          "dct_ac_concentration"
+        ],
+        "dwt": [
+          "dwt_horizontal_energy_ratio",
+          "dwt_vertical_energy_ratio",
+          "dwt_diagonal_energy_ratio",
+          "dwt_level1_energy_ratio",
+          "dwt_level2_energy_ratio"
+        ],
+        "radial": "log10 mean FFT power in 1-cycle/image rings, k = 1..127",
+        "dct_blocks": "log10 |orthonormal DCT-II| averaged in 8x8 blocks",
+        "grid": [
+          "tile_r0_c0_fft_high_energy_ratio",
+          "tile_r0_c0_dwt_level1_energy_ratio",
+          "tile_r0_c1_fft_high_energy_ratio",
+          "tile_r0_c1_dwt_level1_energy_ratio",
+          "tile_r0_c2_fft_high_energy_ratio",
+          "tile_r0_c2_dwt_level1_energy_ratio",
+          "tile_r0_c3_fft_high_energy_ratio",
+          "tile_r0_c3_dwt_level1_energy_ratio",
+          "tile_r1_c0_fft_high_energy_ratio",
+          "tile_r1_c0_dwt_level1_energy_ratio",
+          "tile_r1_c1_fft_high_energy_ratio",
+          "tile_r1_c1_dwt_level1_energy_ratio",
+          "tile_r1_c2_fft_high_energy_ratio",
+          "tile_r1_c2_dwt_level1_energy_ratio",
+          "tile_r1_c3_fft_high_energy_ratio",
+          "tile_r1_c3_dwt_level1_energy_ratio",
+          "tile_r2_c0_fft_high_energy_ratio",
+          "tile_r2_c0_dwt_level1_energy_ratio",
+          "tile_r2_c1_fft_high_energy_ratio",
+          "tile_r2_c1_dwt_level1_energy_ratio",
+          "tile_r2_c2_fft_high_energy_ratio",
+          "tile_r2_c2_dwt_level1_energy_ratio",
+          "tile_r2_c3_fft_high_energy_ratio",
+          "tile_r2_c3_dwt_level1_energy_ratio",
+          "tile_r3_c0_fft_high_energy_ratio",
+          "tile_r3_c0_dwt_level1_energy_ratio",
+          "tile_r3_c1_fft_high_energy_ratio",
+          "tile_r3_c1_dwt_level1_energy_ratio",
+          "tile_r3_c2_fft_high_energy_ratio",
+          "tile_r3_c2_dwt_level1_energy_ratio",
+          "tile_r3_c3_fft_high_energy_ratio",
+          "tile_r3_c3_dwt_level1_energy_ratio"
+        ],
+        "combined": "band + radial + dct_blocks + grid",
+        "radial_hann": "radial, after a unit-power 2D Hann window",
+        "radial_shape": "radial_hann minus its own mean over rings",
+        "radial_level": "mean of radial_hann over rings (1 value)",
+        "jpeg": "luminance quantization-table sum only (compression control)"
+      },
+      "classifier": "StandardScaler + LogisticRegressionCV (L2, lbfgs), 5-fold CV accuracy over C in [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0]; training only",
+      "jpeg_tables": {
+        "train": {
+          "REAL": {
+            "distinct_tables": 1,
+            "min": 1109,
+            "median": 1109.0,
+            "max": 1109,
+            "most_common": {
+              "1109": 30
+            }
+          },
+          "FAKE": {
+            "distinct_tables": 1,
+            "min": 1109,
+            "median": 1109.0,
+            "max": 1109,
+            "most_common": {
+              "1109": 30
+            }
+          }
+        },
+        "test": {
+          "REAL": {
+            "distinct_tables": 1,
+            "min": 1109,
+            "median": 1109.0,
+            "max": 1109,
+            "most_common": {
+              "1109": 10
+            }
+          },
+          "FAKE": {
+            "distinct_tables": 1,
+            "min": 1109,
+            "median": 1109.0,
+            "max": 1109,
+            "most_common": {
+              "1109": 10
+            }
+          }
+        }
+      },
+      "grid": 4,
+      "versions": {
+        "numpy": "2.5.4",
+        "scipy": "1.18.1",
+        "PyWavelets": "1.10.0",
+        "matplotlib": "3.11.2",
+        "Pillow": "12.3.0",
+        "pyarrow": "26.0.1",
+        "scikit-learn": "1.9.1"
+      }
+    }
+  },
+  "classifiers": {
+    "metrics": [
+      {
+        "feature_set": "All 11 band ratios",
+        "set_key": "band",
+        "classifier": "Logistic Regression",
+        "clf_key": "lr",
+        "n_features": 11,
+        "n_inputs": 11,
+        "best_params": "{\"C\": 0.01}",
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10,
+        "search_seconds": 0.56,
+        "refit_seconds": 0.008
+      },
+      {
+        "feature_set": "All 11 band ratios",
+        "set_key": "band",
+        "classifier": "Linear SVM",
+        "clf_key": "svm_linear",
+        "n_features": 11,
+        "n_inputs": 11,
+        "best_params": "{\"C\": 0.001}",
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10,
+        "search_seconds": 0.23,
+        "refit_seconds": 0.003
+      },
+      {
+        "feature_set": "All 11 band ratios",
+        "set_key": "band",
+        "classifier": "RBF SVM",
+        "clf_key": "svm_rbf",
+        "n_features": 11,
+        "n_inputs": 11,
+        "best_params": "{\"C\": 0.1, \"gamma\": 0.09090909090909091}",
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.95,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 1,
+        "tp": 9,
+        "search_seconds": 0.88,
+        "refit_seconds": 0.004
+      },
+      {
+        "feature_set": "All 11 band ratios",
+        "set_key": "band",
+        "classifier": "Gaussian Naive Bayes",
+        "clf_key": "nb",
+        "n_features": 11,
+        "n_inputs": 11,
+        "best_params": "{\"var_smoothing\": 1e-09}",
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10,
+        "search_seconds": 0.06,
+        "refit_seconds": 0.005
+      },
+      {
+        "feature_set": "All 11 band ratios",
+        "set_key": "band",
+        "classifier": "Decision Tree",
+        "clf_key": "tree",
+        "n_features": 11,
+        "n_inputs": 11,
+        "best_params": "{\"max_depth\": 3, \"min_samples_leaf\": 1}",
+        "cv_accuracy": 1.0,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10,
+        "search_seconds": 1.15,
+        "refit_seconds": 0.004
+      },
+      {
+        "feature_set": "Radial FFT, Hann window (127)",
+        "set_key": "radial_hann",
+        "classifier": "Logistic Regression",
+        "clf_key": "lr",
+        "n_features": 127,
+        "n_inputs": 127,
+        "best_params": "{\"C\": 10.0}",
+        "cv_accuracy": 0.8666666666666666,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.9,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "roc_auc": 0.99,
+        "tn": 9,
+        "fp": 1,
+        "fn": 1,
+        "tp": 9,
+        "search_seconds": 0.6,
+        "refit_seconds": 0.009
+      },
+      {
+        "feature_set": "Radial FFT, Hann window (127)",
+        "set_key": "radial_hann",
+        "classifier": "Linear SVM",
+        "clf_key": "svm_linear",
+        "n_features": 127,
+        "n_inputs": 127,
+        "best_params": "{\"C\": 0.1}",
+        "cv_accuracy": 0.8666666666666666,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.9,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "roc_auc": 0.98,
+        "tn": 9,
+        "fp": 1,
+        "fn": 1,
+        "tp": 9,
+        "search_seconds": 0.28,
+        "refit_seconds": 0.011
+      },
+      {
+        "feature_set": "Radial FFT, Hann window (127)",
+        "set_key": "radial_hann",
+        "classifier": "RBF SVM",
+        "clf_key": "svm_rbf",
+        "n_features": 127,
+        "n_inputs": 127,
+        "best_params": "{\"C\": 100.0, \"gamma\": 0.0007874015748031497}",
+        "cv_accuracy": 0.8666666666666666,
+        "train_accuracy": 1.0,
+        "test_accuracy": 0.9,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "roc_auc": 0.99,
+        "tn": 9,
+        "fp": 1,
+        "fn": 1,
+        "tp": 9,
+        "search_seconds": 0.85,
+        "refit_seconds": 0.003
+      },
+      {
+        "feature_set": "Radial FFT, Hann window (127)",
+        "set_key": "radial_hann",
+        "classifier": "Gaussian Naive Bayes",
+        "clf_key": "nb",
+        "n_features": 127,
+        "n_inputs": 127,
+        "best_params": "{\"var_smoothing\": 1e-09}",
+        "cv_accuracy": 0.9666666666666666,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10,
+        "search_seconds": 0.07,
+        "refit_seconds": 0.004
+      },
+      {
+        "feature_set": "Radial FFT, Hann window (127)",
+        "set_key": "radial_hann",
+        "classifier": "Decision Tree",
+        "clf_key": "tree",
+        "n_features": 127,
+        "n_inputs": 127,
+        "best_params": "{\"max_depth\": 3, \"min_samples_leaf\": 1}",
+        "cv_accuracy": 0.9833333333333332,
+        "train_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "tp": 10,
+        "search_seconds": 1.31,
+        "refit_seconds": 0.002
+      }
+    ],
+    "metadata": {
+      "features_dir": "C:\\Users\\\u8c22\u5b50\u6bc5\\Desktop\\EECS351-project\\tmp\\refactor-baseline\\faces\\features",
+      "seed": 0,
+      "counts": {
+        "train": 60,
+        "test": 20
+      },
+      "feature_sets": {
+        "band": "All 11 band ratios",
+        "radial_hann": "Radial FFT, Hann window (127)"
+      },
+      "preprocessing": "StandardScaler; sets with more than 200 features then PCA to 100 components (fit on training folds)",
+      "model_selection": "GridSearchCV, accuracy, StratifiedKFold(5, shuffle) on training only",
+      "grid_note": "svm_rbf gamma values are multiples of 1 / (number of model inputs)",
+      "grids": {
+        "lr": {
+          "C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0,
+            100.0,
+            1000.0
+          ]
+        },
+        "svm_linear": {
+          "C": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0
+          ]
+        },
+        "svm_rbf": {
+          "C": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ],
+          "gamma": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ]
+        },
+        "nb": {
+          "var_smoothing": [
+            1e-09
+          ]
+        },
+        "tree": {
+          "max_depth": [
+            3.0,
+            5.0,
+            8.0,
+            12.0,
+            null
+          ],
+          "min_samples_leaf": [
+            1.0,
+            20.0,
+            50.0,
+            100.0,
+            200.0
+          ]
+        }
+      },
+      "versions": {
+        "numpy": "2.5.4",
+        "scikit-learn": "1.9.1"
+      }
+    }
+  },
+  "cifake": {
+    "dataset": "CIFAKE",
+    "seed": 42,
+    "labels": {
+      "REAL": 0,
+      "FAKE": 1
+    },
+    "counts": {
+      "train": {
+        "REAL": {
+          "available": 50000,
+          "requested": 5,
+          "processed": 5,
+          "skipped": []
+        },
+        "FAKE": {
+          "available": 50000,
+          "requested": 5,
+          "processed": 5,
+          "skipped": []
+        }
+      },
+      "test": {
+        "REAL": {
+          "available": 10000,
+          "requested": 2,
+          "processed": 2,
+          "skipped": []
+        },
+        "FAKE": {
+          "available": 10000,
+          "requested": 2,
+          "processed": 2,
+          "skipped": []
+        }
+      }
+    },
+    "preprocessing": "RGB -> Pillow L (ITU-R 601, 8-bit) -> float64 / 255; native 32x32",
+    "fft": "squared magnitude; no DC; radial bands [0,.15), [.15,.35), [.35,inf) cycles/pixel",
+    "dct": "orthonormal type II; AC radius k/(2N); low <.15, high >=.15; concentration sum(p_AC**2)",
+    "dwt": {
+      "wavelet": "db4",
+      "level": 2,
+      "mode": "symmetric",
+      "normalization": "sum of all squared detail coefficients; approximation excluded",
+      "orientations": "PyWavelets cH, cV, cD; level1=fine, level2=coarse"
+    },
+    "zero_energy": "total <= 1e-24: all corresponding ratios/concentration are zero",
+    "feature_columns": [
+      "fft_low_energy_ratio",
+      "fft_mid_energy_ratio",
+      "fft_high_energy_ratio",
+      "dct_low_energy_ratio",
+      "dct_high_energy_ratio",
+      "dct_ac_concentration",
+      "dwt_horizontal_energy_ratio",
+      "dwt_vertical_energy_ratio",
+      "dwt_diagonal_energy_ratio",
+      "dwt_level1_energy_ratio",
+      "dwt_level2_energy_ratio"
+    ],
+    "summary": "training only; sample std (ddof=1); singleton std=0",
+    "representatives": {
+      "0": "train/REAL/4690 (2).jpg",
+      "1": "train/FAKE/5647 (4).jpg"
+    },
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "PyWavelets": "1.10.0",
+      "matplotlib": "3.11.2",
+      "Pillow": "12.3.0"
+    }
+  },
+  "rajuface": {
+    "dataset_id": "synthetic-test-only",
+    "revision": "offline-fixture",
+    "split": "test",
+    "available_splits": {
+      "test": 40
+    },
+    "features": {
+      "image": {
+        "decode": false,
+        "_type": "Image"
+      },
+      "label": {
+        "names": [
+          "real",
+          "fake"
+        ],
+        "_type": "ClassLabel"
+      },
+      "generator": {
+        "names": [
+          "Real",
+          "StyleGAN"
+        ],
+        "_type": "ClassLabel"
+      }
+    },
+    "label_names": [
+      "real",
+      "fake"
+    ],
+    "generator_names": [
+      "Real",
+      "StyleGAN"
+    ],
+    "labels": {
+      "REAL": 0,
+      "FAKE": 1
+    },
+    "seed": 42,
+    "streaming": true,
+    "sampling": {
+      "method": "seeded bounded shuffle of encoded source-prefix rows, then class quotas",
+      "buffer_size": 8,
+      "max_scan": 40,
+      "bias": "not a uniform random sample of the full split; bounded prefix/shard bias"
+    },
+    "counts": {
+      "requested_per_class": 3,
+      "processed": {
+        "REAL": 3,
+        "FAKE": 3
+      },
+      "candidates_examined": 6,
+      "skipped": []
+    },
+    "preprocessing": {
+      "mode": "native",
+      "shape": [
+        256,
+        256
+      ],
+      "grayscale": "RGB -> Pillow L (ITU-R 601, 8-bit) -> float64 / 255",
+      "resize": false
+    },
+    "feature_columns": [
+      "fft_low_energy_ratio",
+      "fft_mid_energy_ratio",
+      "fft_high_energy_ratio",
+      "dct_low_energy_ratio",
+      "dct_high_energy_ratio",
+      "dct_ac_concentration",
+      "dwt_horizontal_energy_ratio",
+      "dwt_vertical_energy_ratio",
+      "dwt_diagonal_energy_ratio",
+      "dwt_level1_energy_ratio",
+      "dwt_level2_energy_ratio"
+    ],
+    "fft": "non-DC squared magnitude; radial [0,.15), [.15,.35), [.35,inf) cycles/pixel",
+    "dct": "orthonormal type II; AC radius hypot(k/(2H),l/(2W)); low <.15; high >=.15; concentration sum(p_AC**2)",
+    "dwt": {
+      "wavelet": "db4",
+      "level": 2,
+      "mode": "symmetric",
+      "normalization": "total squared detail coefficients; approximation excluded",
+      "orientations": "PyWavelets cH, cV, cD; level1=fine, level2=coarse"
+    },
+    "zero_energy": "total <= 1e-24: corresponding ratios/concentration = 0",
+    "summary": "exploratory selected split; sample std ddof=1, singleton std=0; no tuning",
+    "representatives": {
+      "1": "test:1",
+      "0": "test:0"
+    },
+    "classification": {
+      "status": "skipped",
+      "reason": "No trained CIFAKE classifier or saved model preprocessing exists in this repository."
+    },
+    "versions": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "PyWavelets": "1.10.0",
+      "matplotlib": "3.11.2",
+      "Pillow": "12.3.0",
+      "datasets": "4.8.5"
+    }
+  }
+}

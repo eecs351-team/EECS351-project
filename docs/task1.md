@@ -1,17 +1,20 @@
 ---
-title: CIFAKE technical guide
+title: CIFAKE DSP analysis
 parent: Reproducibility
 nav_order: 1
 ---
 
-# Task 1: Technical Guide
+<a id="task-1-technical-guide"></a>
+
+# CIFAKE DSP Analysis
 
 Ethan Kocheril, Jiayuan Zhu, Zhirui Wang, Ziyi Xie
 
 Task 1 investigates the frequency, scale, and orientation statistics of real and
 AI-generated images. It extracts FFT, DCT, and DWT features from CIFAKE and exports
-reproducible tables for a future Logistic Regression classifier. Classification
-and Task 2/3 experiments are not implemented here.
+reproducible tables and exploratory figures. Face feature and classifier
+comparisons are implemented separately; see the [feature guide](experiments/feature_comparison.md)
+and [classifier guide](experiments/classifier_comparison.md).
 
 ## Setup and data
 
@@ -53,10 +56,10 @@ denoising, per-image standardization, or label-dependent preprocessing.
 .venv/Scripts/python.exe demo.py --data-dir datasets/CIFAKE
 
 # Initial experiment: 1,000 per class train; 200 per class test
-.venv/Scripts/python.exe -m src.task1 --data-dir datasets/CIFAKE --output-dir outputs --train-per-class 1000 --test-per-class 200 --seed 42
+.venv/Scripts/python.exe -m src.experiments.cifake_analysis --data-dir datasets/CIFAKE --output-dir outputs --train-per-class 1000 --test-per-class 200 --seed 42
 
 # Entire original dataset (100,000 train and 20,000 test when intact)
-.venv/Scripts/python.exe -m src.task1 --data-dir datasets/CIFAKE --output-dir outputs/full --all
+.venv/Scripts/python.exe -m src.experiments.cifake_analysis --data-dir datasets/CIFAKE --output-dir outputs/full --all
 
 # Synthetic mathematical, dataset, and end-to-end checks
 .venv/Scripts/python.exe -m unittest discover -s tests -v
@@ -78,14 +81,16 @@ previous successful run's outputs intact. Check the command's exit status.
 ## Structure
 
 ```text
-src/
-  dataset.py        # CIFAKE validation, balanced iteration, preprocessing
-  dsp_features.py   # transforms and extract_features(image), no dataset logic
-  analysis.py       # training summaries and headless figures
-  task1.py          # CLI, CSV export, and pipeline orchestration
-tests/test_task1.py # mathematical and data-integrity checks
-demo.py             # same pipeline with smaller defaults
-requirements.txt    # DSP dependencies plus datasets for the RajuFace extension
+src/data/cifake.py                    # dataset validation and balanced iteration
+src/data/preprocessing.py             # shared native grayscale conversion
+src/features/transforms.py            # FFT, DCT, DWT
+src/features/band_features.py         # extract_features(image)
+src/evaluation/statistics.py          # descriptive summaries
+src/visualization/                    # unchanged headless figures
+src/experiments/cifake_analysis.py    # CLI, CSV export and orchestration
+tests/test_cifake_analysis.py         # original mathematical and data assertions
+demo.py                              # same pipeline with smaller defaults
+requirements.txt                     # existing CPU dependencies
 ```
 
 There are no configuration frameworks or custom class hierarchies. Data are read
@@ -102,7 +107,7 @@ and example PNGs are preserved.
 
 ## Features
 
-`from src.dsp_features import extract_features, FEATURE_COLUMNS` provides a fixed,
+`from src.features.band_features import extract_features, FEATURE_COLUMNS` provides a fixed,
 ordered dictionary of 11 finite floats from a 2D grayscale array in [0, 1].
 All energies below are sums of **squared** coefficient magnitudes. Features are
 defined before looking at test statistics.
@@ -210,3 +215,5 @@ These historical figures are retained independently of reproducible pipeline out
 ![Original REAL DWT example](../0000-10-real-dwt.png)
 ![Original FAKE DWT example](../1000-10-fake-dwt.png)
 ![Original REAL DCT example](../0000-10-real-dct.png)
+
+Current commands and package locations: [cifake analysis workflow](experiments/cifake_analysis.md). This technical discussion keeps its original published URL.

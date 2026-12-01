@@ -1,0 +1,112 @@
+{
+  "train": {
+    "records": {
+      "shape": [
+        6
+      ],
+      "dtype": "<U38"
+    },
+    "labels": {
+      "shape": [
+        6
+      ],
+      "dtype": "int64"
+    },
+    "table_sums": {
+      "shape": [
+        6
+      ],
+      "dtype": "int64"
+    },
+    "band": {
+      "shape": [
+        6,
+        11
+      ],
+      "dtype": "float64"
+    },
+    "radial": {
+      "shape": [
+        6,
+        127
+      ],
+      "dtype": "float64"
+    },
+    "radial_hann": {
+      "shape": [
+        6,
+        127
+      ],
+      "dtype": "float64"
+    },
+    "dct_blocks": {
+      "shape": [
+        6,
+        1024
+      ],
+      "dtype": "float64"
+    },
+    "grid": {
+      "shape": [
+        6,
+        32
+      ],
+      "dtype": "float64"
+    }
+  },
+  "test": {
+    "records": {
+      "shape": [
+        6
+      ],
+      "dtype": "<U32"
+    },
+    "labels": {
+      "shape": [
+        6
+      ],
+      "dtype": "int64"
+    },
+    "table_sums": {
+      "shape": [
+        6
+      ],
+      "dtype": "int64"
+    },
+    "band": {
+      "shape": [
+        6,
+        11
+      ],
+      "dtype": "float64"
+    },
+    "radial": {
+      "shape": [
+        6,
+        127
+      ],
+      "dtype": "float64"
+    },
+    "radial_hann": {
+      "shape": [
+        6,
+        127
+      ],
+      "dtype": "float64"
+    },
+    "dct_blocks": {
+      "shape": [
+        6,
+        1024
+      ],
+      "dtype": "float64"
+    },
+    "grid": {
+      "shape": [
+        6,
+        32
+      ],
+      "dtype": "float64"
+    }
+  }
+}

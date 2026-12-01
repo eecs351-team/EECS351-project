@@ -10,11 +10,10 @@ import numpy as np
 from PIL import Image
 import pywt
 
-from src.dataset import LABELS, iter_images, load_image, validate_dataset
-from src.dsp_features import (
-    FEATURE_COLUMNS, extract_features, fft_transform, dct_transform, dwt_transform,
-)
-from src.task1 import CSV_COLUMNS, run
+from src.data.cifake import LABELS, iter_images, load_image, validate_dataset
+from src.features.band_features import FEATURE_COLUMNS, extract_features
+from src.features.transforms import fft_transform, dct_transform, dwt_transform
+from src.experiments.cifake_analysis import CSV_COLUMNS, run
 
 
 class DSPTests(unittest.TestCase):

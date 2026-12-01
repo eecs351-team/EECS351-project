@@ -1,10 +1,12 @@
 ---
-title: "Task 2: Logistic Regression"
+title: "DSP feature comparison"
 parent: Progress
 nav_order: 1
 ---
 
-# Task 2: Logistic Regression on 140k Real and Fake Faces
+<a id="task-2-logistic-regression-on-140k-real-and-fake-faces"></a>
+
+# DSP Feature Comparison on 140k Real and Fake Faces
 
 Ethan Kocheril, Jiayuan Zhu, Zhirui Wang, Ziyi Xie
 
@@ -43,10 +45,10 @@ images and the dataset authors resized both classes to 256x256.
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 
 # Reported experiment: 5,000 per class train, 1,000 per class test (several minutes on CPU)
-.venv/Scripts/python.exe -m src.task2 --train-per-class 5000 --test-per-class 1000 --seed 42
+.venv/Scripts/python.exe -m src.experiments.feature_comparison --train-per-class 5000 --test-per-class 1000 --seed 42
 
 # Compression control: re-encode every image at JPEG quality 90 first
-.venv/Scripts/python.exe -m src.task2 --recompress-quality 90 --output-dir outputs/faces_q90
+.venv/Scripts/python.exe -m src.experiments.feature_comparison --recompress-quality 90 --output-dir outputs/faces_q90
 
 .venv/Scripts/python.exe -m unittest discover -s tests -v
 ```
@@ -196,3 +198,5 @@ bands are simply too coarse to describe the shape.
   the combined set.
 - Next step: robustness to re-compression (`--recompress-quality`) and further
   downsampling.
+
+Current commands and package locations: [feature comparison workflow](experiments/feature_comparison.md). This technical discussion keeps its original published URL.

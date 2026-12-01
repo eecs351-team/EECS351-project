@@ -1,6 +1,7 @@
 """Spectral-feature and parquet-loader checks with synthetic data only."""
 
 from io import BytesIO
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,11 +11,15 @@ from PIL import Image
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from src.faces import decode_face, iter_faces
-from src.spectral import (GRID, GRID_FEATURES, dct_log_blocks, grid_columns, grid_features,
+from src.data.face_parquet import decode_face, iter_faces
+from src.features.spectral import (GRID, GRID_FEATURES, dct_log_blocks, grid_columns, grid_features,
                           hann_2d, power_spectrum, radial_spectrum)
-from src.dsp_features import FEATURE_COLUMNS
-from src.task2 import EVAL_GROUPS, TRANSFORM_COLUMNS, run
+from src.features.band_features import FEATURE_COLUMNS
+from src.experiments.feature_comparison import EVAL_GROUPS, TRANSFORM_COLUMNS, run
+from src.experiments.classifier_comparison import run as compare_classifiers
+from src.features.registry import GROUPS, feature_matrix
+from src.models.logistic import evaluate
+from src.utils.io import load_features
 
 
 def jpeg_bytes(array: np.ndarray, quality: int) -> bytes:
@@ -114,16 +119,37 @@ class FaceLoaderTests(unittest.TestCase):
             self.assertEqual({row["n_features"] for row in result["metrics"]
                               if row["key"] in ("fft", "dct", "dwt", "band")}, {3, 5, 11})
             self.assertEqual(result["metadata"]["counts"]["test"]["FAKE"]["processed"], 10)
+            baseline = json.loads((Path(__file__).parent / "regression/fixtures/contracts.json").read_text(encoding="utf-8"))
+            self.assertEqual(result["metrics"], baseline["faces"]["metrics"])
+            self.assertEqual(result["metadata"], baseline["faces"]["metadata"])
             for name in ("metrics.csv", "metadata.json", "features/train_features.npz",
                          "figures/mean_spectra.png", "figures/classification.png",
                          "figures/classification_basic.png", "figures/band_features.png",
                          "figures/mean_spectra_hann.png", "figures/real_vs_fake.png"):
                 self.assertTrue((root / "out" / name).is_file(), name)
+            # Exercise the producer/consumer boundary with actual exported arrays.
+            train, test = load_features(root / "out/features")
+            _, _, model = evaluate(train, test, "combined", 0)
+            with np.load(Path(__file__).parent / "regression/fixtures/predictions.npz") as predictions:
+                values = feature_matrix(test, "combined")
+                np.testing.assert_array_equal(model.predict(values), predictions["logistic_predictions"])
+                np.testing.assert_allclose(model.predict_proba(values)[:, 1], predictions["logistic_scores"],
+                                           rtol=1e-12, atol=1e-12)
+            for split, count in ((train, 60), (test, 20)):
+                self.assertEqual(list(split), ["records", "labels", "table_sums", *GROUPS])
+                self.assertEqual(feature_matrix(split, "combined").shape, (count, 1194))
+            compared = compare_classifiers(root / "out/features", root / "classifiers", seed=0,
+                                           feature_sets=("band", "radial_hann"), classifiers=("nb",))
+            expected = [row for row in baseline["classifiers"]["metrics"] if row["clf_key"] == "nb"]
+            for actual, before in zip(compared["metrics"], expected):
+                self.assertEqual({k: v for k, v in actual.items() if not k.endswith("seconds")},
+                                 {k: v for k, v in before.items() if not k.endswith("seconds")})
             recompressed = run(root / "train.parquet", root / "test.parquet", root / "re",
                                30, 10, 0, recompress_quality=85)
             self.assertNotIn("jpeg", [row["key"] for row in recompressed["metrics"]])
             tables = recompressed["metadata"]["jpeg_tables"]["train"]
             self.assertEqual(tables["REAL"]["distinct_tables"], 1)
+            self.assertEqual(recompressed["metrics"], baseline["faces-recompressed"]["metrics"])
 
 
 if __name__ == "__main__":

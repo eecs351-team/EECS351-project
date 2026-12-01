@@ -8,7 +8,7 @@ import unittest
 
 import numpy as np
 
-from src.task3 import CLASSIFIER_NAMES, FEATURE_SETS, PCA_COMPONENTS, run
+from src.experiments.classifier_comparison import CLASSIFIER_NAMES, FEATURE_SETS, PCA_COMPONENTS, run
 
 SHAPES = {"band": 11, "radial": 127, "radial_hann": 127, "dct_blocks": 1024, "grid": 32}
 
@@ -26,7 +26,7 @@ def write_features(path: Path, per_class: int, seed: int) -> None:
                         records=np.array([f"row{i}" for i in range(labels.size)]), **arrays)
 
 
-class Task3Tests(unittest.TestCase):
+class ClassifierComparisonTests(unittest.TestCase):
     def test_all_classifiers_on_all_sets(self):
         with TemporaryDirectory() as temporary:
             root = Path(temporary)

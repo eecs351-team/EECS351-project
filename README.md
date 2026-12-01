@@ -19,10 +19,16 @@ interpretable DSP features help distinguish real and AI-generated images across
 datasets and generators?** We examine Fourier, cosine, and wavelet representations
 before testing their usefulness with machine learning.
 
-**Completed:** reproducible DSP extraction, balanced sampling, CSV exports, and
-REAL/FAKE comparisons on CIFAKE and RajuFace. **Planned:** Logistic Regression,
-possible SVM comparison, and classifier generalization tests. No trained model or
-classification performance is available yet.
+**Completed:** native-resolution CIFAKE and streamed RajuFace DSP analysis;
+balanced parquet loading and JPEG controls; basic, radial/Hann, log-DCT and
+spatial-grid features; Logistic Regression feature comparisons; six-classifier
+searches on cached features; metrics, figures, and reproducibility metadata.
+The best published face result is **74.2% accuracy, ROC AUC 0.809962**, from an
+RBF SVM on the combined spectral features. Generalization studies remain future work.
+
+The four semantic entry points are under `src/experiments/`. See
+[architecture](docs/architecture.md), [reproducibility](docs/reproducibility.md), and
+the [engineering and migration report](docs/refactoring-report.md).
 
 ## Datasets
 
@@ -49,7 +55,7 @@ Images -> Grayscale [0,1] -> FFT / DCT / DWT -> 11 numerical features
                                                v
                                   Class statistics and figures
                                                v
-                              Classifier and evaluation (planned)
+                              Held-out classifier evaluation (face experiments)
 ```
 
 Pillow converts RGB to 8-bit `L` grayscale, followed by float64 conversion and
@@ -75,7 +81,7 @@ See the [feature definitions](docs/task1.md#features) and
 | Basis representations and frequency analysis | FFT/DCT/DWT image analysis and energy features. |
 | Linear filtering | A separate synthetic demonstration uses a separable 25-tap FIR low-pass filter and high-pass residual. |
 | Sampling and aliasing | The same synthetic signal is downsampled by 2 with and without prefiltering. |
-| Out-of-class technique | Logistic Regression is planned; it has not been trained or evaluated. |
+| Out-of-class technique | Logistic Regression evaluates the DSP feature groups; the cached-feature experiment also compares SVMs, KNN, Gaussian Naive Bayes, and a decision tree. |
 
 The [filtering and sampling figure](docs/figures/filtering_sampling.png) is explicitly
 synthetic and does not modify dataset images. We do not automatically count the
@@ -143,14 +149,44 @@ Individual transform plots can look similar because they show aggregate frequenc
 structure on a logarithmic scale. Subtle numerical differences may still help a
 classifier, but visual similarity alone neither proves nor rules out useful
 classification. The direction of these mean differences changes between datasets;
-this does not isolate a generator effect. **No accuracy, precision, recall, F1,
-or confusion matrix is available.** Held-out classification is needed to evaluate
-feature usefulness.
+this does not isolate a generator effect. These two exploratory workflows do not train classifiers. The separate face
+classification workflows below evaluate richer features on distinct parquet shards.
+
+### Face feature and classifier comparisons
+
+The historical face runs used 5,000 REAL + 5,000 FAKE training images and
+1,000 + 1,000 test images, at native 256 x 256 resolution, seed 42.
+
+| Features | Logistic Regression test accuracy |
+| --- | ---: |
+| FFT / DCT / DWT bands | 53.80% / 52.90% / 54.10% |
+| All eleven band ratios | 55.45% |
+| Original / Hann-windowed radial spectrum | 59.95% / 63.20% |
+| Log-DCT blocks / spatial grid | 64.95% / 59.45% |
+| Combined spectral / JPEG-table control | 68.20% / 50.00% |
+
+Combined features concatenate **11 band + 127 unwindowed radial +
+1024 DCT-block + 32 grid = 1194** float64 values, in that order. Hann radial, shape-only, and
+level-only diagnostics remain separate. See [all group definitions](docs/architecture.md#feature-contracts).
+
+The classifier comparison evaluates Logistic Regression, linear/RBF SVM, KNN,
+Gaussian Naive Bayes, and Decision Tree on band, Hann radial, and combined sets.
+Scaling and conditional 100-component PCA are fitted inside its five shuffled
+stratified training folds. Feature comparison retains its distinct
+`LogisticRegressionCV` fit procedure.
+
+[Feature metrics](docs/results/faces_metrics.csv) and
+[classifier metrics](docs/results/task3_metrics.csv) are historical evidence;
+the [feature discussion](docs/task2.md) and [classifier discussion](docs/task3.md)
+explain the results and limitations. The best model has TN=713, FP=287, FN=229,
+TP=771 and F1=0.749271137026239. These results concern one dataset/generator.
 
 ## Installation
 
 Use **Python 3.10+**. Direct dependencies are NumPy, SciPy, PyWavelets, Matplotlib,
-Pillow, and Hugging Face `datasets`; versions are in `requirements.txt`.
+Pillow, Hugging Face `datasets`, PyArrow, and scikit-learn; version ranges are in
+`requirements.txt`. The observed validation environment is recorded in
+[reproducibility](docs/reproducibility.md#installation).
 Run from the repository root in Windows PowerShell:
 
 ```powershell
@@ -165,7 +201,8 @@ is not downloaded automatically.
 
 ## Usage
 
-Each command performs feature extraction, descriptive analysis, and figure export.
+The analysis commands extract features and figures; classifier comparison reads
+previously exported NPZ arrays. Feature comparison also trains Logistic Regression.
 Choose fresh output directories to preserve prior runs.
 
 ```powershell
@@ -173,15 +210,21 @@ Choose fresh output directories to preserve prior runs.
 .venv/Scripts/python.exe demo.py --output-dir outputs/cifake-demo-new
 
 # CIFAKE experiment: 1,000/class train, 200/class test
-.venv/Scripts/python.exe -m src.task1 --train-per-class 1000 --test-per-class 200 --seed 42 --output-dir outputs/cifake-run-new
+.venv/Scripts/python.exe -m src.experiments.cifake_analysis --train-per-class 1000 --test-per-class 200 --seed 42 --output-dir outputs/cifake-run-new
 
 # RajuFace: run the 10/class demo first; continue only after it passes
 $env:HF_HOME = Join-Path (Get-Location) '.cache/huggingface'
 $rajuRevision = '1f99c8e831601e3a300dd3de670df23384a9be6c'
-.venv/Scripts/python.exe -m src.rajuface --per-class 10 --seed 42 --revision $rajuRevision --output-dir outputs/rajuface/demo-new
-.venv/Scripts/python.exe -m src.rajuface --per-class 200 --seed 42 --revision $rajuRevision --output-dir outputs/rajuface/initial-new
+.venv/Scripts/python.exe -m src.experiments.rajuface_analysis --per-class 10 --seed 42 --revision $rajuRevision --output-dir outputs/rajuface/demo-new
+.venv/Scripts/python.exe -m src.experiments.rajuface_analysis --per-class 200 --seed 42 --revision $rajuRevision --output-dir outputs/rajuface/initial-new
 
-# Offline mathematical, sampling, and export checks
+# Face feature comparison: historical counts (CLI default is 2,500/class train)
+.venv/Scripts/python.exe -m src.experiments.feature_comparison --train-per-class 5000 --test-per-class 1000 --seed 42 --output-dir outputs/faces-new
+
+# Reuse exported arrays for all six classifiers
+.venv/Scripts/python.exe -m src.experiments.classifier_comparison --features-dir outputs/faces-new/features --seed 42 --output-dir outputs/classifiers-new
+
+# Offline mathematical, sampling, export, classifier, and regression checks
 .venv/Scripts/python.exe -m unittest discover -s tests -v
 ```
 
@@ -195,31 +238,42 @@ without publishing partial results. See the [CIFAKE](docs/task1.md) and
 
 Runs save feature CSVs, class summaries, figures, and reproducibility metadata.
 Datasets and `outputs/` are Git-ignored; selected publication copies are in `docs/`.
-**28 tests passed** in the existing validation, alongside both live RajuFace runs
-and a CIFAKE smoke run. There is no classification command yet.
+Dataset preparation for parquet classification is documented on the
+[reproducibility page](pages/reproducibility.md). Existing CSV/JSON/NPZ filenames and
+output policies are preserved; the classifier default remains `outputs/task3`.
+See the [validation report](docs/refactoring-report.md#validation-report) for test
+counts, the Windows joblib workaround, numerical comparisons, and full-run status.
 
 ## Project Structure
 
 ```text
-demo.py                  Small CIFAKE run
-requirements.txt         Runtime dependencies
+demo.py                  Small CIFAKE analysis
+requirements.txt         Existing CPU dependencies
 src/
-  dataset.py             CIFAKE loading and shared grayscale preprocessing
-  rajuface_dataset.py    Schema validation and balanced HF streaming
-  dsp_features.py        Shared FFT, DCT, DWT and 11-feature extractor
-  analysis.py            Summaries and saved figures
-  task1.py               CIFAKE CLI
-  rajuface.py            RajuFace CLI
-tests/                   CIFAKE and RajuFace validation
+  config.py              Shared REAL/FAKE label mapping
+  data/                  CIFAKE files, RajuFace streams, face parquet, preprocessing
+  features/              Transforms, eleven band ratios, spectral features, registry
+  models/                Logistic CV, six classifiers, fold-fitted grid searches
+  evaluation/            Metrics and descriptive statistics
+  visualization/         Transform, distribution, spectral, classifier, sampling plots
+  experiments/           Four executable semantic workflows
+  utils/                 CLI types and artifact serialization/publication
+tests/                   Original tests under semantic names plus architecture/I/O tests
+  regression/            Frozen numerical, feature, model and legacy-NPZ contracts
 docs/
-  task1.md               CIFAKE technical guide
-  rajuface.md            RajuFace technical guide
-  figures/               Selected experiment figures for publication
-  results/               Compact summaries and experiment metadata
-  *.pdf                  Original course requirements and project proposal
-datasets/                Local data (ignored)
-outputs/                 Generated runs (ignored)
+  architecture.md        Package responsibilities and extension guide
+  reproducibility.md     Setup, commands, versions, artifact contracts
+  refactoring-report.md  Audit, migration, validation and preservation report
+  experiments/           Current workflow guides
+  task1.md, task2.md, task3.md, rajuface.md  Published technical discussions (URLs kept)
+  figures/, results/     Unmodified historical evidence
+  *.pdf                  Original course reports
+pages/, _includes/, _sass/, index.md, _config.yml  Existing GitHub Pages site
+datasets/, outputs/, tmp/  Local data, generated runs and verification files (ignored)
 ```
+
+The [architecture guide](docs/architecture.md) lists every source module. All four
+entry points support `--help`. Run tests with `python -m unittest discover -s tests -v`.
 
 ## Limitations and Future Work
 
@@ -228,11 +282,11 @@ outputs/                 Generated runs (ignored)
   artifacts. Normalized frequency bands do not remove resolution dependence.
 - RajuFace sampling can reflect source ordering; larger and more diverse samples
   are needed. The optional 1,000-per-class experiment has not been run.
-- Overlapping distributions do not establish detection accuracy. We plan Logistic
-  Regression with training-only scaling and held-out evaluation, followed by an
-  SVM comparison if time permits.
-- Future studies include radial power profiles, unseen generators, cross-dataset
-  evaluation, and sensitivity to compression/resizing. CIFAKE model compatibility
+- Classifier experiments are implemented, but one face dataset and one GAN do
+  not establish cross-generator or cross-dataset accuracy. The discussed test
+  shard has informed research choices; an independent final set remains future work.
+- Radial spectra and JPEG recompression controls are implemented. Future studies
+  include unseen generators, cross-dataset evaluation, and resizing robustness. CIFAKE model compatibility
   must be verified; downsampling to 32x32 removes detail and belongs in a separate
   experiment from native-resolution analysis.
 
@@ -261,7 +315,8 @@ _config.yml              Site settings, theme version, navigation links, footer
 index.md                 Home page and grader cheat sheet
 pages/                   One Markdown file per website page
   methods/, results/     Section pages; index.md is the section landing page
-docs/task1.md, rajuface.md   Technical guides (listed under Reproducibility)
+docs/experiments/        Current workflow guides; original discussion URLs remain
+docs/architecture.md     Software responsibilities and extension instructions
 docs/figures/            Figures shown on the site
 _includes/               figure.html (numbered figures) and MathJax setup
 _sass/custom/custom.scss Small style additions
@@ -284,10 +339,10 @@ GitHub Pages converts them to site URLs. Add figures with
 and math with `$$ ... $$`. Code, data, and this README are excluded from the site in
 `_config.yml`.
 
-To preview locally (optional; requires Ruby), create a `Gemfile` containing
-`source "https://rubygems.org"` and `gem "github-pages", group: :jekyll_plugins`, then run
-`bundle install` and `bundle exec jekyll serve` and open
-`http://localhost:4000/EECS351-project/`. Otherwise, push and check the live site.
+For an optional local preview, follow the
+[website validation guide](docs/reproducibility.md#website-validation) to create
+a development Gemfile and build with the GitHub Pages bundle. Run
+`bundle exec jekyll serve` and open `http://localhost:4000/EECS351-project/`.
 
 ## References
 

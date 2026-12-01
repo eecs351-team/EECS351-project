@@ -2,18 +2,22 @@
 
 import argparse
 import csv
-from importlib.metadata import version
-import json
 from pathlib import Path
-import shutil
 from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from .analysis import (plot_transforms, plot_distributions, plot_sampling_experiment,
-                       summarize_training)
-from .dataset import LABELS, iter_images, validate_dataset
-from .dsp_features import (FEATURE_COLUMNS, DWT_LEVEL, DWT_MODE, WAVELET, extract_features)
+from ..config import LABELS
+from ..data.cifake import iter_images, validate_dataset
+from ..features.registry import FEATURE_COLUMNS
+from ..features.transforms import DWT_LEVEL, DWT_MODE, WAVELET
+from ..features.band_features import extract_features
+from ..evaluation.statistics import summarize_training
+from ..visualization.transforms import plot_transforms
+from ..visualization.distributions import plot_distributions
+from ..visualization.sampling import plot_sampling_experiment
+from ..utils.cli import positive_sample_count as positive_int
+from ..utils.io import dependency_versions, save_metadata, publish_staged_files
 
 CSV_COLUMNS = ("image_path", "split", "label", *FEATURE_COLUMNS)
 
@@ -72,24 +76,12 @@ def run(data_dir: Path, output_dir: Path, train_per_class: int | None = 1000,
             "feature_columns": FEATURE_COLUMNS,
             "summary": "training only; sample std (ddof=1); singleton std=0",
             "representatives": {str(k): v[0] for k, v in representatives.items()},
-            "versions": {name: version(name) for name in
-                         ("numpy", "scipy", "PyWavelets", "matplotlib", "Pillow")},
+            "versions": dependency_versions(('numpy', 'scipy', 'PyWavelets', 'matplotlib', 'Pillow')),
         }
-        (stage / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-        for source in stage.rglob("*"):
-            if source.is_file():
-                target = output_dir / source.relative_to(stage)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source, target)
+        save_metadata(stage / "metadata.json", metadata)
+        publish_staged_files(stage, output_dir)
     print(f"Saved CSVs, training statistics, three figures, and metadata to {output_dir}")
     return metadata
-
-
-def positive_int(value: str) -> int:
-    number = int(value)
-    if number < 1:
-        raise argparse.ArgumentTypeError("sample counts must be positive")
-    return number
 
 
 def main(argv=None, *, demo: bool = False) -> None:

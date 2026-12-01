@@ -7,7 +7,8 @@ import warnings
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 
-LABELS = {"REAL": 0, "FAKE": 1}
+from ..config import LABELS
+from .preprocessing import preprocess_image
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
 
@@ -34,11 +35,6 @@ def load_image(path: Path, expected_shape: tuple[int, int] = (32, 32)) -> np.nda
         return preprocess_image(image, expected_shape)
 
 
-def preprocess_image(image: Image.Image, expected_shape: tuple[int, int]) -> np.ndarray:
-    """Shared native-resolution preprocessing for file and streamed PIL images."""
-    if (image.height, image.width) != expected_shape:
-        raise ValueError(f"Expected {expected_shape}, got {(image.height, image.width)}")
-    return np.asarray(image.convert("RGB").convert("L"), dtype=np.float64) / 255.0
 
 
 def iter_images(root: Path, split: str, per_class: int | None, seed: int,
