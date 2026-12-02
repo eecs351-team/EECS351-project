@@ -61,8 +61,10 @@ exploration uses streaming and needs network access instead of these local shard
 ## Running the experiments
 
 With the environment active, run from the repository root. Choose fresh output
-directories. The first pair performs exploratory DSP analysis; the second pair
+directories. The first pair performs exploratory DSP analysis; the next pair
 extracts face features and then compares classifiers using the exported NPZ files.
+The last command extracts noise-residual features from the same images and joins
+them to those exported spectral features (about 15 minutes).
 
 ```bash
 python -m src.experiments.cifake_analysis --output-dir outputs/cifake-new
@@ -70,6 +72,7 @@ python -m src.experiments.rajuface_analysis --revision 1f99c8e831601e3a300dd3de6
 
 python -m src.experiments.feature_comparison --train-per-class 5000 --test-per-class 1000 --seed 42 --output-dir outputs/faces-new
 python -m src.experiments.classifier_comparison --features-dir outputs/faces-new/features --seed 42 --output-dir outputs/classifiers-new
+python -m src.experiments.noise_residual --spectral-dir outputs/faces-new/features --seed 42 --output-dir outputs/noise-new
 ```
 
 The face feature CLI defaults to **2,500 training images per class**; the published

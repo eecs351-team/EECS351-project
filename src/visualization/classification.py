@@ -49,11 +49,16 @@ def plot_classifier_comparison(metrics: list[dict], confusion: np.ndarray, best:
     top = max(0.75, float(np.nanmax(accuracy)))
     axes[0].imshow(accuracy, cmap="Blues", vmin=0.5, vmax=top, aspect="auto")
     for (r, c), value in np.ndenumerate(accuracy):
+        if np.isnan(value):  # combination not evaluated
+            continue
         axes[0].text(c, r, f"{value:.3f}", ha="center", va="center",
                      color="white" if value > 0.5 + 0.6 * (top - 0.5) else "black")
     axes[0].set(xticks=range(len(sets)), yticks=range(len(classifiers)),
                 title="Held-out test accuracy (0.5 = chance)")
-    axes[0].set_xticklabels(sets, fontsize=9)
+    if len(sets) > 4:  # long set names would overlap
+        axes[0].set_xticklabels(sets, fontsize=8, rotation=35, ha="right")
+    else:
+        axes[0].set_xticklabels(sets, fontsize=9)
     axes[0].set_yticklabels(classifiers)
     total = confusion.sum(axis=1).max()
     axes[1].imshow(confusion, cmap="Blues", vmin=0, vmax=total)

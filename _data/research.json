@@ -736,6 +736,35 @@
     }
   ],
   "best": {
+    "feature_set": "Spectral + noise (1247)",
+    "set_key": "spectral_noise",
+    "classifier": "RBF SVM",
+    "clf_key": "svm_rbf",
+    "n_features": 1247,
+    "n_inputs": 153,
+    "best_params": "{\"C\": 100.0, \"gamma\": 0.0006535947712418301}",
+    "cv_accuracy": 0.7766000000000001,
+    "train_accuracy": 0.9831,
+    "test_accuracy": 0.7835,
+    "precision": 0.7798617966436328,
+    "recall": 0.79,
+    "f1": 0.7848981619473423,
+    "roc_auc": 0.857344,
+    "tn": 777,
+    "fp": 223,
+    "fn": 210,
+    "tp": 790,
+    "accuracy_ci_low": 0.7649154586282094,
+    "accuracy_ci_high": 0.8009975755633201,
+    "search_seconds": 164.29,
+    "label": "Spectral + noise residual",
+    "accuracy_display": "78.35%",
+    "auc_display": "0.857",
+    "f1_display": "0.785",
+    "ci_display": "76.5\u201380.1%",
+    "description": "Combined spectral + noise-residual features \u00b7 1,247 original dimensions \u00b7 100 spectral PCA components + 53 standardized noise features"
+  },
+  "best_spectral": {
     "feature_set": "Combined spectral (1194)",
     "set_key": "combined",
     "classifier": "RBF SVM",
@@ -759,7 +788,428 @@
     "label": "Combined spectral features",
     "accuracy_display": "74.20%",
     "auc_display": "0.810",
-    "f1_display": "0.749"
+    "f1_display": "0.749",
+    "description": "Combined spectral features \u00b7 1,194 original dimensions \u00b7 StandardScaler + 100-component PCA"
+  },
+  "noise": [
+    {
+      "feature_set": "Noise level (6)",
+      "set_key": "noise_level",
+      "classifier": "Logistic Regression",
+      "clf_key": "lr",
+      "n_features": 6,
+      "n_inputs": 6,
+      "best_params": "{\"C\": 0.1}",
+      "cv_accuracy": 0.5832,
+      "train_accuracy": 0.5848,
+      "test_accuracy": 0.5655,
+      "precision": 0.5626794258373206,
+      "recall": 0.588,
+      "f1": 0.5750611246943765,
+      "roc_auc": 0.588694,
+      "tn": 543,
+      "fp": 457,
+      "fn": 412,
+      "tp": 588,
+      "accuracy_ci_low": 0.5436706785393429,
+      "accuracy_ci_high": 0.5870781882668129,
+      "search_seconds": 2.42,
+      "label": "Noise level",
+      "accuracy_display": "56.55%",
+      "auc_display": "0.589",
+      "f1_display": "0.575",
+      "ci_display": "54.4\u201358.7%"
+    },
+    {
+      "feature_set": "Noise vs. brightness (8)",
+      "set_key": "noise_nlf",
+      "classifier": "Logistic Regression",
+      "clf_key": "lr",
+      "n_features": 8,
+      "n_inputs": 8,
+      "best_params": "{\"C\": 0.01}",
+      "cv_accuracy": 0.5645,
+      "train_accuracy": 0.5663,
+      "test_accuracy": 0.572,
+      "precision": 0.5730223123732252,
+      "recall": 0.565,
+      "f1": 0.5689828801611279,
+      "roc_auc": 0.592769,
+      "tn": 579,
+      "fp": 421,
+      "fn": 435,
+      "tp": 565,
+      "accuracy_ci_low": 0.5501976494175025,
+      "accuracy_ci_high": 0.5935262957739971,
+      "search_seconds": 0.09,
+      "label": "Noise vs. brightness",
+      "accuracy_display": "57.20%",
+      "auc_display": "0.593",
+      "f1_display": "0.569",
+      "ci_display": "55.0\u201359.4%"
+    },
+    {
+      "feature_set": "Residual statistics (6)",
+      "set_key": "noise_stats",
+      "classifier": "Logistic Regression",
+      "clf_key": "lr",
+      "n_features": 6,
+      "n_inputs": 6,
+      "best_params": "{\"C\": 1.0}",
+      "cv_accuracy": 0.5397000000000001,
+      "train_accuracy": 0.5414,
+      "test_accuracy": 0.5515,
+      "precision": 0.5451358457493427,
+      "recall": 0.622,
+      "f1": 0.5810368986454928,
+      "roc_auc": 0.552601,
+      "tn": 481,
+      "fp": 519,
+      "fn": 378,
+      "tp": 622,
+      "accuracy_ci_low": 0.5296254350233154,
+      "accuracy_ci_high": 0.5731771091067155,
+      "search_seconds": 0.11,
+      "label": "Residual statistics",
+      "accuracy_display": "55.15%",
+      "auc_display": "0.553",
+      "f1_display": "0.581",
+      "ci_display": "53.0\u201357.3%"
+    },
+    {
+      "feature_set": "Residual autocorrelation (12)",
+      "set_key": "noise_acf",
+      "classifier": "Logistic Regression",
+      "clf_key": "lr",
+      "n_features": 12,
+      "n_inputs": 12,
+      "best_params": "{\"C\": 10.0}",
+      "cv_accuracy": 0.5974,
+      "train_accuracy": 0.5978,
+      "test_accuracy": 0.5725,
+      "precision": 0.5739041794087666,
+      "recall": 0.563,
+      "f1": 0.5683997980817769,
+      "roc_auc": 0.603626,
+      "tn": 582,
+      "fp": 418,
+      "fn": 437,
+      "tp": 563,
+      "accuracy_ci_low": 0.5506998816541283,
+      "accuracy_ci_high": 0.59402214649009,
+      "search_seconds": 0.14,
+      "label": "Residual autocorrelation",
+      "accuracy_display": "57.25%",
+      "auc_display": "0.604",
+      "f1_display": "0.568",
+      "ci_display": "55.1\u201359.4%"
+    },
+    {
+      "feature_set": "Noise level per region (16)",
+      "set_key": "noise_grid",
+      "classifier": "Logistic Regression",
+      "clf_key": "lr",
+      "n_features": 16,
+      "n_inputs": 16,
+      "best_params": "{\"C\": 100.0}",
+      "cv_accuracy": 0.5595000000000001,
+      "train_accuracy": 0.5653,
+      "test_accuracy": 0.577,
+      "precision": 0.5734732824427481,
+      "recall": 0.601,
+      "f1": 0.5869140625,
+      "roc_auc": 0.5857749999999999,
+      "tn": 553,
+      "fp": 447,
+      "fn": 399,
+      "tp": 601,
+      "accuracy_ci_low": 0.5552209880408906,
+      "accuracy_ci_high": 0.5984837866777964,
+      "search_seconds": 0.34,
+      "label": "Noise level per region",
+      "accuracy_display": "57.70%",
+      "auc_display": "0.586",
+      "f1_display": "0.587",
+      "ci_display": "55.5\u201359.8%"
+    },
+    {
+      "feature_set": "Color noise (5)",
+      "set_key": "noise_color",
+      "classifier": "Logistic Regression",
+      "clf_key": "lr",
+      "n_features": 5,
+      "n_inputs": 5,
+      "best_params": "{\"C\": 0.1}",
+      "cv_accuracy": 0.5729,
+      "train_accuracy": 0.5737,
+      "test_accuracy": 0.5565,
+      "precision": 0.5505819158460161,
+      "recall": 0.615,
+      "f1": 0.5810108644307983,
+      "roc_auc": 0.5827,
+      "tn": 498,
+      "fp": 502,
+      "fn": 385,
+      "tp": 615,
+      "accuracy_ci_low": 0.5346395867490134,
+      "accuracy_ci_high": 0.578143786908205,
+      "search_seconds": 0.1,
+      "label": "Color noise",
+      "accuracy_display": "55.65%",
+      "auc_display": "0.583",
+      "f1_display": "0.581",
+      "ci_display": "53.5\u201357.8%"
+    },
+    {
+      "feature_set": "All noise features (53)",
+      "set_key": "noise_all",
+      "classifier": "Logistic Regression",
+      "clf_key": "lr",
+      "n_features": 53,
+      "n_inputs": 53,
+      "best_params": "{\"C\": 0.1}",
+      "cv_accuracy": 0.6728,
+      "train_accuracy": 0.6785,
+      "test_accuracy": 0.664,
+      "precision": 0.657088122605364,
+      "recall": 0.686,
+      "f1": 0.6712328767123288,
+      "roc_auc": 0.7189800000000001,
+      "tn": 642,
+      "fp": 358,
+      "fn": 314,
+      "tp": 686,
+      "accuracy_ci_low": 0.6430022833972567,
+      "accuracy_ci_high": 0.6843689250944923,
+      "search_seconds": 0.57,
+      "label": "All noise features",
+      "accuracy_display": "66.40%",
+      "auc_display": "0.719",
+      "f1_display": "0.671",
+      "ci_display": "64.3\u201368.4%"
+    },
+    {
+      "feature_set": "All noise features (53)",
+      "set_key": "noise_all",
+      "classifier": "RBF SVM",
+      "clf_key": "svm_rbf",
+      "n_features": 53,
+      "n_inputs": 53,
+      "best_params": "{\"C\": 10.0, \"gamma\": 0.018867924528301886}",
+      "cv_accuracy": 0.7685000000000001,
+      "train_accuracy": 0.9477,
+      "test_accuracy": 0.767,
+      "precision": 0.75,
+      "recall": 0.801,
+      "f1": 0.7746615087040619,
+      "roc_auc": 0.842567,
+      "tn": 733,
+      "fp": 267,
+      "fn": 199,
+      "tp": 801,
+      "accuracy_ci_low": 0.7479716846539881,
+      "accuracy_ci_high": 0.7850046120978229,
+      "search_seconds": 63.46,
+      "label": "All noise features",
+      "accuracy_display": "76.70%",
+      "auc_display": "0.843",
+      "f1_display": "0.775",
+      "ci_display": "74.8\u201378.5%"
+    },
+    {
+      "feature_set": "Spectral, Task 2 combined (1194)",
+      "set_key": "spectral",
+      "classifier": "Logistic Regression",
+      "clf_key": "lr",
+      "n_features": 1194,
+      "n_inputs": 100,
+      "best_params": "{\"C\": 0.1}",
+      "cv_accuracy": 0.7002,
+      "train_accuracy": 0.7109,
+      "test_accuracy": 0.688,
+      "precision": 0.6825242718446602,
+      "recall": 0.703,
+      "f1": 0.6926108374384237,
+      "roc_auc": 0.748771,
+      "tn": 673,
+      "fp": 327,
+      "fn": 297,
+      "tp": 703,
+      "accuracy_ci_low": 0.6673507904916167,
+      "accuracy_ci_high": 0.707928399730632,
+      "search_seconds": 10.59,
+      "label": "Combined spectral features",
+      "accuracy_display": "68.80%",
+      "auc_display": "0.749",
+      "f1_display": "0.693",
+      "ci_display": "66.7\u201370.8%"
+    },
+    {
+      "feature_set": "Spectral, Task 2 combined (1194)",
+      "set_key": "spectral",
+      "classifier": "RBF SVM",
+      "clf_key": "svm_rbf",
+      "n_features": 1194,
+      "n_inputs": 100,
+      "best_params": "{\"C\": 10.0, \"gamma\": 0.001}",
+      "cv_accuracy": 0.7404000000000001,
+      "train_accuracy": 0.8715,
+      "test_accuracy": 0.742,
+      "precision": 0.7287334593572778,
+      "recall": 0.771,
+      "f1": 0.749271137026239,
+      "roc_auc": 0.8099620000000001,
+      "tn": 713,
+      "fp": 287,
+      "fn": 229,
+      "tp": 771,
+      "accuracy_ci_low": 0.7223734262506247,
+      "accuracy_ci_high": 0.7606987228652489,
+      "search_seconds": 129.66,
+      "label": "Combined spectral features",
+      "accuracy_display": "74.20%",
+      "auc_display": "0.810",
+      "f1_display": "0.749",
+      "ci_display": "72.2\u201376.1%"
+    },
+    {
+      "feature_set": "Spectral + noise (1247)",
+      "set_key": "spectral_noise",
+      "classifier": "Logistic Regression",
+      "clf_key": "lr",
+      "n_features": 1247,
+      "n_inputs": 153,
+      "best_params": "{\"C\": 1.0}",
+      "cv_accuracy": 0.7350000000000001,
+      "train_accuracy": 0.7473,
+      "test_accuracy": 0.7215,
+      "precision": 0.7119617224880382,
+      "recall": 0.744,
+      "f1": 0.7276283618581907,
+      "roc_auc": 0.796353,
+      "tn": 699,
+      "fp": 301,
+      "fn": 256,
+      "tp": 744,
+      "accuracy_ci_low": 0.7014440858739672,
+      "accuracy_ci_high": 0.7407066621804377,
+      "search_seconds": 18.76,
+      "label": "Spectral + noise residual",
+      "accuracy_display": "72.15%",
+      "auc_display": "0.796",
+      "f1_display": "0.728",
+      "ci_display": "70.1\u201374.1%"
+    },
+    {
+      "feature_set": "Spectral + noise (1247)",
+      "set_key": "spectral_noise",
+      "classifier": "RBF SVM",
+      "clf_key": "svm_rbf",
+      "n_features": 1247,
+      "n_inputs": 153,
+      "best_params": "{\"C\": 100.0, \"gamma\": 0.0006535947712418301}",
+      "cv_accuracy": 0.7766000000000001,
+      "train_accuracy": 0.9831,
+      "test_accuracy": 0.7835,
+      "precision": 0.7798617966436328,
+      "recall": 0.79,
+      "f1": 0.7848981619473423,
+      "roc_auc": 0.857344,
+      "tn": 777,
+      "fp": 223,
+      "fn": 210,
+      "tp": 790,
+      "accuracy_ci_low": 0.7649154586282094,
+      "accuracy_ci_high": 0.8009975755633201,
+      "search_seconds": 164.29,
+      "label": "Spectral + noise residual",
+      "accuracy_display": "78.35%",
+      "auc_display": "0.857",
+      "f1_display": "0.785",
+      "ci_display": "76.5\u201380.1%"
+    }
+  ],
+  "noise_pairs": [
+    {
+      "baseline": "Spectral, Task 2 combined (1194) + Logistic Regression",
+      "candidate": "Spectral + noise (1247) + Logistic Regression",
+      "baseline_key": "spectral/lr",
+      "candidate_key": "spectral_noise/lr",
+      "baseline_accuracy": 0.688,
+      "candidate_accuracy": 0.7215,
+      "baseline_only_correct": 145,
+      "candidate_only_correct": 212,
+      "p_value": 0.0004611939738788928,
+      "p_display": "0.00046",
+      "gain_display": "+3.35 points"
+    },
+    {
+      "baseline": "Spectral, Task 2 combined (1194) + RBF SVM",
+      "candidate": "Spectral + noise (1247) + RBF SVM",
+      "baseline_key": "spectral/svm_rbf",
+      "candidate_key": "spectral_noise/svm_rbf",
+      "baseline_accuracy": 0.742,
+      "candidate_accuracy": 0.7835,
+      "baseline_only_correct": 129,
+      "candidate_only_correct": 212,
+      "p_value": 8.146432734305247e-06,
+      "p_display": "< 0.0001",
+      "gain_display": "+4.15 points"
+    },
+    {
+      "baseline": "Spectral, Task 2 combined (1194) + Logistic Regression",
+      "candidate": "All noise features (53) + Logistic Regression",
+      "baseline_key": "spectral/lr",
+      "candidate_key": "noise_all/lr",
+      "baseline_accuracy": 0.688,
+      "candidate_accuracy": 0.664,
+      "baseline_only_correct": 376,
+      "candidate_only_correct": 328,
+      "p_value": 0.07642314483547794,
+      "p_display": "0.076",
+      "gain_display": "-2.40 points"
+    },
+    {
+      "baseline": "Spectral, Task 2 combined (1194) + RBF SVM",
+      "candidate": "All noise features (53) + RBF SVM",
+      "baseline_key": "spectral/svm_rbf",
+      "candidate_key": "noise_all/svm_rbf",
+      "baseline_accuracy": 0.742,
+      "candidate_accuracy": 0.767,
+      "baseline_only_correct": 265,
+      "candidate_only_correct": 315,
+      "p_value": 0.04179717456862387,
+      "p_display": "0.042",
+      "gain_display": "+2.50 points"
+    }
+  ],
+  "noise_best": {
+    "feature_set": "All noise features (53)",
+    "set_key": "noise_all",
+    "classifier": "RBF SVM",
+    "clf_key": "svm_rbf",
+    "n_features": 53,
+    "n_inputs": 53,
+    "best_params": "{\"C\": 10.0, \"gamma\": 0.018867924528301886}",
+    "cv_accuracy": 0.7685000000000001,
+    "train_accuracy": 0.9477,
+    "test_accuracy": 0.767,
+    "precision": 0.75,
+    "recall": 0.801,
+    "f1": 0.7746615087040619,
+    "roc_auc": 0.842567,
+    "tn": 733,
+    "fp": 267,
+    "fn": 199,
+    "tp": 801,
+    "accuracy_ci_low": 0.7479716846539881,
+    "accuracy_ci_high": 0.7850046120978229,
+    "search_seconds": 63.46,
+    "label": "All noise features",
+    "accuracy_display": "76.70%",
+    "auc_display": "0.843",
+    "f1_display": "0.775",
+    "ci_display": "74.8\u201378.5%"
   },
   "progression": [
     {
@@ -784,6 +1234,12 @@
       "label": "Combined + PCA + RBF SVM",
       "value": 0.742,
       "display": "74.20%",
+      "kind": "feature"
+    },
+    {
+      "label": "Spectral + noise residual + RBF SVM",
+      "value": 0.7835,
+      "display": "78.35%",
       "kind": "best"
     }
   ],
@@ -806,14 +1262,6 @@
     "test": "2,000"
   },
   "figure_sizes": {
-    "/docs/figures/filtering_sampling.png": {
-      "width": 2400,
-      "height": 1400
-    },
-    "/docs/figures/rajuface_distributions.png": {
-      "width": 2400,
-      "height": 760
-    },
     "/docs/figures/rajuface_transforms.png": {
       "width": 3250,
       "height": 1200
@@ -826,25 +1274,53 @@
       "width": 2600,
       "height": 1200
     },
-    "/docs/figures/faces/band_features.png": {
+    "/docs/figures/rajuface_distributions.png": {
       "width": 2400,
-      "height": 920
+      "height": 760
+    },
+    "/docs/figures/filtering_sampling.png": {
+      "width": 2400,
+      "height": 1400
+    },
+    "/docs/figures/task3/classifiers.png": {
+      "width": 2600,
+      "height": 960
+    },
+    "/docs/figures/noise/noise_effects.png": {
+      "width": 3200,
+      "height": 1600
+    },
+    "/docs/figures/noise/noise_level.png": {
+      "width": 2400,
+      "height": 840
+    },
+    "/docs/figures/noise/noise_examples.png": {
+      "width": 2200,
+      "height": 1480
+    },
+    "/docs/figures/noise/noise_classification.png": {
+      "width": 2600,
+      "height": 960
+    },
+    "/docs/figures/noise/noise_acf.png": {
+      "width": 2600,
+      "height": 840
+    },
+    "/docs/figures/faces/grid_effects.png": {
+      "width": 2600,
+      "height": 880
+    },
+    "/docs/figures/faces/radial_spectrum.png": {
+      "width": 2400,
+      "height": 800
     },
     "/docs/figures/faces/classification.png": {
       "width": 2400,
       "height": 840
     },
-    "/docs/figures/faces/classification_basic.png": {
+    "/docs/figures/faces/band_features.png": {
       "width": 2400,
-      "height": 840
-    },
-    "/docs/figures/faces/face_examples.png": {
-      "width": 1500,
-      "height": 1400
-    },
-    "/docs/figures/faces/grid_effects.png": {
-      "width": 2600,
-      "height": 880
+      "height": 920
     },
     "/docs/figures/faces/mean_spectra.png": {
       "width": 3000,
@@ -854,27 +1330,27 @@
       "width": 3000,
       "height": 960
     },
-    "/docs/figures/faces/radial_spectrum.png": {
-      "width": 2400,
-      "height": 800
-    },
     "/docs/figures/faces/real_vs_fake.png": {
       "width": 1440,
       "height": 780
     },
-    "/docs/figures/task3/classifiers.png": {
-      "width": 2600,
-      "height": 960
+    "/docs/figures/faces/face_examples.png": {
+      "width": 1500,
+      "height": 1400
+    },
+    "/docs/figures/faces/classification_basic.png": {
+      "width": 2400,
+      "height": 840
     },
     "/0000-10-real-dct.png": {
       "width": 640,
       "height": 480
     },
-    "/0000-10-real-dwt.png": {
+    "/1000-10-fake-dwt.png": {
       "width": 1400,
       "height": 800
     },
-    "/1000-10-fake-dwt.png": {
+    "/0000-10-real-dwt.png": {
       "width": 1400,
       "height": 800
     },
@@ -887,7 +1363,10 @@
   "source_sha256": {
     "faces_metrics.csv": "46b8a4b0a956eb1ba4b1ebba36293924001b58128eb1ae46cc3d24df4c080502",
     "task3_metrics.csv": "defecd7873fdcfacbc6c65c5ca67b0b3ec45c2fd56175244237283da182984ec",
-    "faces_metadata.json": "4e5b676155758221e84134a18ca3fc2f84863a1bdd5c50074ecd4323abaf7633",
-    "task3_metadata.json": "abf67c3f18ecc5f7a761280f334201e9f6ee5fdc1b5d2e2eb061b360343c0b2a"
+    "faces_metadata.json": "1c7b66c890366400332a75860814a3797e1b02daf3c66bb7d9f0e3fbb516adb2",
+    "task3_metadata.json": "9393c7fefd0c5c0ad132b6b045c54877e32985400ce75807372aded73813e991",
+    "noise_metrics.csv": "5a0c2a6fbec6bfc242414134baf4033cac72066cb202a576a95571b3b3542df0",
+    "noise_paired_tests.csv": "288ea663c7c8f3b672d7830fffd5ffdbccda4a57e9329ff4793513aab08ebb40",
+    "noise_metadata.json": "8cdeedade296825407c6aa05014d56bc8913579b42ed161e7f515f4db327aef7"
   }
 }

@@ -5,6 +5,7 @@ import time
 import warnings
 
 import numpy as np
+from sklearn.compose import ColumnTransformer
 from sklearn.decomposition import PCA
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
@@ -33,6 +34,28 @@ def make_search(name: str, n_features: int, seed: int) -> GridSearchCV:
     classifier, grid = classifier_and_grid(name, n_inputs, seed)
     steps.append(("clf", classifier))
     return GridSearchCV(Pipeline(steps), {f"clf__{k}": v for k, v in grid.items()},
+                        scoring="accuracy", n_jobs=-1, refit=True,
+                        cv=StratifiedKFold(5, shuffle=True, random_state=seed))
+
+
+def make_joint_search(name: str, n_reduced: int, n_passthrough: int,
+                      seed: int) -> GridSearchCV:
+    """Two-block variant of make_search for [wide block | small block] matrices.
+
+    The first ``n_reduced`` columns are standardized and reduced to 100 PCA
+    components; the remaining ``n_passthrough`` columns are only standardized, so
+    a small feature group is not drowned out by a wide one. Everything is fitted
+    inside the training folds, with the same classifiers, grids, and CV as
+    make_search (RBF gamma scales with the 100 + n_passthrough model inputs).
+    """
+    reduced = Pipeline([("scale", StandardScaler()),
+                        ("pca", PCA(n_components=PCA_COMPONENTS, random_state=seed))])
+    features = ColumnTransformer([
+        ("reduced", reduced, list(range(n_reduced))),
+        ("passthrough", StandardScaler(), list(range(n_reduced, n_reduced + n_passthrough)))])
+    classifier, grid = classifier_and_grid(name, PCA_COMPONENTS + n_passthrough, seed)
+    return GridSearchCV(Pipeline([("features", features), ("clf", classifier)]),
+                        {f"clf__{k}": v for k, v in grid.items()},
                         scoring="accuracy", n_jobs=-1, refit=True,
                         cv=StratifiedKFold(5, shuffle=True, random_state=seed))
 

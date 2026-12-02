@@ -16,7 +16,7 @@
 .pipeline li:not(:last-child)::after { content: "→"; position: absolute; top: 0.65rem; right: -1rem; color: var(--color-accent-blue); }
 .pipeline strong { display: block; font-size: 0.9375rem; color: var(--michigan-blue); }
 .pipeline span { font-size: 0.875rem; color: var(--color-text-secondary); display: block; margin-top: 0.4rem; }
-.findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; }
 .finding { border-top: 3px solid var(--michigan-blue); padding-top: 1rem; }
 .finding h3 { margin-top: 0; }
 .finding p { color: var(--color-text-secondary); }

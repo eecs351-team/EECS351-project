@@ -25,7 +25,7 @@ What is done, what changed along the way, and what comes next.
 | [Other classifiers (Task 3)](../docs/task3.md) | Done | Six-classifier comparison; see canonical Results |
 | Final untouched test set | Next | See below |
 | Compression and resizing tests | Next | See below |
-| Noise-residual feature | Next | See below |
+| [Noise-residual features (Task 4)](../docs/task4.md) | Done | 53 classical noise features; with spectral features, best 78.4% (significant gain); see canonical Results |
 | Explaining the model | Next | See below |
 
 ## What changed from the proposal
@@ -51,10 +51,9 @@ What is done, what changed along the way, and what comes next.
    shrinking and once without. This shows how robust the detector is, and tests our explanation
    that the dataset's own resizing removed most generator traces. It also applies the course's
    sampling and aliasing topic to real images.
-3. **Try a noise-residual feature.** Subtracting a smoothed (low-pass filtered) copy of each
-   image leaves its fine noise. Camera photographs contain sensor noise that generated images
-   may lack, so the residual's frequency content could help. This applies the course's linear
-   filtering topic.
+3. **Test the noise features under compression.** The noise-residual study (done) showed that
+   fine noise carries information the spectrum does not. Noise is the first thing JPEG removes,
+   so the recompression test should report noise and spectral features separately.
 4. **Explain the model.** Show which frequencies the Logistic Regression weights rely on, next
    to where the two classes differ most.
 5. **Final evaluation and report.** Fix the final features and classifiers, evaluate them once

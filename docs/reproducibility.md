@@ -52,6 +52,7 @@ python -m src.experiments.cifake_analysis --help
 python -m src.experiments.rajuface_analysis --help
 python -m src.experiments.feature_comparison --help
 python -m src.experiments.classifier_comparison --help
+python -m src.experiments.noise_residual --help
 
 python demo.py --output-dir outputs/cifake-demo-new
 python -m src.experiments.cifake_analysis --train-per-class 1000 --test-per-class 200 --seed 42 --output-dir outputs/cifake-new
@@ -61,6 +62,7 @@ python -m src.experiments.rajuface_analysis --per-class 200 --seed 42 --revision
 # Historical face configuration: 10,000 train / 2,000 test images total.
 python -m src.experiments.feature_comparison --train-per-class 5000 --test-per-class 1000 --seed 42 --output-dir outputs/faces-new
 python -m src.experiments.classifier_comparison --features-dir outputs/faces-new/features --seed 42 --output-dir outputs/classifiers-new
+python -m src.experiments.noise_residual --spectral-dir outputs/faces-new/features --seed 42 --output-dir outputs/noise-new
 
 # Optional existing compression control, kept separate from the historical run.
 python -m src.experiments.feature_comparison --recompress-quality 90 --output-dir outputs/faces-q90-new
@@ -80,6 +82,7 @@ maximum scan 10,000, split `test`, revision `main`. Pin a revision to reproduce 
 | RajuFace | `outputs/rajuface/demo` | Selected-split feature/summary CSVs, 2 figures, revision/schema metadata |
 | Feature comparison | `outputs/faces` | 12-group metrics, train/test and mean-spectra NPZ, 9 figures, metadata |
 | Classifier comparison | `outputs/task3` | 18-row metrics, classifier figure, grids/counts/version metadata |
+| Noise residual | `outputs/noise_residual` | 12-row metrics with 95% intervals, paired McNemar tests, noise/correctness NPZ, 5 figures, metadata |
 
 Recompression skips the JPEG classifier control as before. Feature NPZ keys remain
 `records`, `labels`, `table_sums`, `band`, `radial`, `radial_hann`, `dct_blocks`,

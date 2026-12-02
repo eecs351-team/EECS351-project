@@ -46,6 +46,36 @@ The mean spectra and the measured effect on Hann radial features are presented
 together in [Results](../results/index.md#hann-window-comparison). Shape and level
 diagnostics respectively subtract or retain the mean of each Hann log-radial vector.
 
+## Noise residuals
+
+A smoothing (low-pass) filter keeps an image's content; what it removes, the
+**residual**, keeps fine noise and texture. Camera photographs carry sensor noise
+that a generator does not reproduce exactly, so the residual is a second view of
+the image that complements its spectrum.
+
+$$
+r = I - (g_\sigma * I), \qquad \sigma = 1\ \text{pixel}
+$$
+
+Two other classical residuals are used: the edge-preserving median residual
+\(I - \mathrm{median}_{3\times3}(I)\), and the finest diagonal db4 wavelet band,
+whose robust noise estimate is \(\hat\sigma = \mathrm{median}(|HH_1|)/0.6745\).
+
+| Group | Dimensions | What it measures |
+| --- | ---: | --- |
+| Noise level | 6 | Wavelet MAD estimate, residual spread, flat-block percentiles |
+| Noise vs. brightness | 8 | Residual variance in flat 8 × 8 blocks for 8 brightness bins |
+| Residual statistics | 6 | Skewness, kurtosis, and near-zero fraction of both residuals |
+| Residual autocorrelation | 12 | Correlation of neighboring residual values within ±2 pixels |
+| Noise level per region | 16 | Wavelet noise estimate on each tile of a 4 × 4 face grid |
+| Color noise | 5 | Correlation of R, G, B residuals; chroma-to-luma noise ratios |
+| All noise features | 53 | All six groups |
+
+Noise features are standardized inside the training folds. When they are joined
+to the 1,194 spectral features, PCA reduces only the spectral columns to 100
+components, so the 53 noise columns are not outweighed. Definitions and synthetic
+checks are in the [noise-residual report](../../docs/task4.md#features).
+
 ## Classifiers
 
 **Feature comparison** holds the model family fixed: StandardScaler followed by
@@ -69,12 +99,13 @@ See [model equations and grids](../classification.md) and
 | Course concept | Implemented work and scope |
 | --- | --- |
 | Basis representations and frequency | FFT, DCT, DWT, energy ratios, and Hann windowing |
-| Linear filtering | Synthetic 25-tap FIR low-pass and high-pass residual |
+| Linear filtering | Synthetic 25-tap FIR low-pass and high-pass residual; Gaussian low-pass noise residuals on the face images |
 | Sampling and aliasing | Synthetic twofold decimation with and without prefiltering |
 | Out-of-class techniques | Logistic Regression and five additional classifiers |
 
 The [filtering and sampling demonstration](filtering-sampling.md) uses a synthetic
-signal. Resizing and noise-residual studies on the face data remain planned.
+signal. The noise-residual study applies low-pass filtering to the face images;
+a resizing study on the face data remains planned.
 Course coverage has not been formally confirmed by the instructor.
 
 <details markdown="block"><summary>Implementation contracts and detailed derivations</summary>
@@ -82,6 +113,7 @@ Course coverage has not been formally confirmed by the instructor.
 - [FFT equations](fft.md), [DCT equations](dct.md), [DWT equations](dwt.md).
 - [Full feature definitions and extraction details](../../docs/task2.md#features).
 - [Classifier pipelines and hyperparameter grids](../../docs/task3.md).
+- [Noise-residual definitions, results, and limitations](../../docs/task4.md).
 - [Software architecture](../../docs/architecture.md).
 
 </details>

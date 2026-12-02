@@ -6,7 +6,7 @@ nav_order: 3
 
 # Software architecture
 
-The four experiments coordinate reusable functional modules. Numerical methods,
+The five experiments coordinate reusable functional modules. Numerical methods,
 sample order, estimator settings, and historical artifact contracts are preserved.
 There is no plugin framework, dataset inheritance hierarchy, or new dependency.
 
@@ -16,31 +16,36 @@ src/
   data/
     cifake.py                    Local image validation and balanced iteration
     rajuface_stream.py           Revision-pinned HF streams and bounded sampling
-    face_parquet.py              JPEG decoding, tables, balanced parquet selection
+    face_parquet.py              JPEG decoding (grayscale or RGB), tables, balanced parquet selection
     preprocessing.py             Native Pillow grayscale / float64 normalization
   features/
     transforms.py               Validated FFT, orthonormal DCT-II, db4 DWT
     band_features.py            Eleven ordered energy/concentration features
     spectral.py                 Radial/Hann spectra, DCT blocks, grid features
+    noise.py                    Noise residuals (Gaussian, median, wavelet) and 53 noise features
     registry.py                 Stored groups, report groups, matrix assembly
   models/
     logistic.py                 Feature comparison's LogisticRegressionCV
     classifiers.py              Six estimators and their unchanged grids
-    model_selection.py          Pipeline, conditional PCA, GridSearchCV, evaluation
+    model_selection.py          Pipeline, conditional PCA, GridSearchCV, evaluation;
+                                two-block PCA + passthrough search (make_joint_search)
   evaluation/
     metrics.py                  FAKE-positive metrics and continuous scores
-    statistics.py               Class summaries, effect sizes, JPEG statistics
+    statistics.py               Class summaries, effect sizes, JPEG statistics,
+                                Wilson intervals, exact McNemar test
   visualization/
     transforms.py               Shared-scale transform and RGB example panels
     distributions.py            Distributions, band effects and weights
     spectra.py                  Mean spectra, radial profiles, spatial effects
     classification.py          Feature/classifier comparisons and confusion plots
     sampling.py                Synthetic FIR, downsampling and aliasing
+    noise.py                   Residual examples, noise level, autocorrelation, effects
   experiments/
     cifake_analysis.py          Local CIFAKE orchestration and CLI
     rajuface_analysis.py        Streamed exploratory analysis and CLI
     feature_comparison.py      JPEG-to-features-to-logistic orchestration and CLI
     classifier_comparison.py   Cached-features-to-classifiers orchestration and CLI
+    noise_residual.py          RGB-to-noise-features, joined spectral + noise models, CLI
   utils/
     cli.py                      Positive-integer argument validators
     io.py                       Ordered serialization, NPZ loading, staged copying
@@ -74,7 +79,10 @@ RajuFace resolves the Hub revision and schema before bounded encoded-row samplin
 then publishes its stage by rename. Feature comparison orchestrates JPEG loading,
 all stored features, training summaries, distinct logistic fits, plots, and exports.
 Classifier comparison assembles cached matrices, runs the six grid searches,
-plots, and saves metrics and metadata.
+plots, and saves metrics and metadata. Noise residual decodes the same seeded
+images in RGB, extracts the noise groups, joins them to the feature comparison's
+spectral NPZ by record ID (rejecting mismatched records), runs LR / RBF SVM
+searches, and saves metrics, paired McNemar tests, figures, and metadata.
 
 ## Feature contracts
 

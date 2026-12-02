@@ -51,7 +51,9 @@ secondary resources. Keep full numerical result tables on Results.
 ## Update result data
 
 Published source files remain in `docs/results/`: `faces_metrics.csv`,
-`task3_metrics.csv`, `faces_metadata.json`, and `task3_metadata.json`. Do not modify
+`task3_metrics.csv`, `faces_metadata.json`, `task3_metadata.json`, and the
+noise-residual records `noise_metrics.csv`, `noise_paired_tests.csv`, and
+`noise_metadata.json`. Do not modify
 historical records to change a chart. For a genuinely new experiment, retain the
 old artifacts, add a new version of the records, and deliberately update the
 generator's source selection and narrative.
@@ -64,8 +66,9 @@ python scripts/sync_site_data.py --check
 The generator reads every feature/classifier row, validates scores and confusion
 counts, derives the best row and headline progression, records source SHA-256
 hashes, and extracts PNG dimensions. It requires only Python's standard library.
-It intentionally requires review when the published 12-group/18-configuration
-scope changes. Commit regenerated `_data/research.json` with the content update.
+It intentionally requires review when the published 12-group/18-configuration/
+12-noise-row/4-pair scope changes. It also checks that the noise experiment used
+the same image counts and that its spectral rows reproduce the classifier rows. Commit regenerated `_data/research.json` with the content update.
 GitHub Pages consumes that committed file; no custom plugin or Node build is used.
 
 Liquid renders headline metrics, static bars, exact tables, split counts, and the

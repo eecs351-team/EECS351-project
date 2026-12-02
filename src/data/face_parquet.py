@@ -19,13 +19,15 @@ from .preprocessing import to_grayscale
 IMAGE_SIZE = (256, 256)
 
 
-def decode_face(data: bytes, recompress_quality: int | None = None
+def decode_face(data: bytes, recompress_quality: int | None = None, color: bool = False
                 ) -> tuple[np.ndarray, int | None]:
     """JPEG bytes -> ITU-R 601 L grayscale in [0, 1], plus the luminance table sum.
 
     The quantization-table sum is a compression fingerprint: a smaller sum means
     finer quantization (higher JPEG quality). With ``recompress_quality`` both
     classes are re-encoded identically before conversion to remove that cue.
+    With ``color`` the decoded H x W x 3 float64 RGB array in [0, 1] is returned
+    instead of grayscale (used by the noise-residual experiment).
     """
     with Image.open(BytesIO(data)) as image:
         if (image.height, image.width) != IMAGE_SIZE:
@@ -40,11 +42,13 @@ def decode_face(data: bytes, recompress_quality: int | None = None
         with Image.open(buffer) as image:
             table_sum = int(sum(image.quantization[0]))
             rgb = image.convert("RGB")
+    if color:
+        return np.asarray(rgb, dtype=np.float64) / 255.0, table_sum
     return to_grayscale(rgb), table_sum
 
 
 def iter_faces(shard: Path, split: str, per_class: int, seed: int, report: dict,
-               recompress_quality: int | None = None):
+               recompress_quality: int | None = None, color: bool = False):
     """Yield (record id, label, image, table sum) for a balanced, seeded subset.
 
     The shard's own ``label`` column uses real=0 and fake=1, matching LABELS.
@@ -69,7 +73,8 @@ def iter_faces(shard: Path, split: str, per_class: int, seed: int, report: dict,
                 break
             record = f"{shard.name}#{row}"
             try:
-                image, table_sum = decode_face(images[row].as_py()["bytes"], recompress_quality)
+                image, table_sum = decode_face(images[row].as_py()["bytes"], recompress_quality,
+                                               color)
             except (OSError, UnidentifiedImageError, ValueError) as error:
                 counts["skipped"].append({"image_path": record, "reason": str(error)})
                 warnings.warn(f"Skipping {record}: {error}", stacklevel=2)

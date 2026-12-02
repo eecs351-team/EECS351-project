@@ -1,0 +1,5 @@
+baseline,candidate,baseline_key,candidate_key,baseline_accuracy,candidate_accuracy,baseline_only_correct,candidate_only_correct,p_value
+"Spectral, Task 2 combined (1194) + Logistic Regression",Spectral + noise (1247) + Logistic Regression,spectral/lr,spectral_noise/lr,0.688,0.7215,145,212,0.0004611939738788928
+"Spectral, Task 2 combined (1194) + RBF SVM",Spectral + noise (1247) + RBF SVM,spectral/svm_rbf,spectral_noise/svm_rbf,0.742,0.7835,129,212,8.146432734305247e-06
+"Spectral, Task 2 combined (1194) + Logistic Regression",All noise features (53) + Logistic Regression,spectral/lr,noise_all/lr,0.688,0.664,376,328,0.07642314483547794
+"Spectral, Task 2 combined (1194) + RBF SVM",All noise features (53) + RBF SVM,spectral/svm_rbf,noise_all/svm_rbf,0.742,0.767,265,315,0.04179717456862387

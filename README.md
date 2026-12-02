@@ -178,8 +178,18 @@ stratified training folds. Feature comparison retains its distinct
 [Feature metrics](docs/results/faces_metrics.csv) and
 [classifier metrics](docs/results/task3_metrics.csv) are historical evidence;
 the [feature discussion](docs/task2.md) and [classifier discussion](docs/task3.md)
-explain the results and limitations. The best model has TN=713, FP=287, FN=229,
-TP=771 and F1=0.749271137026239. These results concern one dataset/generator.
+explain the results and limitations. The best spectral model has TN=713, FP=287,
+FN=229, TP=771 and F1=0.749271137026239.
+
+The noise-residual experiment removes each face's smooth content with a Gaussian
+low-pass filter and describes the residual with 53 classical features (wavelet
+MAD noise level, noise vs. brightness, residual statistics and autocorrelation,
+per-region noise, color-channel noise). Noise features alone reach 0.767 with an
+RBF SVM; added to the spectral features they reach **0.784** (AUC 0.857), a
+significant gain over spectral features alone (exact McNemar p < 0.0001). See
+[noise metrics](docs/results/noise_metrics.csv), [paired tests](docs/results/noise_paired_tests.csv),
+and the [noise-residual discussion](docs/task4.md). These results concern one
+dataset/generator, and the test set has informed earlier research choices.
 
 ## Installation
 
@@ -224,6 +234,9 @@ $rajuRevision = '1f99c8e831601e3a300dd3de670df23384a9be6c'
 # Reuse exported arrays for all six classifiers
 .venv/Scripts/python.exe -m src.experiments.classifier_comparison --features-dir outputs/faces-new/features --seed 42 --output-dir outputs/classifiers-new
 
+# Noise-residual features, joined to the exported spectral arrays (~15 min)
+.venv/Scripts/python.exe -m src.experiments.noise_residual --spectral-dir outputs/faces-new/features --seed 42 --output-dir outputs/noise-new
+
 # Offline mathematical, sampling, export, classifier, and regression checks
 .venv/Scripts/python.exe -m unittest discover -s tests -v
 ```
@@ -252,11 +265,11 @@ requirements.txt         Existing CPU dependencies
 src/
   config.py              Shared REAL/FAKE label mapping
   data/                  CIFAKE files, RajuFace streams, face parquet, preprocessing
-  features/              Transforms, eleven band ratios, spectral features, registry
+  features/              Transforms, eleven band ratios, spectral and noise features, registry
   models/                Logistic CV, six classifiers, fold-fitted grid searches
-  evaluation/            Metrics and descriptive statistics
-  visualization/         Transform, distribution, spectral, classifier, sampling plots
-  experiments/           Four executable semantic workflows
+  evaluation/            Metrics, descriptive statistics, Wilson intervals, McNemar test
+  visualization/         Transform, distribution, spectral, classifier, sampling, noise plots
+  experiments/           Five executable semantic workflows
   utils/                 CLI types and artifact serialization/publication
 tests/                   Original tests under semantic names plus architecture/I/O tests
   regression/            Frozen numerical, feature, model and legacy-NPZ contracts
@@ -265,14 +278,14 @@ docs/
   reproducibility.md     Setup, commands, versions, artifact contracts
   refactoring-report.md  Audit, migration, validation and preservation report
   experiments/           Current workflow guides
-  task1.md, task2.md, task3.md, rajuface.md  Published technical discussions (URLs kept)
+  task1.md ... task4.md, rajuface.md  Published technical discussions (URLs kept)
   figures/, results/     Unmodified historical evidence
   *.pdf                  Original course reports
 pages/, _includes/, _sass/, index.md, _config.yml  Existing GitHub Pages site
 datasets/, outputs/, tmp/  Local data, generated runs and verification files (ignored)
 ```
 
-The [architecture guide](docs/architecture.md) lists every source module. All four
+The [architecture guide](docs/architecture.md) lists every source module. All five
 entry points support `--help`. Run tests with `python -m unittest discover -s tests -v`.
 
 ## Limitations and Future Work

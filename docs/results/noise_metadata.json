@@ -1,0 +1,156 @@
+{
+  "dataset": "140k Real and Fake Faces (FFHQ vs StyleGAN), Hugging Face parquet",
+  "train_file": "validation-00000-of-00002.parquet",
+  "test_file": "test-00000-of-00002.parquet",
+  "seed": 42,
+  "labels": {
+    "REAL": 0,
+    "FAKE": 1
+  },
+  "counts": {
+    "train": {
+      "REAL": {
+        "available": 5000,
+        "requested": 5000,
+        "processed": 5000,
+        "skipped": []
+      },
+      "FAKE": {
+        "available": 5000,
+        "requested": 5000,
+        "processed": 5000,
+        "skipped": []
+      }
+    },
+    "test": {
+      "REAL": {
+        "available": 5000,
+        "requested": 1000,
+        "processed": 1000,
+        "skipped": []
+      },
+      "FAKE": {
+        "available": 5000,
+        "requested": 1000,
+        "processed": 1000,
+        "skipped": []
+      }
+    }
+  },
+  "preprocessing": "JPEG -> RGB in [0, 1]; grayscale = Pillow L (ITU-R 601), identical to the feature comparison; native 256x256",
+  "residuals": {
+    "gaussian": "I - gaussian_filter(I, sigma=1, mode='reflect')",
+    "median": "I - median_filter(I, size=3, mode='reflect')",
+    "wavelet": "level-1 diagonal band of db4 DWT (periodization); sigma = median(|HH1|) / 0.6745"
+  },
+  "features": {
+    "noise_level": [
+      "log wavelet MAD sigma",
+      "log Gaussian residual std",
+      "log median residual std",
+      "log block std p10",
+      "log block std p25",
+      "log block std p50"
+    ],
+    "noise_nlf": [
+      "log flat variance, brightness 0.000-0.125",
+      "log flat variance, brightness 0.125-0.250",
+      "log flat variance, brightness 0.250-0.375",
+      "log flat variance, brightness 0.375-0.500",
+      "log flat variance, brightness 0.500-0.625",
+      "log flat variance, brightness 0.625-0.750",
+      "log flat variance, brightness 0.750-0.875",
+      "log flat variance, brightness 0.875-1.000"
+    ],
+    "noise_stats": [
+      "Gaussian residual skewness",
+      "Gaussian residual log kurtosis",
+      "Gaussian residual near-zero fraction",
+      "median residual skewness",
+      "median residual log kurtosis",
+      "median residual zero fraction"
+    ],
+    "noise_acf": [
+      "ACF lag (0,1)",
+      "ACF lag (0,2)",
+      "ACF lag (1,-2)",
+      "ACF lag (1,-1)",
+      "ACF lag (1,0)",
+      "ACF lag (1,1)",
+      "ACF lag (1,2)",
+      "ACF lag (2,-2)",
+      "ACF lag (2,-1)",
+      "ACF lag (2,0)",
+      "ACF lag (2,1)",
+      "ACF lag (2,2)"
+    ],
+    "noise_grid": [
+      "tile r0 c0 log MAD sigma",
+      "tile r0 c1 log MAD sigma",
+      "tile r0 c2 log MAD sigma",
+      "tile r0 c3 log MAD sigma",
+      "tile r1 c0 log MAD sigma",
+      "tile r1 c1 log MAD sigma",
+      "tile r1 c2 log MAD sigma",
+      "tile r1 c3 log MAD sigma",
+      "tile r2 c0 log MAD sigma",
+      "tile r2 c1 log MAD sigma",
+      "tile r2 c2 log MAD sigma",
+      "tile r2 c3 log MAD sigma",
+      "tile r3 c0 log MAD sigma",
+      "tile r3 c1 log MAD sigma",
+      "tile r3 c2 log MAD sigma",
+      "tile r3 c3 log MAD sigma"
+    ],
+    "noise_color": [
+      "corr R-G residual",
+      "corr R-B residual",
+      "corr G-B residual",
+      "log std(R-G) / std(Y)",
+      "log std(B-(R+G)/2) / std(Y)"
+    ]
+  },
+  "spectral_features": "outputs/faces_hann/features",
+  "classifiers": {
+    "noise_level": [
+      "lr"
+    ],
+    "noise_nlf": [
+      "lr"
+    ],
+    "noise_stats": [
+      "lr"
+    ],
+    "noise_acf": [
+      "lr"
+    ],
+    "noise_grid": [
+      "lr"
+    ],
+    "noise_color": [
+      "lr"
+    ],
+    "noise_all": [
+      "lr",
+      "svm_rbf"
+    ],
+    "spectral": [
+      "lr",
+      "svm_rbf"
+    ],
+    "spectral_noise": [
+      "lr",
+      "svm_rbf"
+    ]
+  },
+  "preprocessing_model": "StandardScaler fitted in training folds; the 1,194 spectral columns are reduced to 100 PCA components, noise columns are only standardized",
+  "model_selection": "GridSearchCV, accuracy, StratifiedKFold(5, shuffle), training only",
+  "uncertainty": "accuracy_ci_low/high: 95% Wilson score interval; paired_tests.csv: exact two-sided McNemar test on the same test images",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "PyWavelets": "1.9.0",
+    "Pillow": "12.3.0",
+    "scikit-learn": "1.9.1"
+  }
+}
