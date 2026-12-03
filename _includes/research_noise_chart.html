@@ -6,10 +6,10 @@
   <div data-noise-bars>
   {% assign groups = 'spectral,noise_all,spectral_noise' | split: ',' %}
   {% for group in groups %}{% assign rows = research.noise | where: 'set_key', group %}
-  <section class="noise-group"><h3>{{ rows[0].label }}</h3>
+  <section class="noise-group"><h3>{{ rows[0].label }}</h3><p class="small">{{ rows[0].n_features }} original features → {{ rows[0].n_inputs }} model inputs</p>
     <div class="bar-chart" role="group" aria-label="{{ rows[0].label }} test accuracy">
       <div class="chart-axis" aria-hidden="true"><span>0%</span><span>50% chance</span><span>100%</span></div>
-      {% for row in rows %}<div class="bar-row{% if row.set_key == research.best.set_key and row.clf_key == research.best.clf_key %} best{% endif %}"><div class="bar-label">{{ row.classifier }}</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: {{ row.test_accuracy | times: 100 }}%"></span></div><strong class="bar-value">{{ row.accuracy_display }}</strong></div><p class="small">{{ row.classifier }}: {{ row.ci_display }} · {{ row.n_features }} original features → {{ row.n_inputs }} model inputs</p>{% endfor %}
+      {% for row in rows %}<div class="bar-row{% if row.set_key == research.best.set_key and row.clf_key == research.best.clf_key %} best{% endif %}"><div class="bar-label">{{ row.classifier }}</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: {{ row.test_accuracy | times: 100 }}%"></span></div><strong class="bar-value">{{ row.accuracy_display }}</strong></div><p class="small">95% Wilson interval: {{ row.ci_display }}</p>{% endfor %}
     </div>
   </section>{% endfor %}
   </div>

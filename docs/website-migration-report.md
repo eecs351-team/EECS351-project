@@ -7,6 +7,10 @@ Consolidation date: December 3, 2026. Starting cutoff and fetched remote main:
 This report supplements the historical [redesign report](website-redesign-report.md);
 its dated validation results and design history remain intact.
 
+The contribution review below records the earlier audit. Current
+[Team descriptions](../pages/team.md) incorporate subsequent contributor-confirmed
+information; the current evidence conventions are in the maintenance guide.
+
 ## Latest research extension
 
 The fifth semantic workflow, `src.experiments.noise_residual`, describes fine

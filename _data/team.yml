@@ -1,52 +1,60 @@
-# Draft for team review. Audited through e73d562 on 2026-12-03.
-# Keep documented collaborative assignments when individual Git attribution is unavailable.
+# Review date: 2026-12-03 (America/New_York).
+# History cutoff: 0859f03a7d3fd7c500f2392341d7cc61e9bf8790, committed 2026-12-03.
+# Public profiles render only name, areas, and contribution text.
 - name: Ethan Kocheril
-  areas: "Experimental exploration · literature research · early project communication"
+  areas: "Research and experimental exploration"
   contributions:
-    - text: "Added early CIFAKE Fourier, cosine, and wavelet example figures and their README presentation."
-      basis: repository
-      evidence: [fcb3e0f]
-    - text: "Documented early DSP progress, classifier plans, and the change from GenImage to CIFAKE."
-      basis: repository
-      evidence: [08eae86, 05a1fcb]
-    - text: "Participated in experiments and paper research, as recorded in the team's documented assignments."
-      basis: documented
+    - text: "Contributed literature review and collaborative experimental exploration."
+      basis: documented_assignment
       evidence: [80ab312]
-  related_url: /pages/results/cifake.html
-  related_label: CIFAKE exploration
+    - text: "Contributed early CIFAKE transform visualizations and research documentation."
+      basis: repository_supported
+      evidence: [fcb3e0f, 08eae86, 05a1fcb]
+      evidence_note: "Commits establish adding figures and documentation, without claiming sole authorship of the underlying research."
 - name: Jiayuan Zhu
-  areas: "Spectral and residual experiments · statistical evaluation · website development"
+  areas: "DSP and machine learning experiments"
   contributions:
-    - text: "Contributed face-feature extraction, spectral representation comparisons, six-classifier experiments, and their tests and technical reports."
-      basis: repository
+    - text: "Implemented spectral feature extraction and classifier comparisons."
+      basis: repository_supported
       evidence: [80ab312]
-    - text: "Contributed the noise-residual workflow, spectral–noise preprocessing, Wilson intervals, paired McNemar evaluation, synthetic checks, and scientific figures."
-      basis: repository
+    - text: "Developed noise-residual analysis, feature fusion, and statistical evaluation."
+      basis: repository_supported
       evidence: [e73d562]
-    - text: "Established the initial Jekyll research website and maintained scientific pages as experiments developed."
-      basis: repository_and_documented
+    - text: "Established the initial Jekyll website and documented the experiments."
+      basis: repository_supported_and_documented
       evidence: [d487f61, 80ab312, e73d562]
-  related_url: /pages/results/index.html#noise-residual-features
-  related_label: Spectral and residual results
+      evidence_note: "Initial site development is distinct from the later Michigan redesign."
 - name: Zhirui Wang
-  areas: "Dataset selection and preparation · experimental collaboration"
+  areas: "Data preparation and experiments"
   contributions:
-    - text: "Contributed to dataset selection and processing, as recorded in the team's documented assignments."
-      basis: documented
+    - text: "Contributed to dataset selection and processing."
+      basis: documented_assignment
       evidence: [80ab312]
-    - text: "Participated in the project's experiments; individual workflow ownership remains for team review."
-      basis: documented
+    - text: "Contributed collaborative experimental work."
+      basis: documented_assignment
       evidence: [80ab312]
-  related_url: /pages/datasets.html
-  related_label: Datasets and experimental scope
+  unresolved_questions:
+    - "Additional individual workflow ownership is not established by the available history."
 - name: Ziyi Xie
-  areas: "Dataset selection and preparation · experimental collaboration"
+  areas: "DSP, software architecture, and website development"
+  contributor_confirmation:
+    received_on: "2026-12-03"
+    source: "Explicit contributor-confirmed statement supplied in the final website refinement brief."
+  documented_assignments:
+    scope: "Dataset selection and processing; collaborative experimental work."
+    evidence: [80ab312]
   contributions:
-    - text: "Contributed to dataset selection and processing, as recorded in the team's documented assignments."
-      basis: documented
-      evidence: [80ab312]
-    - text: "Participated in the project's experiments; individual workflow ownership remains for team review."
-      basis: documented
-      evidence: [80ab312]
-  related_url: /pages/datasets.html
-  related_label: Datasets and experimental scope
+    - text: "Developed the early FFT, DCT, and DWT feature pipeline and contributed to dataset preparation."
+      basis: contributor_confirmed
+      corroborating_commits: [6434514, 90fc8db]
+      evidence_note: "The matching implementation exists in these commits; the contributor confirmation establishes personal credit independently of account mapping."
+    - text: "Refactored the Python codebase into modular, maintainable, and extensible packages."
+      basis: contributor_confirmed
+      corroborating_commits: [8e23c62]
+      evidence_note: "Credit is for the engineering architecture; relocating existing algorithms does not imply originally implementing every experiment."
+    - text: "Designed and developed the Michigan-inspired website, including its information structure, shared components, and research charts."
+      basis: contributor_confirmed
+      corroborating_commits: [fedaf66]
+  unresolved_questions:
+    - "The contributor confirmed the work, not an exclusive ownership claim or a complete Git-account mapping."
+    - "Current refinement work and AI-assisted consolidation are not attributed from Git credentials."

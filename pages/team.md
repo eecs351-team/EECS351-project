@@ -2,46 +2,26 @@
 title: Team
 layout: research_page
 nav_section: team
-description: "A student research project for EECS 351: Digital Signal Processing, University of Michigan, Fall 2026."
+description: "Contributions across DSP, machine learning, datasets, and research software."
 ---
 <span id="team" class="legacy-anchor" aria-hidden="true"></span>
-## Project members
-
-These contribution summaries are a **draft for team review**, based on project
-documentation and repository history through December 2, 2026 (`e73d562`).
-Research discussions and collaborative work are not fully represented by Git
-activity. Documented assignments are retained where individual attribution is
-unresolved.
-
+<span id="project-members" class="legacy-anchor" aria-hidden="true"></span>
 <div class="team-members">
 {% for member in site.data.team %}
   <section class="team-member">
-    <h3>{{ member.name }}</h3>
-    <p class="small">{{ member.areas }}</p>
+    <h2>{{ member.name }}</h2>
+    <p class="team-summary">{{ member.areas }}</p>
     <ul>{% for contribution in member.contributions %}<li>{{ contribution.text }}</li>{% endfor %}</ul>
-    <a href="{{ member.related_url | relative_url }}">{{ member.related_label }}</a>
   </section>
 {% endfor %}
 </div>
+<p class="small contribution-note">Contributions combine repository records and contributor-confirmed work. Collaborative research extends beyond Git history; summaries remain available for team review.</p>
 
-## Course deliverables
+<span id="course-deliverables" class="legacy-anchor" aria-hidden="true"></span>
+<span id="references-and-context" class="legacy-anchor" aria-hidden="true"></span>
+## Project resources
 
-The official project title is **AI-Generated Image Detection Using DSP and Machine
-Learning**. Historical reports and technical records remain available at their
-existing locations.
-
-{% for file in site.static_files %}{% if file.extname == '.pdf' %}
-- [{{ file.basename | replace: '_', ' ' }}]({{ file.path | relative_url }})
-{% endif %}{% endfor %}
-
-[CIFAKE technical record](../docs/task1.md) · [Feature comparison report](../docs/task2.md) ·
-[Classifier comparison report](../docs/task3.md) · [Research timeline](progress.md)
-
-## References and context
-
-[The numbered bibliography](references.md) preserves the original citation
-relationships, papers, and dataset sources. The [research background](background.md)
-explains why frequency-domain methods are being investigated.
-
-This site represents a student course project and does not claim official
-University of Michigan endorsement or formal approval of course-requirement coverage.
+<div class="project-resources">
+  <section><h3>{% include icon.html name="file-text" %} Course documents</h3><ul><li><a href="{{ '/docs/EECS351_Finalized.pdf' | relative_url }}">Project report</a></li><li><a href="{{ '/docs/EECS351_ProjectRequirements.pdf' | relative_url }}">Course project requirements</a></li></ul></section>
+  <section><h3>{% include icon.html name="book-open" %} Research records</h3><ul><li><a href="{{ '/pages/references.html' | relative_url }}">References</a> · <a href="{{ '/pages/progress.html' | relative_url }}">Project history</a></li><li><a href="{{ '/docs/task1.html' | relative_url }}">CIFAKE</a> · <a href="{{ '/docs/task2.html' | relative_url }}">Spectral features</a> · <a href="{{ '/docs/task3.html' | relative_url }}">Classifiers</a> · <a href="{{ '/docs/task4.html' | relative_url }}">Noise residuals</a></li><li><a href="https://github.com/eecs351-team/EECS351-project">GitHub repository</a></li></ul></section>
+</div>

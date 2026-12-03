@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urljoin, urlsplit
 
 
@@ -30,6 +31,11 @@ class Page(HTMLParser):
         self.classes.update(attrs.get('class', '').split())
         if tag == 'body':
             self.body = attrs
+        if tag == 'svg' and 'icon' in attrs.get('class', '').split():
+            if attrs.get('aria-hidden') != 'true' or attrs.get('focusable') != 'false':
+                self.issues.append('Decorative icon must be hidden from assistive technology and unfocusable')
+            if attrs.get('viewbox') != '0 0 24 24' or attrs.get('stroke') != 'currentColor':
+                self.issues.append('Icon uses inconsistent geometry or color')
         if tag == 'nav' and attrs.get('aria-label') == 'Primary navigation':
             self.in_primary = True
         if tag == 'a' and self.in_primary:
@@ -66,6 +72,7 @@ def main():
     if not pages:
         parser.exit(1, 'No rendered HTML. Build Jekyll first.\n')
     errors, counts = [], Counter()
+    svg_ids = {}
     prefix, host = '/EECS351-project', 'eecs351-team.github.io'
     root = Path(__file__).resolve().parents[1]
     navigation = re.findall(r'^  url: (.+)$', (root / '_data/navigation.yml').read_text(encoding='utf-8'), re.M)
@@ -116,6 +123,16 @@ def main():
                 counts['fragment_links'] += 1
                 if unquote(url.fragment) not in pages[target.relative_to(site).as_posix()].ids:
                     errors.append((name, raw, 'Missing fragment'))
+            if url.fragment and target.suffix == '.svg':
+                if target not in svg_ids:
+                    try:
+                        svg_ids[target] = {element.get('id') for element in ET.parse(target).iter() if element.get('id')}
+                    except ET.ParseError:
+                        errors.append((name, raw, 'Invalid SVG asset'))
+                        svg_ids[target] = set()
+                if unquote(url.fragment) not in svg_ids[target]:
+                    errors.append((name, raw, 'Missing SVG symbol'))
+                counts['icon_instances'] += 1
     # Every frontmatter-bearing public source must produce a page at its existing URL.
     sources = [root / 'index.md', root / 'search.md', *sorted((root / 'pages').rglob('*.md')),
                *sorted((root / 'docs').rglob('*.md'))]
@@ -128,6 +145,9 @@ def main():
         if (site / folder).exists():
             errors.append((folder, 'Private source/runtime directory was published'))
     config = (root / '_config.yml').read_text(encoding='utf-8')
+    for notice in ('assets/icons/LICENSE.txt', 'assets/icons/NOTICE.txt'):
+        if not (site / notice).is_file():
+            errors.append((notice, 'Local icon attribution missing'))
     if re.search(r'^(remote_theme|theme):', config, re.M):
         errors.append(('_config.yml', 'External theme dependency remains'))
     try:

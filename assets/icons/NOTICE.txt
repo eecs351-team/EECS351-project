@@ -1,0 +1,8 @@
+Lucide outline icons
+Source: https://github.com/lucide-icons/lucide
+Pinned commit: 8e3f283942b76e31d97515695d2cc250db1f2fa4
+Retrieved: 2026-12-03
+Subset: menu, search, terminal, folder-tree, shield-check, file-text, download, book-open
+The symbols retain the original SVG paths; viewBox 0 0 24 24, stroke width 2.
+License: ISC, with the included MIT notices for applicable Feather-derived icons.
+See LICENSE.txt. These are third-party icons, not University of Michigan marks.

@@ -13,12 +13,11 @@
 .bar-row.best .bar-label { font-weight: 700; }
 .bar-row.baseline .bar-fill { background: #71869a; }
 .no-chance-baseline .bar-track::after { display: none; }
-.progression-chart { --label-width: 15rem; }
 .chart-controls { display: flex; gap: 1.5rem; flex-wrap: wrap; padding-bottom: 1rem; }
 .chart-controls label { display: grid; gap: 0.4rem; font-size: 0.9375rem; font-weight: 650; }
 .chart-controls select { min-height: 2.8rem; background: white; border: 1px solid #6e8194; border-radius: var(--radius); padding: 0.5rem 2.5rem 0.5rem 0.75rem; color: var(--michigan-blue); font: inherit; font-weight: 400; max-width: 100%; }
 .chart-controls select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--michigan-blue) 50%), linear-gradient(135deg, var(--michigan-blue) 50%, transparent 50%); background-position: calc(100% - 1.1rem) 50%, calc(100% - 0.8rem) 50%; background-size: 0.3rem 0.3rem; background-repeat: no-repeat; }
-.interactive-results { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--color-border); }
+.interactive-results { margin-top: 1.5rem; padding-block: 1rem; }
 .composition { display: flex; height: 2.5rem; margin-top: 1.5rem; }
 .composition span { flex-basis: 0; }
 .composition-band { background: var(--michigan-blue); }
@@ -27,10 +26,11 @@
 .composition-grid { background: var(--michigan-maize); }
 .composition-legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-block: 1rem; }
 .composition-legend dt { font-size: 0.875rem; color: var(--color-text-secondary); }
-.composition-legend dd { font-weight: 700; font-size: 1.25rem; margin: 0; }
-.best-result { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; background: var(--color-surface); padding: 2rem; margin: 2rem 0; }
+.composition-legend dd { margin: 0; }
+.composition-legend strong { font-size: 1.25rem; }
+.composition-legend dd span { display: block; font-size: 0.875rem; color: var(--color-text-secondary); margin-top: 0.4rem; }
+.best-result { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding-block: 1.5rem; margin: 1.5rem 0; border-top: 1px solid var(--color-border); }
 .best-result h3 { margin-top: 0; }
-.best-result .score { font-size: 2.5rem; color: var(--michigan-blue); line-height: 1.2; font-weight: 700; }
 .research-site .confusion { margin: 0; background: white; text-align: center; }
 .confusion td, .confusion th { text-align: center; padding: 0.8rem; }
 .confusion .correct { background: var(--michigan-blue); color: white; font-weight: 700; }
@@ -44,7 +44,7 @@
   .bar-label { grid-column: 1 / -1; }
   .bar-value { grid-column: 2; }
   .chart-controls, .chart-controls label { width: 100%; }
-  .interactive-results { padding: 1rem; }
+  .interactive-results { padding-block: 1rem; }
   .composition-legend { grid-template-columns: 1fr 1fr; }
-  .best-result { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.25rem; }
+  .best-result { grid-template-columns: 1fr; gap: 1rem; }
 }

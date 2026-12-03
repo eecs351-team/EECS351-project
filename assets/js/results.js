@@ -69,6 +69,8 @@
       const selected = rows.filter(row => row.set_key === group);
       const section = document.createElement("section"); section.className = "noise-group";
       const heading = document.createElement("h3"); heading.textContent = selected[0].label; section.append(heading);
+      const dimensions = document.createElement("p"); dimensions.className = "small";
+      dimensions.textContent = `${selected[0].n_features} original features → ${selected[0].n_inputs} model inputs`; section.append(dimensions);
       const chart = document.createElement("div"); chart.className = "bar-chart";
       chart.setAttribute("role", "group"); chart.setAttribute("aria-label", `${selected[0].label} ${names[key]}`);
       const chance = ["test_accuracy", "roc_auc"].includes(key);
@@ -86,7 +88,7 @@
         item.append(label, track, value); chart.append(item);
         if (key === "test_accuracy") {
           const interval = document.createElement("p"); interval.className = "small";
-          interval.textContent = `${row.classifier}: ${row.ci_display} · ${row.n_features} original features → ${row.n_inputs} model inputs`;
+          interval.textContent = `95% Wilson interval: ${row.ci_display}`;
           chart.append(interval);
         }
       });

@@ -1,7 +1,7 @@
 <header class="research-header">
   <div class="container header-inner">
     <a class="research-brand" href="{{ '/' | relative_url }}" aria-label="EECS 351 research overview"><strong>EECS <span>351</span></strong><span>Signal processing &amp; image detection</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="research-navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="research-navigation" hidden>Menu {% include icon.html name="menu" %}</button>
     <nav id="research-navigation" class="research-navigation" aria-label="Primary navigation">
       {% assign current_url = page.url | replace: 'index.html', '' %}
       {% for item in site.data.navigation %}{% assign item_url = item.url | replace: 'index.html', '' %}<a href="{{ item.url | relative_url }}"{% if current_url == item_url %} aria-current="page"{% elsif page.nav_section == item.section %} class="is-section"{% endif %}>{{ item.title }}</a>{% endfor %}

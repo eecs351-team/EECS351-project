@@ -23,11 +23,12 @@ _includes/
   research_breadcrumb.html      Parent section and current document
   research_toc.html             Static links to rendered H2 sections
   research_pipeline.html        Spectral and residual pathways
-  research_residual_method.html Residual formation and two-branch fusion
+  research_composition.html     Spectral dimensions and definitions together
   research_*chart.html          Data-driven charts and complete tables
   research_paired_tests.html    Stored paired outcomes and qualifications
   figure.html                   Original-image link, alt text, caption, dimensions
   head_custom.html              Favicon and MathJax
+  icon.html                     Decorative local Lucide SVG symbols
 _sass/research/
   _tokens.scss                  Authoritative design tokens
   _layout.scss                  Shell, typography, responsive navigation
@@ -39,6 +40,9 @@ assets/js/navigation.js          Mobile disclosure, Escape, and focus behavior
 assets/js/results.js             Spectral and grouped fusion metric controls
 assets/js/search.js              Local documentation search
 assets/search-index.json         Jekyll-generated index; no backend
+assets/icons/lucide.svg          Eight pinned Lucide symbols, served locally
+assets/icons/LICENSE.txt         ISC and applicable Feather MIT notices
+assets/icons/NOTICE.txt          Source revision and subset provenance
 _data/navigation.yml            Six primary sections
 _data/research.json              Generated from published CSV/JSON; never hand-edit
 _data/team.yml                   Draft contribution descriptions and evidence
@@ -74,11 +78,26 @@ Exact current pages use `aria-current="page"`; secondary pages highlight their
 parent with `.is-section`. Breadcrumbs and technical return links derive from
 that same navigation data. No legacy sidebar metadata is needed.
 
-Content ownership: research question and headline progression on Overview;
+Content ownership: research question and headline findings on Overview;
 provenance/splits on Datasets; definitions on Methods; complete evidence on
 Results; setup/execution/architecture/validation on Reproducibility; team
 contributions, references, and course deliverables on Team. Use summaries and
 contextual links rather than repeating full numerical tables.
+
+Primary pages tell the essential story. Dataset revisions and loading commands
+belong in the run guide; complete feature equations belong in technical reports.
+Overview shows the shared fusion pipeline and four findings. Methods combines
+feature dimensions with definitions in one composition component. Results uses
+one primary chart per comparison; full tables, diagnostics, and original plots
+use accessible disclosure sections. Essential findings, paired discordant counts,
+and limitations remain visible. Team keeps member profiles separate from compact
+Project resources, retaining the `course-deliverables` anchor.
+
+The footer contains course context, one student-project qualification, and a
+small resource navigation. Avoid adding repeated introductions, all member names,
+extra chart copies, or decorative cards to fill space. The unused historical
+progression display and duplicate residual/fusion diagram were removed; retain
+one `research_pipeline.html` for both feature branches.
 
 ## Technical documentation styling
 
@@ -136,14 +155,20 @@ Run the data generator after adding a PNG to record its native dimensions.
 The figure include adds a full-resolution link and lazy loading. Preserve
 existing scientific images; use new filenames for new evidence. Avoid using
 illustrations as measurements or claiming residuals isolate sensor noise.
+Use `scroll=true` for wide plots whose labels would shrink excessively on small
+screens. The focusable figure container scrolls horizontally while the page stays
+within its viewport. Axes, scales, legends, and the original file are preserved.
 
 ## Update contributions and audit history
 
 `_data/team.yml` is the only maintained source for member descriptions. The Team
 page iterates it; the repository README links to that page. Keep descriptions
-concise, comparable in detail, and marked as a draft for team review until the
-team confirms them. `basis` distinguishes repository-supported work from
-documented assignments; `evidence` records representative commits.
+concise and comparable in detail, with one short team-review qualification.
+`basis` distinguishes repository support, documented assignments, and contributor
+confirmation. `evidence` records directly supporting commits;
+`corroborating_commits` records matching work when identity mapping is incomplete.
+Store confirmation source/date, scope notes, and unresolved questions in the data;
+the public template renders only names, summaries, and contribution statements.
 
 Before editing attribution, record a cutoff SHA and the starting local status;
 fetch history without merging, then inspect actual diffs and rename-aware
@@ -155,10 +180,14 @@ authorship. Do not infer a person from local credentials or an AI-assisted commi
 Construct an internal evidence table with member, contribution, source,
 confidence, and notes. Keep private emails out of reports. Retain documented
 offline contributions and shared credit. Leave unresolved accounts unassigned
-until reliable identity evidence or team review resolves them. Do not rank
-members or calculate effort percentages. Exclude the current website task from
-retrospective attribution. The current internal audit is retained locally under
-ignored `tmp/unified-before/`, outside the website.
+until reliable identity evidence or team review resolves them. Contributor-confirmed
+work is an independent valid source of personal credit: an unresolved account
+mapping does not invalidate the confirmation. Distinguish that confirmation from
+exclusive ownership or proof of a complete alias map. Do not rank members or
+calculate effort percentages, and exclude the current task from retrospective
+attribution. Record the review date and the cutoff commit's actual date separately.
+The updated internal review is retained under ignored `tmp/refinement-before/`;
+the earlier audit in `tmp/unified-before/` remains a historical record.
 
 ## Search functionality
 
@@ -177,6 +206,27 @@ Maize `#FFCB05` remain the primary palette. Extend the existing research SCSS;
 do not add another theme or document shell. Keep readable body text, visible
 keyboard focus, white/light-neutral surfaces, restrained highlights, descriptive
 chart values, and reduced-motion support. No official institutional mark is used.
+
+Official references: [U-M colors](https://brand.umich.edu/design-resources/colors/)
+and [Michigan Engineering Design System 42](https://cm.engin.umich.edu/our-brand/design-system-42/).
+
+### Local icons
+
+Use the eight-icon [Lucide](https://lucide.dev/icons/) subset already stored in
+`assets/icons/lucide.svg`. `icon.html` gives every symbol a 24 × 24 viewBox,
+2-pixel outline, inherited `currentColor`, and `aria-hidden="true"` /
+`focusable="false"`. Pair icons with visible text; icon-only controls need a
+meaningful accessible name. Do not add an icon beside every navigation item.
+
+```liquid
+{% raw %}{% include icon.html name="terminal" %} Run experiments{% endraw %}
+```
+
+The symbols come from the official Lucide repository at the pinned revision in
+`NOTICE.txt`; paths are retained unchanged. Download only required SVGs, update
+the small sprite, and retain `LICENSE.txt`, including the MIT notice for applicable
+Feather-derived icons. No icon font, hotlink, package dependency, or JavaScript
+loader is used. These third-party icons are not official university marks.
 
 ## Local preview and checks
 

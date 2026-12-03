@@ -2,60 +2,48 @@
 title: Datasets
 layout: research_page
 nav_section: datasets
-description: "Two image sources, different experimental roles. Native resolution and data provenance remain explicit."
+description: "Two image sources: a small-image method check and a native-resolution face study."
 ---
 <span id="datasets" class="legacy-anchor" aria-hidden="true"></span>
 <div class="dataset-panels">
-  <section class="dataset-panel" id="140k-real-and-fake-faces-main-dataset"><p class="eyebrow">Main classification study</p><h2>140k Real and Fake Faces</h2><dl><dt>Resolution</dt><dd>256 × 256, JPEG</dd><dt>REAL</dt><dd>FFHQ face photographs</dd><dt>FAKE</dt><dd>StyleGAN-generated faces</dd><dt>Source size</dt><dd>140,000 images, balanced classes</dd><dt>Source splits</dt><dd>100,000 train / 20,000 validation / 20,000 test</dd></dl><a href="https://huggingface.co/datasets/RajuFace/140k-Real-and-Fake-Faces">Dataset and provenance on Hugging Face</a></section>
-  <section class="dataset-panel" id="cifake-method-check"><p class="eyebrow">Initial method check</p><h2>CIFAKE</h2><dl><dt>Resolution</dt><dd>32 × 32</dd><dt>REAL</dt><dd>CIFAR-10 object photographs</dd><dt>FAKE</dt><dd>Stable Diffusion 1.4 images</dd><dt>Source size</dt><dd>120,000 images, balanced classes</dd><dt>Reported analysis</dt><dd>2,000 training / 400 test images; no classifier trained</dd></dl><a href="https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images">CIFAKE dataset on Kaggle</a></section>
+  <section class="dataset-panel" id="140k-real-and-fake-faces-main-dataset"><h2>140k Real and Fake Faces</h2><dl><dt>Resolution</dt><dd>256 × 256, JPEG</dd><dt>REAL source</dt><dd>FFHQ photographs</dd><dt>FAKE source</dt><dd>StyleGAN</dd><dt>Source images</dt><dd>140,000, balanced classes</dd><dt>Project role</dt><dd>Main classification study and streaming exploration</dd></dl><a href="https://huggingface.co/datasets/RajuFace/140k-Real-and-Fake-Faces">Dataset and provenance</a></section>
+  <section class="dataset-panel" id="cifake-method-check"><h2>CIFAKE</h2><dl><dt>Resolution</dt><dd>32 × 32</dd><dt>REAL source</dt><dd>CIFAR-10 photographs</dd><dt>FAKE source</dt><dd>Stable Diffusion 1.4</dd><dt>Source images</dt><dd>120,000, balanced classes</dd><dt>Project role</dt><dd>Exploratory DSP method check; no classifier trained</dd></dl><a href="https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images">Dataset and provenance</a></section>
 </div>
 
 ## Historical face experiment split
 
-{% assign counts = site.data.research.counts %}
-<div class="split-bars"><section><h3>Training · {{ site.data.research.totals.train }} images</h3><div class="balanced-bar"><span class="real">REAL {{ counts.train.REAL }}</span><span class="fake">FAKE {{ counts.train.FAKE }}</span></div><p class="small">Source: validation-00000-of-00002.parquet</p></section><section><h3>Testing · {{ site.data.research.totals.test }} images</h3><div class="balanced-bar"><span class="real">REAL {{ counts.test.REAL }}</span><span class="fake">FAKE {{ counts.test.FAKE }}</span></div><p class="small">Source: test-00000-of-00002.parquet</p></section></div>
+{% assign research = site.data.research %}{% assign counts = research.counts %}
+<div class="split-bars"><section><h3>Training · {{ research.totals_display.train }}</h3><div class="balanced-bar"><span class="real">REAL {{ counts.train.REAL }}</span><span class="fake">FAKE {{ counts.train.FAKE }}</span></div><p class="small">validation-00000-of-00002.parquet</p></section><section><h3>Testing · {{ research.totals_display.test }}</h3><div class="balanced-bar"><span class="real">REAL {{ counts.test.REAL }}</span><span class="fake">FAKE {{ counts.test.FAKE }}</span></div><p class="small">test-00000-of-00002.parquet</p></section></div>
 
-The training shard contributes all 5,000 images of each class; the separate test
-shard contributes 1,000 per class selected with seed 42. These are experiment
-roles: the dataset's **validation** file is the training source in this study.
-REAL = 0 and FAKE = 1. Equal class counts give a 50% accuracy chance baseline.
-
-{% include figure.html src="/docs/figures/transforms.png" width="2600" height="1200" alt="CIFAKE real and generated object examples and their Fourier, cosine, and wavelet transforms" caption="The initial CIFAKE analysis checks shared feature extraction at native 32 × 32 resolution. It is not a controlled counterpart to the higher-resolution face classification study." %}
-
-## Grayscale and RGB feature records
-
-The spectral experiments use Pillow L grayscale; residual extraction also loads
-RGB for channel-dependent statistics. Both retain native 256 × 256 resolution.
-Noise-residual fusion uses the same seeded samples and ordered spectral NPZ
-records, rejecting mismatched record IDs or labels.
+The source **validation** shard supplies training data in this study; the test
+shard is separate. Sampling uses seed {{ research.seed }}, with REAL = 0 and
+FAKE = 1. Balanced classes give a 50% chance accuracy baseline.
 
 ## One face source, two access workflows
 
-**Local Parquet classification** extracts features from the two downloaded shards
-and trains models. **Streaming RajuFace exploration** reads a bounded, balanced
-subset from Hugging Face and exports DSP statistics without training a classifier.
-These are two workflows over the same underlying face dataset.
+**Local Parquet classification** supports spectral features, classifier
+comparison, and noise-residual fusion. **RajuFace streaming** provides bounded,
+balanced DSP exploration without training a classifier. These are workflows over
+the same face dataset, rather than independent datasets.
 
-The pinned revision is
-`1f99c8e831601e3a300dd3de670df23384a9be6c`. Streaming records the resolved revision,
-source-row IDs, generator metadata, skipped images, and class quotas. Its prefix
-buffer sampling is not a globally uniform sample.
+<span id="grayscale-and-rgb-feature-records" class="legacy-anchor" aria-hidden="true"></span>
+Spectral features use grayscale; color-dependent residual statistics also use
+RGB. Fusion joins the same seeded images and ordered records.
+[Preprocessing definitions](methods/index.md#preprocessing) and
+[dataset preparation](../docs/reproducibility.md#dataset-preparation) provide the
+exact conversion, pinned revision, shard paths, and sampling procedure.
 
 ## Selection rationale and limitations
 
-- Aligned faces permit comparisons of approximately corresponding spatial regions.
-- Native 256 × 256 JPEG images retain less fine detail than their upstream sources;
-  the effect on detection requires a controlled robustness experiment.
-- Matching JPEG table statistics and a table-only control provide a limited check
-  for a compression shortcut; they do not establish general compression robustness.
-- CIFAKE differs in resolution, content, and generator. Cross-dataset performance
-  has not been demonstrated by comparing these exploratory analyses.
+- Aligned faces support comparisons of corresponding spatial regions.
+- Native JPEG resolution and source processing may affect fine-detail statistics.
+- The JPEG table control tests one compression cue; it does not establish general
+  compression robustness.
+- Streaming uses bounded prefix sampling, which is not globally uniform.
+- CIFAKE differs in content, resolution, and generator. Its exploration does not
+  establish cross-dataset detection performance.
 
-## Why not GenImage?
-
-The proposal initially considered GenImage [\[1\]](references.md). The team could
-not reassemble its split ZIP archive into a usable file, so it moved to CIFAKE
-and then selected the face dataset for the main study.
-
-[Prepare the data](reproducibility.md) · [Read project history](progress.md) ·
-[CIFAKE analysis record](results/cifake.md) · [Streaming analysis record](../docs/rajuface.md)
+<span id="why-not-genimage" class="legacy-anchor" aria-hidden="true"></span>
+The [project history](progress.md#what-changed-from-the-proposal) records the move
+from GenImage to CIFAKE and then the main face study.
+[CIFAKE observations](results/cifake.md) · [Streaming technical record](../docs/rajuface.md)

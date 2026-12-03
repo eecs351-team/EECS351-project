@@ -1,13 +1,9 @@
 <div class="pipeline-panel">
-  <p class="eyebrow">Face classification workflow</p>
-  <ol class="pipeline" aria-label="Classification pipeline">
-    <li><strong>Input image</strong><span>Native 256 × 256</span></li>
-    <li><strong>Preprocess</strong><span>RGB and matching grayscale · [0, 1]</span></li>
-    <li><strong>Two pathways</strong><span>FFT · DCT · DWT spectra; Gaussian · median · wavelet residuals</span></li>
-    <li><strong>Describe</strong><span>1,194 spectral + 53 residual statistics</span></li>
-    <li><strong>Fuse</strong><span>100 spectral PCA + 53 standardized noise inputs</span></li>
-    <li><strong>Classify</strong><span>Training-fold selection</span></li>
-    <li><strong>Evaluate</strong><span>REAL / FAKE predictions</span></li>
+  <ol class="pipeline" aria-label="Spectral and noise-residual fusion pipeline">
+    <li><strong>Image</strong><span>Native 256 × 256<br>RGB + matching grayscale</span></li>
+    <li class="pipeline-branches"><strong>Two feature branches</strong><span><b>Spectral · 1,194</b>Scale + PCA → 100</span><span><b>Residual · 53</b>Scale → 53</span></li>
+    <li><strong>Fuse</strong><span>1,247 original features<br>153 classifier inputs</span></li>
+    <li><strong>Classify &amp; evaluate</strong><span>Training-fold selection<br>REAL / FAKE predictions</span></li>
   </ol>
-  <p class="small">Spectral + noise uses 153 model inputs, with both preprocessing branches fitted inside training folds. Noise-only uses 53 standardized inputs. The original spectral classifier comparison applies 100-component PCA only to sets wider than 200 columns. Feature-comparison Logistic Regression uses scaling without PCA; exploratory workflows stop at features and statistics.</p>
+  <p class="small">Fusion preprocessing is fitted within training folds. PCA applies only to the spectral branch.</p>
 </div>
