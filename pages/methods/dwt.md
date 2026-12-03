@@ -1,11 +1,8 @@
 ---
 title: Wavelet transform (DWT)
-parent: Methods
-nav_order: 3
 ---
 
-# 2D Discrete Wavelet Transform (DWT)
-{: .no_toc }
+<span id="2d-discrete-wavelet-transform-dwt" class="legacy-anchor" aria-hidden="true"></span>
 
 Detail energy separated by orientation and by scale.
 {: .lead }

@@ -1,9 +1,7 @@
 ---
 title: Methods
 layout: research_page
-nav_order: 3
 nav_section: methods
-has_children: true
 description: "Interpretable frequency, scale, and spatial features—with explicit preprocessing and model selection."
 ---
 <span id="methods" class="legacy-anchor" aria-hidden="true"></span>
@@ -13,7 +11,7 @@ description: "Interpretable frequency, scale, and spatial features—with explic
 ## Preprocessing
 
 Images retain their native dimensions. Pillow converts RGB to 8-bit L grayscale,
-approximately \(0.299R + 0.587G + 0.114B\), followed by float64 conversion and
+approximately $$0.299R + 0.587G + 0.114B$$, followed by float64 conversion and
 division by 255. REAL and FAKE receive the same processing. There is no automatic
 resizing, cropping, sharpening, or denoising in the reported feature extraction.
 
@@ -48,18 +46,22 @@ diagnostics respectively subtract or retain the mean of each Hann log-radial vec
 
 ## Noise residuals
 
-A smoothing (low-pass) filter keeps an image's content; what it removes, the
-**residual**, keeps fine noise and texture. Camera photographs carry sensor noise
-that a generator does not reproduce exactly, so the residual is a second view of
-the image that complements its spectrum.
+A Gaussian low-pass filter retains broad image structure. Subtracting this
+smoothed copy emphasizes fine variation: noise, texture, edges, image processing,
+and compression artifacts. Whether those statistics complement spectral features
+is an experimental question; these residuals do not isolate sensor noise.
+
+{% include research_residual_method.html %}
 
 $$
 r = I - (g_\sigma * I), \qquad \sigma = 1\ \text{pixel}
 $$
 
-Two other classical residuals are used: the edge-preserving median residual
-\(I - \mathrm{median}_{3\times3}(I)\), and the finest diagonal db4 wavelet band,
-whose robust noise estimate is \(\hat\sigma = \mathrm{median}(|HH_1|)/0.6745\).
+The Gaussian filter uses reflect boundaries. The 3 × 3 median residual
+$$I - \mathrm{median}_{3\times3}(I)$$ also uses reflect boundaries. The finest
+diagonal db4 wavelet band uses periodization; its robust MAD-based estimate is
+$$\hat\sigma = \mathrm{median}(|HH_1|)/0.6745$$. This boundary rule differs from
+the symmetric two-level DWT used for the original spectral band features.
 
 | Group | Dimensions | What it measures |
 | --- | ---: | --- |
@@ -73,8 +75,10 @@ whose robust noise estimate is \(\hat\sigma = \mathrm{median}(|HH_1|)/0.6745\).
 
 Noise features are standardized inside the training folds. When they are joined
 to the 1,194 spectral features, PCA reduces only the spectral columns to 100
-components, so the 53 noise columns are not outweighed. Definitions and synthetic
-checks are in the [noise-residual report](../../docs/task4.md#features).
+components, then concatenates them with all 53 standardized noise columns to
+give 153 model inputs. Grayscale DSP and RGB-dependent color residuals remain
+distinct. Definitions and synthetic checks are in the
+[noise-residual report](../../docs/task4.md#features).
 
 ## Classifiers
 

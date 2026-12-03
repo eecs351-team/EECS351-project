@@ -1,4 +1,7 @@
 .bar-chart { --label-width: 15rem; --value-width: 5rem; }
+.noise-group { padding-block: 0.75rem; border-top: 1px solid var(--color-border); }
+.noise-group .bar-chart { --label-width: 12rem; }
+.noise-group h3 { margin-top: 0; }
 .chart-axis { display: flex; justify-content: space-between; margin: 0 var(--value-width) 0.75rem var(--label-width); font-size: 0.875rem; color: var(--color-text-secondary); }
 .bar-row { display: grid; grid-template-columns: var(--label-width) minmax(0, 1fr) var(--value-width); align-items: center; gap: 0; margin-bottom: 0.85rem; }
 .bar-label { padding-right: 1rem; font-size: 0.9375rem; line-height: 1.4; }
@@ -36,6 +39,7 @@
 @media (max-width: 63.99rem) { .bar-chart { --label-width: 12rem; } }
 @media (max-width: 47.99rem) {
   .bar-chart { --label-width: 0rem; --value-width: 4.5rem; }
+  .noise-group .bar-chart { --label-width: 0rem; }
   .bar-row { grid-template-columns: minmax(0, 1fr) var(--value-width); row-gap: 0.4rem; margin-bottom: 1.1rem; }
   .bar-label { grid-column: 1 / -1; }
   .bar-value { grid-column: 2; }

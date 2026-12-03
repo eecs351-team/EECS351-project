@@ -11,7 +11,6 @@
     {% assign rows = research.classifiers | where: 'set_key', 'combined' %}
     {% for row in rows %}<div class="bar-row{% if row.clf_key == research.best.clf_key %} best{% endif %}"><div class="bar-label">{{ row.classifier }}</div><div class="bar-track"><span class="bar-fill" style="--bar-value: {{ row.test_accuracy | times: 100 }}%"></span></div><strong class="bar-value">{{ row.accuracy_display }}</strong></div>{% endfor %}
   </div>
-  <script type="application/json" id="research-chart-data">{{ research | jsonify }}</script>
   <noscript><p>Interactive controls require JavaScript. All 18 configurations remain available in the table below and the original CSV.</p></noscript>
 </div>
 <details class="data-details"><summary>Exact results · all 18 configurations</summary>

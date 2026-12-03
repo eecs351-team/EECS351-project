@@ -1,14 +1,12 @@
 ---
 title: Noise-residual workflow
-parent: Progress
-nav_exclude: true
 ---
 
-# Noise-residual features
+<span id="noise-residual-features" class="legacy-anchor" aria-hidden="true"></span>
 
 `src.experiments.noise_residual` decodes the same seeded face images as the
-feature comparison (in RGB), removes each image's smooth content with a low-pass
-filter, and describes the remaining residual with 53 numbers in six groups
+feature comparison (in RGB), estimates broad structure with low-pass
+filtering, and describes fine residual variation with 53 numbers in six groups
 (`src.features.noise`). It evaluates the noise groups with Logistic Regression,
 and the full noise set, the combined spectral set, and spectral + noise with
 Logistic Regression and the RBF SVM.
@@ -17,10 +15,13 @@ Logistic Regression and the RBF SVM.
 # The feature comparison must have run first with the same shards, counts, and seed;
 # its train/test NPZ supply the 1,194 spectral columns.
 python -m src.experiments.feature_comparison --train-per-class 5000 --test-per-class 1000 --seed 42 --output-dir outputs/faces-new
-python -m src.experiments.noise_residual --spectral-dir outputs/faces-new/features --output-dir outputs/noise-new
+python -m src.experiments.noise_residual --spectral-dir outputs/faces-new/features --seed 42 --output-dir outputs/noise-new
 ```
 
-About 15 minutes on an 8-core laptop: roughly 11 for feature extraction and the
+Classifier comparison need not run first. Residuals can include noise, edges,
+texture, and processing/compression artifacts; they are not isolated sensor noise.
+
+The recorded run took about 15 minutes on an 8-core laptop: roughly 11 for feature extraction and the
 rest for the RBF SVM searches. `--lr-only` skips the SVM. Without matching
 spectral features (missing directory) the two spectral sets are skipped; spectral
 NPZ files that contain different images or a different order are rejected.

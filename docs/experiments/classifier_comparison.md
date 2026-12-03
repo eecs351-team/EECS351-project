@@ -1,10 +1,8 @@
 ---
 title: Classifier comparison workflow
-parent: Progress
-nav_exclude: true
 ---
 
-# Classifier comparison
+<span id="classifier-comparison" class="legacy-anchor" aria-hidden="true"></span>
 
 `src.experiments.classifier_comparison` loads existing face feature NPZs and
 compares Logistic Regression, linear SVM, RBF SVM, KNN, Gaussian Naive Bayes, and

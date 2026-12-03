@@ -27,7 +27,7 @@ html { scroll-padding-top: 7rem; }
 .research-brand > span { font-size: 0.875rem; color: #dce3ea; }
 .research-navigation { display: flex; align-items: center; gap: 1.25rem; }
 .research-navigation a { padding: 1.75rem 0 1.55rem; border-bottom: 3px solid transparent; color: white; text-decoration: none; font-size: 0.9375rem; white-space: nowrap; }
-.research-navigation a[aria-current], .research-navigation a:hover { border-color: var(--michigan-maize); }
+.research-navigation a[aria-current], .research-navigation a.is-section, .research-navigation a:hover { border-color: var(--michigan-maize); }
 .research-navigation .repository-link { color: var(--michigan-maize); }
 .menu-toggle { display: none; background: transparent; border: 1px solid #7f9cb5; padding: 0.5rem 0.75rem; color: white; font: inherit; border-radius: var(--radius); cursor: pointer; }
 .menu-toggle span { margin-left: 0.4rem; }

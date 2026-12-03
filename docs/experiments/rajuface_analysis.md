@@ -1,10 +1,8 @@
 ---
 title: RajuFace DSP analysis workflow
-parent: Reproducibility
-nav_exclude: true
 ---
 
-# RajuFace DSP analysis
+<span id="rajuface-dsp-analysis" class="legacy-anchor" aria-hidden="true"></span>
 
 `src.experiments.rajuface_analysis` inspects Hugging Face schema and revision,
 samples balanced encoded rows with a bounded buffer, retains native 256 x 256

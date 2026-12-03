@@ -1,10 +1,8 @@
 ---
 title: Website redesign report
-parent: Reproducibility
-nav_exclude: true
 ---
 
-# Website redesign report
+<span id="website-redesign-report" class="legacy-anchor" aria-hidden="true"></span>
 
 ## A. Design summary
 

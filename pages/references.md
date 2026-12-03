@@ -1,10 +1,10 @@
 ---
 title: References
-nav_exclude: true
+layout: technical_page
+nav_section: team
 ---
 
-# References
-{: .no_toc }
+<span id="references" class="legacy-anchor" aria-hidden="true"></span>
 
 1. M. Zhu et al., "GenImage: A million-scale benchmark for detecting AI-generated image," in
    *Advances in Neural Information Processing Systems*, vol. 36, 2023.

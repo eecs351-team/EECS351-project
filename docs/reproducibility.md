@@ -1,10 +1,8 @@
 ---
 title: Running and validating experiments
-parent: Reproducibility
-nav_order: 4
 ---
 
-# Running and validating experiments
+<span id="running-and-validating-experiments" class="legacy-anchor" aria-hidden="true"></span>
 
 ## Installation
 
@@ -70,9 +68,14 @@ python -m src.experiments.feature_comparison --recompress-quality 90 --output-di
 
 The feature comparison CLI default is **2,500 training images per class**; the
 published configuration explicitly requested **5,000**. The default test count
-is 1,000 per class, and all four default seeds are 42. CIFAKE defaults to 1,000/200
+is 1,000 per class, and all five default seeds are 42. CIFAKE defaults to 1,000/200
 per class; its demo uses 5/2. RajuFace defaults to 10 per class, buffer 128,
 maximum scan 10,000, split `test`, revision `main`. Pin a revision to reproduce data.
+
+Noise-residual fusion depends on matching feature-comparison NPZ exports, not on
+a completed classifier-comparison run. Use identical shards, ordered records,
+labels, sample counts, and seed. Missing spectral exports permit noise-only
+analysis; mismatched exports are rejected.
 
 ## Outputs and compatibility
 
@@ -98,6 +101,9 @@ point runs at `docs/results` or `docs/figures`.
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+As of December 3, 2026, discovery finds **63 tests**, including the noise-residual
+suite. The 37- and 52-test counts below describe historical refactoring runs.
 
 Tests use local synthetic images, small parquet files, and mocked HF streams;
 they do not download data. They cover all six classifiers and three feature sets,
@@ -158,7 +164,8 @@ Full-run validation outcomes and unavailable checks are recorded in the
 
 ## Website validation
 
-The site uses the existing `_config.yml` and its pinned Just the Docs theme.
+Every page uses the local research shell configured in `_config.yml`. No remote
+theme is needed. See [website maintenance](website-maintenance.md).
 For an optional local preview, install Ruby and Bundler. The root `Gemfile`
 contains:
 
@@ -174,14 +181,16 @@ GitHub Pages lists bundle 232 and Jekyll 3.10.0 in its
 [published dependency versions](https://pages.github.com/versions/). This
 development-only bundle does not change the Python experiment requirements.
 Windows native gems also require the RubyInstaller MSYS2 development tools.
-Rake is a dependency of the pinned
-[theme release](https://github.com/just-the-docs/just-the-docs/blob/v0.12.0/just-the-docs.gemspec).
+The existing GitHub Pages-compatible Gemfile is retained, including its Rake
+development dependency; the site loads no theme assets or theme layouts.
 
 From the repository root, run:
 
 ```bash
+python scripts/sync_site_data.py --check
 bundle install
-bundle exec jekyll build --destination tmp/site-check
+bundle exec jekyll build
+python scripts/check_website.py --site _site
 bundle exec jekyll serve
 ```
 

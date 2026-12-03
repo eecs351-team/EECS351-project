@@ -1,0 +1,52 @@
+# Draft for team review. Audited through e73d562 on 2026-12-03.
+# Keep documented collaborative assignments when individual Git attribution is unavailable.
+- name: Ethan Kocheril
+  areas: "Experimental exploration · literature research · early project communication"
+  contributions:
+    - text: "Added early CIFAKE Fourier, cosine, and wavelet example figures and their README presentation."
+      basis: repository
+      evidence: [fcb3e0f]
+    - text: "Documented early DSP progress, classifier plans, and the change from GenImage to CIFAKE."
+      basis: repository
+      evidence: [08eae86, 05a1fcb]
+    - text: "Participated in experiments and paper research, as recorded in the team's documented assignments."
+      basis: documented
+      evidence: [80ab312]
+  related_url: /pages/results/cifake.html
+  related_label: CIFAKE exploration
+- name: Jiayuan Zhu
+  areas: "Spectral and residual experiments · statistical evaluation · website development"
+  contributions:
+    - text: "Contributed face-feature extraction, spectral representation comparisons, six-classifier experiments, and their tests and technical reports."
+      basis: repository
+      evidence: [80ab312]
+    - text: "Contributed the noise-residual workflow, spectral–noise preprocessing, Wilson intervals, paired McNemar evaluation, synthetic checks, and scientific figures."
+      basis: repository
+      evidence: [e73d562]
+    - text: "Established the initial Jekyll research website and maintained scientific pages as experiments developed."
+      basis: repository_and_documented
+      evidence: [d487f61, 80ab312, e73d562]
+  related_url: /pages/results/index.html#noise-residual-features
+  related_label: Spectral and residual results
+- name: Zhirui Wang
+  areas: "Dataset selection and preparation · experimental collaboration"
+  contributions:
+    - text: "Contributed to dataset selection and processing, as recorded in the team's documented assignments."
+      basis: documented
+      evidence: [80ab312]
+    - text: "Participated in the project's experiments; individual workflow ownership remains for team review."
+      basis: documented
+      evidence: [80ab312]
+  related_url: /pages/datasets.html
+  related_label: Datasets and experimental scope
+- name: Ziyi Xie
+  areas: "Dataset selection and preparation · experimental collaboration"
+  contributions:
+    - text: "Contributed to dataset selection and processing, as recorded in the team's documented assignments."
+      basis: documented
+      evidence: [80ab312]
+    - text: "Participated in the project's experiments; individual workflow ownership remains for team review."
+      basis: documented
+      evidence: [80ab312]
+  related_url: /pages/datasets.html
+  related_label: Datasets and experimental scope

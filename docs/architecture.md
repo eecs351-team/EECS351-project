@@ -1,10 +1,8 @@
 ---
 title: Software architecture
-parent: Reproducibility
-nav_order: 3
 ---
 
-# Software architecture
+<span id="software-architecture" class="legacy-anchor" aria-hidden="true"></span>
 
 The five experiments coordinate reusable functional modules. Numerical methods,
 sample order, estimator settings, and historical artifact contracts are preserved.

@@ -1,12 +1,10 @@
 ---
 title: CIFAKE DSP analysis
-parent: Reproducibility
-nav_order: 1
 ---
 
 <a id="task-1-technical-guide"></a>
 
-# CIFAKE DSP Analysis
+<span id="cifake-dsp-analysis" class="legacy-anchor" aria-hidden="true"></span>
 
 Ethan Kocheril, Jiayuan Zhu, Zhirui Wang, Ziyi Xie
 

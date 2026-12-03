@@ -1,11 +1,8 @@
 ---
 title: Filtering and sampling
-parent: Methods
-nav_order: 4
 ---
 
-# Filtering and sampling demonstration
-{: .no_toc }
+<span id="filtering-and-sampling-demonstration" class="legacy-anchor" aria-hidden="true"></span>
 
 Linear filtering and aliasing shown on a synthetic signal.
 {: .lead }

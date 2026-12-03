@@ -1,7 +1,6 @@
 ---
 title: Datasets
 layout: research_page
-nav_order: 2
 nav_section: datasets
 description: "Two image sources, different experimental roles. Native resolution and data provenance remain explicit."
 ---
@@ -22,6 +21,13 @@ roles: the dataset's **validation** file is the training source in this study.
 REAL = 0 and FAKE = 1. Equal class counts give a 50% accuracy chance baseline.
 
 {% include figure.html src="/docs/figures/transforms.png" width="2600" height="1200" alt="CIFAKE real and generated object examples and their Fourier, cosine, and wavelet transforms" caption="The initial CIFAKE analysis checks shared feature extraction at native 32 × 32 resolution. It is not a controlled counterpart to the higher-resolution face classification study." %}
+
+## Grayscale and RGB feature records
+
+The spectral experiments use Pillow L grayscale; residual extraction also loads
+RGB for channel-dependent statistics. Both retain native 256 × 256 resolution.
+Noise-residual fusion uses the same seeded samples and ordered spectral NPZ
+records, rejecting mismatched record IDs or labels.
 
 ## One face source, two access workflows
 

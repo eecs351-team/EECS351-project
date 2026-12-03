@@ -1,21 +1,28 @@
 ---
 title: Team
 layout: research_page
-nav_order: 6
 nav_section: team
 description: "A student research project for EECS 351: Digital Signal Processing, University of Michigan, Fall 2026."
 ---
 <span id="team" class="legacy-anchor" aria-hidden="true"></span>
 ## Project members
 
-The contributions below retain the team's existing documented assignments.
+These contribution summaries are a **draft for team review**, based on project
+documentation and repository history through December 2, 2026 (`e73d562`).
+Research discussions and collaborative work are not fully represented by Git
+activity. Documented assignments are retained where individual attribution is
+unresolved.
 
-| Team member | Documented contribution |
-| --- | --- |
-| Ethan Kocheril | Experiments; paper research |
-| Jiayuan Zhu | Experiments; website development |
-| Zhirui Wang | Experiments; dataset selection and processing |
-| Ziyi Xie | Experiments; dataset selection and processing |
+<div class="team-members">
+{% for member in site.data.team %}
+  <section class="team-member">
+    <h3>{{ member.name }}</h3>
+    <p class="small">{{ member.areas }}</p>
+    <ul>{% for contribution in member.contributions %}<li>{{ contribution.text }}</li>{% endfor %}</ul>
+    <a href="{{ member.related_url | relative_url }}">{{ member.related_label }}</a>
+  </section>
+{% endfor %}
+</div>
 
 ## Course deliverables
 

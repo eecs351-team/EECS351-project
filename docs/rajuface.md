@@ -1,10 +1,8 @@
 ---
 title: RajuFace technical guide
-parent: Reproducibility
-nav_order: 2
 ---
 
-# RajuFace: Native-Resolution Technical Guide
+<span id="rajuface-native-resolution-technical-guide" class="legacy-anchor" aria-hidden="true"></span>
 
 The same DSP extractor now supports
 [RajuFace/140k-Real-and-Fake-Faces](https://huggingface.co/datasets/RajuFace/140k-Real-and-Fake-Faces)

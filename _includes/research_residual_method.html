@@ -1,0 +1,12 @@
+<div class="residual-method" role="group" aria-label="Residual formation and feature fusion">
+  <div class="residual-steps">
+    <section><h3>Low-pass view</h3><p>Gaussian smoothing with σ = 1 pixel and reflect boundaries retains broad image structure.</p></section>
+    <section><h3>Subtract the smooth view</h3><p><strong>r = I − GaussianFilter(I)</strong>. The residual emphasizes fine variation, including edges, texture, noise, and processing artifacts.</p></section>
+    <section><h3>Describe fine variation</h3><p>Gaussian and 3 × 3 median residuals; db4 diagonal-band MAD; spatial correlation; brightness dependence; RGB residual relationships.</p></section>
+  </div>
+  <div class="fusion-branches">
+    <p><strong>1,194 grayscale spectral features</strong><br>StandardScaler → PCA(100)</p>
+    <p><strong>53 residual features, including RGB statistics</strong><br>StandardScaler → 53 inputs</p>
+  </div>
+  <p class="fusion-output"><strong>Concatenate: 153 model inputs → classifier</strong><br>Each scaler and spectral PCA fit within the applicable training fold.</p>
+</div>

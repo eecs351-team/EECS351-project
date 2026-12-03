@@ -1,21 +1,18 @@
 ---
 title: "Faces: frequency analysis"
-parent: Results
-nav_order: 1
 ---
 
-# Faces: frequency analysis
-{: .no_toc }
+<span id="faces-frequency-analysis" class="legacy-anchor" aria-hidden="true"></span>
 
 140k Real and Fake Faces at 256x256: 5,000 real and 5,000 generated training images.
 {: .lead }
 
-<details open markdown="block">
-  <summary>On this page</summary>
-  {: .text-delta }
-- TOC
-{:toc}
-</details>
+<span id="markdown-toc" class="legacy-anchor" aria-hidden="true"></span>
+<span id="markdown-toc-average-spectra" class="legacy-anchor" aria-hidden="true"></span>
+<span id="markdown-toc-differences-by-face-region" class="legacy-anchor" aria-hidden="true"></span>
+<span id="markdown-toc-one-example-per-class" class="legacy-anchor" aria-hidden="true"></span>
+<span id="markdown-toc-spectrum-by-frequency" class="legacy-anchor" aria-hidden="true"></span>
+<span id="markdown-toc-with-a-hann-window" class="legacy-anchor" aria-hidden="true"></span>
 
 All figures on this page use the training images only; the test images are kept for
 [Classification](../classification.md).

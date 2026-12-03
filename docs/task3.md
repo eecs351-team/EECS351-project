@@ -1,12 +1,10 @@
 ---
 title: "Classifier comparison"
-parent: Reproducibility
-nav_order: 2
 ---
 
 <a id="task-3-other-classification-methods"></a>
 
-# Classifier Comparison
+<span id="classifier-comparison" class="legacy-anchor" aria-hidden="true"></span>
 
 Ethan Kocheril, Jiayuan Zhu, Zhirui Wang, Ziyi Xie
 

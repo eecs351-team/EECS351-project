@@ -1,11 +1,8 @@
 ---
 title: Fourier transform (FFT)
-parent: Methods
-nav_order: 1
 ---
 
-# 2D Fast Fourier Transform (FFT)
-{: .no_toc }
+<span id="2d-fast-fourier-transform-fft" class="legacy-anchor" aria-hidden="true"></span>
 
 How much of an image's energy sits at low, middle, and high spatial frequencies.
 {: .lead }

@@ -2,12 +2,12 @@
   <p class="eyebrow">Face classification workflow</p>
   <ol class="pipeline" aria-label="Classification pipeline">
     <li><strong>Input image</strong><span>Native 256 × 256</span></li>
-    <li><strong>Preprocess</strong><span>Grayscale · [0, 1]</span></li>
-    <li><strong>Transform</strong><span>FFT · DCT · DWT</span></li>
-    <li><strong>Describe</strong><span>Spectral feature vector</span></li>
-    <li><strong>Prepare</strong><span>Scale · conditional PCA*</span></li>
+    <li><strong>Preprocess</strong><span>RGB and matching grayscale · [0, 1]</span></li>
+    <li><strong>Two pathways</strong><span>FFT · DCT · DWT spectra; Gaussian · median · wavelet residuals</span></li>
+    <li><strong>Describe</strong><span>1,194 spectral + 53 residual statistics</span></li>
+    <li><strong>Fuse</strong><span>100 spectral PCA + 53 standardized noise inputs</span></li>
     <li><strong>Classify</strong><span>Training-fold selection</span></li>
     <li><strong>Evaluate</strong><span>REAL / FAKE predictions</span></li>
   </ol>
-  <p class="small">* In classifier comparison, feature sets wider than 200 columns use 100 PCA components. The feature-comparison Logistic Regression procedure uses scaling without PCA. The exploratory DSP workflows stop at features and statistics.</p>
+  <p class="small">Spectral + noise uses 153 model inputs, with both preprocessing branches fitted inside training folds. Noise-only uses 53 standardized inputs. The original spectral classifier comparison applies 100-component PCA only to sets wider than 200 columns. Feature-comparison Logistic Regression uses scaling without PCA; exploratory workflows stop at features and statistics.</p>
 </div>

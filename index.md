@@ -1,7 +1,6 @@
 ---
 title: Overview
 layout: research_home
-nav_order: 1
 nav_section: overview
 description: "AI-Generated Image Detection Using DSP and Machine Learning. A University of Michigan EECS 351 student research project."
 permalink: /
@@ -14,8 +13,8 @@ permalink: /
     <div>
       <p class="eyebrow">University of Michigan · EECS 351 · Fall 2026</p>
       <h1>Detecting AI-generated images through signal processing</h1>
-      <p class="lede">Can interpretable frequency-domain features distinguish real photographs from AI-generated images?</p>
-      <p>We investigate what Fourier, cosine, and wavelet representations reveal—and test those observations with conventional machine learning.</p>
+      <p class="lede">Can interpretable spectral and residual statistics distinguish real photographs from AI-generated images?</p>
+      <p>We investigate Fourier, cosine, wavelet, and fine-residual representations, then evaluate their complementary information with conventional machine learning.</p>
       <div class="actions"><a class="button button-primary" href="{{ '/pages/results/index.html' | relative_url }}">Explore results</a><a class="button button-secondary" href="{{ '/pages/methods/index.html' | relative_url }}">View methodology</a></div>
     </div>
     <figure class="hero-figure">
@@ -38,7 +37,7 @@ permalink: /
 <section class="section"><div class="container"><p class="eyebrow">What the experiments show</p><h2>Structure matters more than a single frequency band.</h2><div class="findings">
   <article class="finding"><h3>Wide bands lose useful detail</h3><p>Basic energy ratios provide limited class separation. Keeping finer spectral structure improves Logistic Regression on the current face test set.</p><a href="{{ '/pages/results/index.html#dsp-feature-comparison' | relative_url }}">Compare all feature groups</a></article>
   <article class="finding"><h3>Boundary handling matters</h3><p>Hann tapering reduces edge-related frequency-axis artifacts. Windowed radial features are evaluated separately from the combined representation.</p><a href="{{ '/pages/results/index.html#hann-window-comparison' | relative_url }}">Inspect the window comparison</a></article>
-  <article class="finding"><h3>Noise residuals add new evidence</h3><p>Subtracting a low-pass filtered copy leaves each face's fine noise. Fifty-three classical noise descriptors match the spectral features alone and significantly improve them when combined.</p><a href="{{ '/pages/results/index.html#noise-residual-features' | relative_url }}">See the noise-residual results</a></article>
+  <article class="finding"><h3>Residual statistics complement spectra</h3><p>Residuals summarize fine texture, edges, noise, and processing artifacts. Combining 53 residual descriptors with spectral features improves observed accuracy on the same face test images.</p><a href="{{ '/pages/results/index.html#noise-residual-features' | relative_url }}">See the noise-residual results</a></article>
   <article class="finding"><h3>A nonlinear boundary performs best</h3><p>RBF SVM has the highest observed test accuracy among the evaluated configurations. The current test set has informed research decisions.</p><a href="{{ '/pages/results/index.html#classifier-comparison' | relative_url }}">Explore classifiers and limitations</a></article>
 </div></div></section>
 <section class="section section-tint"><div class="container"><p class="eyebrow">Experimental scope</p><h2>Two datasets, distinct roles.</h2><div class="dataset-panels"><article class="dataset-panel"><h3>140k Real and Fake Faces</h3><p><strong>256 × 256 · FFHQ / StyleGAN</strong></p><p>Main classification study: balanced training and testing from separate files. The source contains 140,000 images; the reported classification run uses 12,000.</p><a href="{{ '/pages/datasets.html#140k-real-and-fake-faces-main-dataset' | relative_url }}">View face dataset and split</a></article><article class="dataset-panel"><h3>CIFAKE</h3><p><strong>32 × 32 · CIFAR-10 / Stable Diffusion 1.4</strong></p><p>Initial validation of shared DSP extraction. Its image content, resolution, and generator differ from the face experiment.</p><a href="{{ '/pages/datasets.html#cifake-method-check' | relative_url }}">View the method-check dataset</a></article></div></div></section>

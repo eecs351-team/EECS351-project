@@ -1262,65 +1262,25 @@
     "test": "2,000"
   },
   "figure_sizes": {
-    "/docs/figures/rajuface_transforms.png": {
-      "width": 3250,
-      "height": 1200
-    },
-    "/docs/figures/train_distributions.png": {
+    "/docs/figures/faces/band_features.png": {
       "width": 2400,
-      "height": 760
-    },
-    "/docs/figures/transforms.png": {
-      "width": 2600,
-      "height": 1200
-    },
-    "/docs/figures/rajuface_distributions.png": {
-      "width": 2400,
-      "height": 760
-    },
-    "/docs/figures/filtering_sampling.png": {
-      "width": 2400,
-      "height": 1400
-    },
-    "/docs/figures/task3/classifiers.png": {
-      "width": 2600,
-      "height": 960
-    },
-    "/docs/figures/noise/noise_effects.png": {
-      "width": 3200,
-      "height": 1600
-    },
-    "/docs/figures/noise/noise_level.png": {
-      "width": 2400,
-      "height": 840
-    },
-    "/docs/figures/noise/noise_examples.png": {
-      "width": 2200,
-      "height": 1480
-    },
-    "/docs/figures/noise/noise_classification.png": {
-      "width": 2600,
-      "height": 960
-    },
-    "/docs/figures/noise/noise_acf.png": {
-      "width": 2600,
-      "height": 840
-    },
-    "/docs/figures/faces/grid_effects.png": {
-      "width": 2600,
-      "height": 880
-    },
-    "/docs/figures/faces/radial_spectrum.png": {
-      "width": 2400,
-      "height": 800
+      "height": 920
     },
     "/docs/figures/faces/classification.png": {
       "width": 2400,
       "height": 840
     },
-    "/docs/figures/faces/band_features.png": {
+    "/docs/figures/faces/classification_basic.png": {
       "width": 2400,
-      "height": 920
+      "height": 840
+    },
+    "/docs/figures/faces/face_examples.png": {
+      "width": 1500,
+      "height": 1400
+    },
+    "/docs/figures/faces/grid_effects.png": {
+      "width": 2600,
+      "height": 880
     },
     "/docs/figures/faces/mean_spectra.png": {
       "width": 3000,
@@ -1330,27 +1290,67 @@
       "width": 3000,
       "height": 960
     },
+    "/docs/figures/faces/radial_spectrum.png": {
+      "width": 2400,
+      "height": 800
+    },
     "/docs/figures/faces/real_vs_fake.png": {
       "width": 1440,
       "height": 780
     },
-    "/docs/figures/faces/face_examples.png": {
-      "width": 1500,
+    "/docs/figures/filtering_sampling.png": {
+      "width": 2400,
       "height": 1400
     },
-    "/docs/figures/faces/classification_basic.png": {
+    "/docs/figures/noise/noise_acf.png": {
+      "width": 2600,
+      "height": 840
+    },
+    "/docs/figures/noise/noise_classification.png": {
+      "width": 2600,
+      "height": 960
+    },
+    "/docs/figures/noise/noise_effects.png": {
+      "width": 3200,
+      "height": 1600
+    },
+    "/docs/figures/noise/noise_examples.png": {
+      "width": 2200,
+      "height": 1480
+    },
+    "/docs/figures/noise/noise_level.png": {
       "width": 2400,
       "height": 840
+    },
+    "/docs/figures/rajuface_distributions.png": {
+      "width": 2400,
+      "height": 760
+    },
+    "/docs/figures/rajuface_transforms.png": {
+      "width": 3250,
+      "height": 1200
+    },
+    "/docs/figures/task3/classifiers.png": {
+      "width": 2600,
+      "height": 960
+    },
+    "/docs/figures/train_distributions.png": {
+      "width": 2400,
+      "height": 760
+    },
+    "/docs/figures/transforms.png": {
+      "width": 2600,
+      "height": 1200
     },
     "/0000-10-real-dct.png": {
       "width": 640,
       "height": 480
     },
-    "/1000-10-fake-dwt.png": {
+    "/0000-10-real-dwt.png": {
       "width": 1400,
       "height": 800
     },
-    "/0000-10-real-dwt.png": {
+    "/1000-10-fake-dwt.png": {
       "width": 1400,
       "height": 800
     },
@@ -1363,10 +1363,10 @@
   "source_sha256": {
     "faces_metrics.csv": "46b8a4b0a956eb1ba4b1ebba36293924001b58128eb1ae46cc3d24df4c080502",
     "task3_metrics.csv": "defecd7873fdcfacbc6c65c5ca67b0b3ec45c2fd56175244237283da182984ec",
-    "faces_metadata.json": "1c7b66c890366400332a75860814a3797e1b02daf3c66bb7d9f0e3fbb516adb2",
-    "task3_metadata.json": "9393c7fefd0c5c0ad132b6b045c54877e32985400ce75807372aded73813e991",
+    "faces_metadata.json": "4e5b676155758221e84134a18ca3fc2f84863a1bdd5c50074ecd4323abaf7633",
+    "task3_metadata.json": "abf67c3f18ecc5f7a761280f334201e9f6ee5fdc1b5d2e2eb061b360343c0b2a",
     "noise_metrics.csv": "5a0c2a6fbec6bfc242414134baf4033cac72066cb202a576a95571b3b3542df0",
     "noise_paired_tests.csv": "288ea663c7c8f3b672d7830fffd5ffdbccda4a57e9329ff4793513aab08ebb40",
-    "noise_metadata.json": "8cdeedade296825407c6aa05014d56bc8913579b42ed161e7f515f4db327aef7"
+    "noise_metadata.json": "26c44324c42e59b27a2547f8484e0942017ebb9083ac82e439ef857d1cf432cb"
   }
 }

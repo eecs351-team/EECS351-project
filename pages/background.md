@@ -1,20 +1,17 @@
 ---
 title: Background
-nav_exclude: true
+layout: technical_page
+nav_section: overview
 ---
 
-# Background
-{: .no_toc }
+<span id="background" class="legacy-anchor" aria-hidden="true"></span>
 
 Why we look for generated images in the frequency domain, and where machine learning fits.
 {: .lead }
 
-<details open markdown="block">
-  <summary>On this page</summary>
-  {: .text-delta }
-- TOC
-{:toc}
-</details>
+<span id="markdown-toc" class="legacy-anchor" aria-hidden="true"></span>
+<span id="markdown-toc-motivation" class="legacy-anchor" aria-hidden="true"></span>
+<span id="markdown-toc-signal-processing-vs-machine-learning" class="legacy-anchor" aria-hidden="true"></span>
 
 ## Motivation
 

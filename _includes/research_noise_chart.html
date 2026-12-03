@@ -1,9 +1,19 @@
 {% assign research = site.data.research %}
 {% if research and research.noise %}
-<div class="bar-chart feature-chart" role="group" aria-label="Noise-residual experiment, test accuracy for every feature set and classifier, zero to one hundred percent">
-  <div class="chart-axis" aria-hidden="true"><span>0%</span><span>50% chance</span><span>100%</span></div>
-  {% for row in research.noise %}<div class="bar-row{% if row.set_key == research.best.set_key and row.clf_key == research.best.clf_key %} best{% endif %}"><div class="bar-label">{{ row.label }} <span class="small">({{ row.n_features }} · {{ row.classifier }})</span></div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: {{ row.test_accuracy | times: 100 }}%"></span></div><strong class="bar-value">{{ row.accuracy_display }}</strong></div>{% endfor %}
+<div class="interactive-results" data-noise-chart>
+  <div class="chart-controls"><label>Fusion comparison metric<select id="noise-metric" disabled><option value="test_accuracy">Test accuracy · 95% Wilson interval</option><option value="roc_auc">ROC AUC</option><option value="f1">F1 score</option><option value="precision">Precision</option><option value="recall">Recall</option></select></label></div>
+  <p class="chart-status small" aria-live="polite" aria-atomic="true">Spectral-only, noise-only, and spectral + noise. Labels give classifier and exact score; accuracy intervals are stored 95% Wilson bounds.</p>
+  <div data-noise-bars>
+  {% assign groups = 'spectral,noise_all,spectral_noise' | split: ',' %}
+  {% for group in groups %}{% assign rows = research.noise | where: 'set_key', group %}
+  <section class="noise-group"><h3>{{ rows[0].label }}</h3>
+    <div class="bar-chart" role="group" aria-label="{{ rows[0].label }} test accuracy">
+      <div class="chart-axis" aria-hidden="true"><span>0%</span><span>50% chance</span><span>100%</span></div>
+      {% for row in rows %}<div class="bar-row{% if row.set_key == research.best.set_key and row.clf_key == research.best.clf_key %} best{% endif %}"><div class="bar-label">{{ row.classifier }}</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: {{ row.test_accuracy | times: 100 }}%"></span></div><strong class="bar-value">{{ row.accuracy_display }}</strong></div><p class="small">{{ row.classifier }}: {{ row.ci_display }} · {{ row.n_features }} original features → {{ row.n_inputs }} model inputs</p>{% endfor %}
+    </div>
+  </section>{% endfor %}
+  </div>
+  <noscript><p>All six comparison bars and the complete metrics table are available without JavaScript.</p></noscript>
 </div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Paired comparisons on the same test images"><table><caption>Exact McNemar tests on the same 2,000 test images. Only images that exactly one model classifies correctly count.</caption><thead><tr><th scope="col">Baseline → candidate</th><th scope="col">Accuracy change</th><th scope="col">Only baseline correct</th><th scope="col">Only candidate correct</th><th scope="col">p</th></tr></thead><tbody>{% for row in research.noise_pairs %}<tr><th scope="row">{{ row.baseline }} → {{ row.candidate }}</th><td>{{ row.gain_display }}</td><td>{{ row.baseline_only_correct }}</td><td>{{ row.candidate_only_correct }}</td><td>{{ row.p_display }}</td></tr>{% endfor %}</tbody></table></div>
-<details class="data-details"><summary>Exact noise-residual metrics · all 12 configurations</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Full noise-residual results"><table><caption>StandardScaler (+ PCA on spectral columns only) fitted inside training folds; 95% Wilson intervals.</caption><thead><tr><th scope="col">Features</th><th scope="col">Classifier</th><th scope="col">Inputs</th><th scope="col">Accuracy</th><th scope="col">95% interval</th><th scope="col">ROC AUC</th></tr></thead><tbody>{% for row in research.noise %}<tr><th scope="row">{{ row.label }}</th><td>{{ row.classifier }}</td><td>{{ row.n_inputs }}</td><td>{{ row.accuracy_display }}</td><td>{{ row.ci_display }}</td><td>{{ row.auc_display }}</td></tr>{% endfor %}</tbody></table></div></details>
+<details class="data-details"><summary>Exact noise-residual metrics · all {{ research.noise.size }} configurations</summary>{% include research_noise_table.html %}</details>
 {% else %}<p>Noise-residual data is unavailable. <a href="{{ '/docs/results/noise_metrics.csv' | relative_url }}">Download the published noise CSV.</a></p>{% endif %}

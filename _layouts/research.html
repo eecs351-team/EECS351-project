@@ -9,11 +9,13 @@
   {% include head_custom.html %}
   <script defer src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
   {% if page.research_charts %}<script defer src="{{ '/assets/js/results.js' | relative_url }}"></script>{% endif %}
+  {% if page.documentation_search %}<script defer src="{{ '/assets/js/search.js' | relative_url }}"></script>{% endif %}
 </head>
-<body class="research-site">
+<body id="top" class="research-site" data-site-shell="research" data-nav-section="{{ page.nav_section | escape }}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   {% include research_header.html %}
   <main id="main-content" tabindex="-1">{{ content }}</main>
+  {% if page.research_charts %}<script type="application/json" id="research-chart-data">{{ site.data.research | jsonify }}</script>{% endif %}
   {% include research_footer.html %}
 </body>
 </html>

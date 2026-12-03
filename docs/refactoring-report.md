@@ -1,10 +1,8 @@
 ---
 title: Engineering and migration report
-parent: Reproducibility
-nav_order: 5
 ---
 
-# Engineering and migration report
+<span id="engineering-and-migration-report" class="legacy-anchor" aria-hidden="true"></span>
 
 Updated December 1, 2026. Original baseline: `37c0d02ab6c86ff50709ca88b750e135f4d3ed2c`.
 

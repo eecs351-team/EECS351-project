@@ -1,0 +1,20 @@
+---
+layout: research
+---
+<div class="container technical-page">
+  {% include research_breadcrumb.html %}
+  <header class="page-intro">
+    <p class="eyebrow">EECS 351 · Technical documentation</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="technical-grid">
+    {% include research_toc.html %}
+    <article class="research-content technical-content">{{ content }}</article>
+  </div>
+  <nav class="document-return" aria-label="Related documentation">
+    {% for item in site.data.navigation %}{% if item.section == page.nav_section %}<a href="{{ item.url | relative_url }}">Back to {{ item.title }}</a>{% endif %}{% endfor %}
+    <a href="{{ '/search.html' | relative_url }}">Search &amp; documentation index</a>
+    <a id="back-to-top" href="#main-content">Back to top</a>
+  </nav>
+</div>

@@ -1,10 +1,8 @@
 ---
 title: DSP feature comparison workflow
-parent: Progress
-nav_exclude: true
 ---
 
-# DSP feature comparison
+<span id="dsp-feature-comparison" class="legacy-anchor" aria-hidden="true"></span>
 
 `src.experiments.feature_comparison` loads distinct face parquet shards, decodes
 JPEGs at native 256 x 256, exports the five stored feature arrays, and evaluates

@@ -1,11 +1,8 @@
 ---
 title: Cosine transform (DCT)
-parent: Methods
-nav_order: 2
 ---
 
-# 2D Discrete Cosine Transform (DCT)
-{: .no_toc }
+<span id="2d-discrete-cosine-transform-dct" class="legacy-anchor" aria-hidden="true"></span>
 
 A real cosine basis with strong energy compaction, the same basis family used by JPEG.
 {: .lead }

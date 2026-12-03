@@ -305,63 +305,56 @@ entry points support `--help`. Run tests with `python -m unittest discover -s te
 
 ## Team Contributions
 
-Team names are recorded in existing documentation. Individual contributions have
-not been documented and must be completed by the team.
-
-| Team member | Contribution |
-| --- | --- |
-| Ethan Kocheril | To be completed by the team. |
-| Jiayuan Zhu | To be completed by the team. |
-| Zhirui Wang | To be completed by the team. |
-| Ziyi Xie | To be completed by the team. |
+The [Team page](pages/team.md) renders the draft contribution descriptions from
+`_data/team.yml`. They combine repository evidence with the team's existing
+assignments, preserve shared and offline work, and require team review where
+identity or workflow attribution remains unresolved. Git activity is not a
+complete measure of effort.
 
 ## GitHub Pages and Documentation
 
-The [project website](https://eecs351-team.github.io/EECS351-project/) is built by
-GitHub Pages from the root of `main` with the
-[Just the Docs](https://just-the-docs.com/) Jekyll theme. No build workflow is needed:
-pushing to `main` rebuilds the site, and **Settings > Pages** shows the deployment
-status. This README is the repository overview and is not a website page.
+The [project website](https://eecs351-team.github.io/EECS351-project/) uses one
+local Michigan-inspired Jekyll shell on GitHub Pages. Presentation pages,
+technical guides, historical reports, and search share the same header, footer,
+navigation, and design tokens. No remote theme is required. The existing
+GitHub Pages-compatible Gemfile and publishing mechanism are retained.
 
 ```text
-_config.yml              Site settings, theme version, navigation links, footer
-index.md                 Research overview, headline findings, and course mapping
-pages/                   One Markdown file per website page
-  methods/, results/     Section pages; index.md is the section landing page
-docs/experiments/        Current workflow guides; original discussion URLs remain
-docs/architecture.md     Software responsibilities and extension instructions
-docs/figures/            Figures shown on the site
-_layouts/research*.html  Shared research presentation layouts
-_includes/research_*.html Navigation, pipeline, and source-driven charts
-_includes/figure.html    Scientific figures; MathJax setup is in head_custom.html
-_sass/research/          Shared Michigan tokens, layout, components, and charts
-assets/js/               Mobile navigation and classifier chart controls
-_data/research.json      Generated presentation data from published CSV/JSON
-scripts/                 Website data synchronization and rendered link checks
+_layouts/research.html        Canonical HTML shell
+_layouts/research_home.html   Homepage content
+_layouts/research_page.html   Scientific presentation
+_layouts/technical_page.html Long-form guides, local TOC, and related navigation
+_includes/                   Shared navigation, breadcrumbs, figures, charts
+_sass/research/               Tokens, layout, components, charts, technical styles
+assets/js/                   Mobile navigation, result controls, local search
+assets/search-index.json     Jekyll-generated documentation search index
+_data/navigation.yml         Six primary sections
+_data/research.json           Generated scientific presentation data
+_data/team.yml                Draft, evidence-based contribution descriptions
+scripts/                      Data synchronization and rendered website checks
 ```
 
-To edit a page, change its Markdown file. To add a page, create a `.md` file in `pages/`
-with front matter such as:
+New Markdown defaults to `technical_page`; `pages/` defaults to
+`research_page`, with method/result detail directories defaulting to
+`technical_page`. Set a title and the appropriate `nav_section`. Use semantic
+experiment names, preserve published paths and heading fragments, and use the
+shared figure include with descriptive alternative text.
 
-```yaml
----
-title: New page
-nav_order: 5          # position in the sidebar
-parent: Results       # optional: nest under a section
----
+```bash
+python scripts/sync_site_data.py
+python scripts/sync_site_data.py --check
+bundle install
+bundle exec jekyll build
+python scripts/check_website.py --site _site
+bundle exec jekyll serve
 ```
 
-Link between pages with relative `.md` paths (for example `[Datasets](datasets.md)`);
-GitHub Pages converts them to site URLs. Add figures with
-`{% include figure.html src="/docs/figures/name.png" alt="..." caption="**Figure N.** ..." %}`
-and math with `$$ ... $$`. Code, data, and this README are excluded from the site in
-`_config.yml`.
-
-For an optional local preview, use the included development `Gemfile`, run
-`python scripts/sync_site_data.py --check`, `bundle install`, and
-`bundle exec jekyll serve`. Open `http://localhost:4000/EECS351-project/`.
-The [website maintenance guide](docs/website-maintenance.md) explains content
-ownership, design tokens, chart synchronization, validation, and Pages publication.
+Preview `http://localhost:4000/EECS351-project/`. The
+[maintenance guide](docs/website-maintenance.md) covers page creation, scientific
+data, figures, charts, search, contributor review, validation, and deployment.
+The [migration report](docs/website-migration-report.md) records this consolidation
+separately from the historical redesign report. Local edits do not publish the
+site; this task creates no commit or deployment.
 
 ## References
 

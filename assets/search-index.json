@@ -1,0 +1,20 @@
+---
+layout: null
+search_exclude: true
+---
+[
+{%- assign documents = site.pages | sort: 'url' -%}
+{%- assign separator = '' -%}
+{%- assign tag_open = '{' | append: '%' -%}
+{%- assign tag_close = '%' | append: '}' -%}
+{%- assign value_open = '{' | append: '{' -%}
+{%- assign value_close = '}' | append: '}' -%}
+{%- for document in documents -%}
+  {%- if document.title and document.search_exclude != true and document.documentation_search != true -%}
+    {%- assign search_content = document.content | replace: tag_open, '<!--' | replace: tag_close, '-->' | replace: value_open, '<!--' | replace: value_close, '-->' | strip_html | markdownify | strip_html -%}
+    {%- capture search_text -%}{{ search_content }} {% if document.url == '/pages/team.html' %}{% for member in site.data.team %}{{ member.name }} {{ member.areas }} {% for contribution in member.contributions %}{{ contribution.text }} {% endfor %}{% endfor %}{% endif %}{%- endcapture -%}
+    {{ separator }}{"title":{{ document.title | jsonify }},"url":{{ document.url | relative_url | jsonify }},"section":{{ document.nav_section | jsonify }},"text":{{ search_text | normalize_whitespace | jsonify }}}
+    {%- assign separator = ',' -%}
+  {%- endif -%}
+{%- endfor -%}
+]

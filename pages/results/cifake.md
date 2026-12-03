@@ -1,11 +1,8 @@
 ---
 title: "CIFAKE (method check)"
-parent: Results
-nav_order: 2
 ---
 
-# CIFAKE (method check)
-{: .no_toc }
+<span id="cifake-method-check" class="legacy-anchor" aria-hidden="true"></span>
 
 1,000 REAL + 1,000 FAKE training images at native 32x32 resolution.
 {: .lead }

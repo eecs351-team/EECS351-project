@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import struct
 from pathlib import Path
 
@@ -72,6 +73,14 @@ def prepare():
     classifier_meta = json.loads((ROOT / "docs/results" / SOURCES[3]).read_text())
     noise, pairs = read_rows(SOURCES[4]), read_pairs(SOURCES[5])
     noise_meta = json.loads((ROOT / "docs/results" / SOURCES[6]).read_text())
+    if not (face_meta['seed'] == classifier_meta['seed'] == noise_meta['seed']):
+        raise ValueError("Experiment seeds differ; review comparison scope")
+    if face_meta['labels'] != noise_meta['labels'] or noise_meta['labels'] != {'REAL': 0, 'FAKE': 1}:
+        raise ValueError("Review positive-class and label definitions")
+    expected_groups = {'noise_level': 6, 'noise_nlf': 8, 'noise_stats': 6,
+                       'noise_acf': 12, 'noise_grid': 16, 'noise_color': 5}
+    if {key: len(columns) for key, columns in noise_meta['features'].items()} != expected_groups:
+        raise ValueError("Review noise-feature definitions against metadata and implementation")
     if len(features) != 12 or len(classifiers) != 18 or len(noise) != 12 or len(pairs) != 4:
         raise ValueError("Review website narrative when the published experiment set changes")
     if len({row["key"] for row in features}) != len(features):
@@ -93,11 +102,32 @@ def prepare():
         if row["tn"] + row["fp"] != counts["test"]["REAL"] or row["fn"] + row["tp"] != counts["test"]["FAKE"]:
             raise ValueError("Noise confusion counts do not match test counts")
         row["ci_display"] = f"{100 * row['accuracy_ci_low']:.1f}–{100 * row['accuracy_ci_high']:.1f}%"
+        total = row['tn'] + row['fp'] + row['fn'] + row['tp']
+        if not math.isclose((row['tn'] + row['tp']) / total, row['test_accuracy'], abs_tol=1e-12):
+            raise ValueError("Noise accuracy does not match confusion counts")
+        if not 0 <= row['accuracy_ci_low'] <= row['test_accuracy'] <= row['accuracy_ci_high'] <= 1:
+            raise ValueError("Invalid stored Wilson interval")
+        if row['set_key'] == 'spectral_noise' and (row['n_features'], row['n_inputs']) != (1247, 153):
+            raise ValueError("Review fusion architecture before updating the website")
     # The noise experiment's spectral rows rerun the classifier comparison's combined rows.
     for row in (r for r in noise if r["set_key"] == "spectral"):
         reference = next(r for r in classifiers if r["set_key"] == "combined" and r["clf_key"] == row["clf_key"])
-        if row["test_accuracy"] != reference["test_accuracy"]:
+        if any(row[key] != reference[key] for key in ('test_accuracy', 'roc_auc', 'f1', 'precision', 'recall', 'tn', 'fp', 'fn', 'tp', 'n_inputs')):
             raise ValueError("Noise experiment's spectral baseline does not reproduce the classifier comparison")
+    noise_by_key = {f"{row['set_key']}/{row['clf_key']}": row for row in noise}
+    for pair in pairs:
+        baseline, candidate = (noise_by_key[pair[key]] for key in ('baseline_key', 'candidate_key'))
+        net = pair['candidate_only_correct'] - pair['baseline_only_correct']
+        total = sum(counts['test'].values())
+        if (pair['baseline_accuracy'] != baseline['test_accuracy'] or
+                pair['candidate_accuracy'] != candidate['test_accuracy'] or
+                not math.isclose(net / total, candidate['test_accuracy'] - baseline['test_accuracy'], abs_tol=1e-12)):
+            raise ValueError("Paired counts and model accuracies disagree")
+        discordant = pair['candidate_only_correct'] + pair['baseline_only_correct']
+        tail = min(pair['candidate_only_correct'], pair['baseline_only_correct'])
+        exact_p = min(1.0, 2 * sum(math.comb(discordant, k) for k in range(tail + 1)) / 2 ** discordant)
+        if not math.isclose(exact_p, pair['p_value'], rel_tol=1e-10):
+            raise ValueError("Stored exact McNemar p-value does not match discordant counts")
     best_spectral = dict(best)
     best = dict(max(classifiers + noise, key=lambda row: row["test_accuracy"]))
     for row in (best, best_spectral):
@@ -112,7 +142,7 @@ def prepare():
         {"label": f"{best['label']} + {best['classifier']}", "value": best["test_accuracy"], "display": best["accuracy_display"], "kind": "best"},
     ]
     figure_sizes = {}
-    for path in list((ROOT / 'docs/figures').rglob('*.png')) + list(ROOT.glob('*.png')):
+    for path in sorted((ROOT / 'docs/figures').rglob('*.png')) + sorted(ROOT.glob('*.png')):
         with path.open('rb') as image:
             header = image.read(24)
         if header[:8] == b'\x89PNG\r\n\x1a\n':

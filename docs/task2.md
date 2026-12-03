@@ -1,12 +1,10 @@
 ---
 title: "DSP feature comparison"
-parent: Reproducibility
-nav_order: 1
 ---
 
 <a id="task-2-logistic-regression-on-140k-real-and-fake-faces"></a>
 
-# DSP Feature Comparison on 140k Real and Fake Faces
+<span id="dsp-feature-comparison-on-140k-real-and-fake-faces" class="legacy-anchor" aria-hidden="true"></span>
 
 Ethan Kocheril, Jiayuan Zhu, Zhirui Wang, Ziyi Xie
 

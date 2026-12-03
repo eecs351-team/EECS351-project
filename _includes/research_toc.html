@@ -1,0 +1,9 @@
+{%- assign sections = content | split: '<h2' -%}
+{% if sections.size > 1 %}
+<nav class="local-toc" aria-label="On this page">
+  <details open>
+    <summary>On this page</summary>
+    <ul>{% for section in sections offset:1 %}{% assign heading = section | split: '</h2>' | first %}{% assign parts = heading | split: 'id="' %}{% if parts.size > 1 %}{% assign anchor = parts[1] | split: '"' | first %}{% assign label = heading | split: '>' | shift | join: '>' | strip_html %}<li><a href="#{{ anchor | escape }}">{{ label }}</a></li>{% endif %}{% endfor %}</ul>
+  </details>
+</nav>
+{% endif %}

@@ -1,9 +1,7 @@
 ---
 title: Results
 layout: research_page
-nav_order: 4
 nav_section: results
-has_children: true
 research_charts: true
 description: "From observed spectral structure to measured classification performance. All numerical comparisons use the published experiment records."
 ---
@@ -13,7 +11,7 @@ description: "From observed spectral structure to measured classification perfor
 {% assign research = site.data.research %}
 <div class="note-panel"><p><strong>Scope of these results.</strong> {{ research.totals.train }} balanced training images and {{ research.totals.test }} test images from separate face dataset shards, seed {{ research.seed }}. REAL = 0; FAKE = 1. The current test set has informed research decisions; these scores are not a final untouched-holdout or cross-generator evaluation.</p></div>
 
-<nav aria-label="Results sections"><ul class="link-list"><li><a href="#frequency-domain-observations">Frequency observations</a></li><li><a href="#dsp-feature-comparison">Feature comparison</a></li><li><a href="#classifier-comparison">Classifier comparison</a></li><li><a href="#noise-residual-features">Noise residuals</a></li><li><a href="#limitations">Limitations</a></li></ul></nav>
+<nav aria-label="Results sections"><ul class="link-list"><li><a href="#frequency-domain-observations">Frequency observations</a></li><li><a href="#dsp-feature-comparison">Feature comparison</a></li><li><a href="#classifier-comparison">Classifier comparison</a></li><li><a href="#noise-residual-features">Noise residuals</a></li><li><a href="#spectralnoise-fusion">Fusion</a></li><li><a href="#statistical-uncertainty-and-paired-comparisons">Uncertainty</a></li><li><a href="#limitations">Limitations</a></li></ul></nav>
 
 ## Frequency-domain observations
 
@@ -69,8 +67,9 @@ basic and Hann radial remain at 11 and 127 dimensions.
 
 ## Noise-residual features
 
-A Gaussian low-pass filter (σ = 1 pixel) removes each face's smooth content; the
-**residual** keeps fine noise and texture. Fifty-three classical descriptors of
+A Gaussian low-pass filter (σ = 1 pixel) estimates each face's smooth structure;
+the **residual** emphasizes fine variation, including texture, edges, noise, and
+processing or compression artifacts. Fifty-three classical descriptors of
 that residual (wavelet MAD noise level, noise versus brightness, residual
 statistics and autocorrelation, per-region noise, and color-channel noise) are
 evaluated alone and joined to the 1,194 combined spectral features. The same
@@ -78,29 +77,49 @@ images and fold-fitted model selection as the classifier comparison are used;
 for spectral + noise, PCA reduces only the spectral columns. See
 [Methods](../methods/index.md#noise-residuals) for definitions.
 
-{% include research_noise_chart.html %}
-
-Each noise group alone reaches only 55–58%, but the 53 features together reach
+The individual groups provide limited separation with Logistic Regression;
+all 53 descriptors together reach
 {{ site.data.research.noise_best.accuracy_display }} with an RBF SVM, comparable
 to the 1,194 spectral features. Adding them to the spectral features improves both
 Logistic Regression and the RBF SVM on the same test images; the two feature sets
 make different mistakes. These are comparisons on the current, already-inspected
 test set, not a final holdout result.
 
-{% include figure.html src="/docs/figures/noise/noise_examples.png" width="2200" height="1480" alt="A real and a generated face in grayscale, their Gaussian high-pass residuals, and a zoomed crop of each residual" caption="Residual I − Gaussian(I). Edges and hair dominate the full residual; the zoomed crop shows the fine noise that the features summarize." %}
+{% include figure.html src="/docs/figures/noise/noise_examples.png" width="2200" height="1480" alt="A real and a generated face in grayscale, their Gaussian high-pass residuals, and a zoomed crop of each residual" caption="Residual I − Gaussian(I). Edges, hair, and fine texture remain visible; this is not a pure sensor-noise measurement." %}
 
-{% include figure.html src="/docs/figures/noise/noise_effects.png" width="3200" height="1600" alt="Bar chart of Cohen's d for each scalar noise feature and a four by four map of per-region noise-level effects" caption="Training-set effect sizes. Generated faces have lower residual spread (d ≈ −0.3), more correlated red and blue residuals, and more fine noise in the hair and forehead region. Every single effect is small." %}
+{% include figure.html src="/docs/figures/noise/noise_effects.png" width="3200" height="1600" alt="Bar chart of Cohen's d for each scalar noise feature and a four by four map of per-region noise-level effects" caption="Stored training-set effect sizes summarize class differences in residual spread, channel correlation, and spatial variation. They describe this dataset and do not isolate a causal generator or sensor mechanism." %}
 
 {% include figure.html src="/docs/figures/noise/noise_level.png" width="2400" height="840" alt="Residual variance versus brightness for real and generated faces, and histograms of the global wavelet noise estimate" caption="Real faces have more residual variance at mid brightness, mostly skin. Both curves fall with brightness, unlike raw sensor shot noise: after the dataset's resizing and JPEG compression these are noise-residual statistics, not a direct sensor-noise measurement." %}
 
+{% include figure.html src="/docs/figures/noise/noise_acf.png" alt="Class-average spatial autocorrelation of Gaussian residuals and real-minus-fake differences at neighboring pixel lags" caption="Residuals are spatially correlated. Class-average lag patterns quantify differences beyond a single noise-level estimate; they do not imply white sensor noise." %}
+
+## Spectral–noise fusion
+
+The grouped comparison holds the test images fixed and compares Logistic
+Regression and RBF SVM for three representations. Spectral-only uses 100 PCA
+inputs, noise-only uses 53 standardized inputs, and fusion uses 153 inputs.
+The classifier grids and fold construction follow the same procedure; selected
+hyperparameters may differ. This comparison is separate from the earlier
+LogisticRegressionCV representation study.
+
+{% include research_noise_chart.html %}
+
+<details class="data-details"><summary>Original noise classification figure</summary>
+{% include figure.html src="/docs/figures/noise/noise_classification.png" alt="Original stored noise-feature classification comparison and best-model confusion matrix" caption="Original publication figure, retained unchanged. The grouped chart above and full table use its underlying CSV records." %}
+</details>
+
 ## Best observed configuration
 
-<div class="best-result"><div><p class="eyebrow">Current face test set</p><h3>{{ research.best.classifier }}</h3><p class="score">{{ research.best.accuracy_display }}</p><p>{{ research.best.description }}.</p><p><strong>ROC AUC {{ research.best.auc_display }}</strong> · F1 {{ research.best.f1_display }}</p><p class="small">Exact stored AUC: {{ research.best.roc_auc }}.<br>Exact stored F1: {{ research.best.f1 }}.</p></div><div><table class="confusion"><caption>Confusion matrix · rows: actual class; columns: predicted class</caption><thead><tr><th scope="col">Actual / predicted</th><th scope="col">REAL</th><th scope="col">FAKE</th></tr></thead><tbody><tr><th scope="row">REAL</th><td class="correct">{{ research.best.tn }}</td><td>{{ research.best.fp }}</td></tr><tr><th scope="row">FAKE</th><td>{{ research.best.fn }}</td><td class="correct">{{ research.best.tp }}</td></tr></tbody></table><p class="small">FAKE is the positive class. Off-diagonal cells are errors; diagonal cells are correct predictions.</p></div></div>
+<div class="best-result"><div><p class="eyebrow">Current face test set</p><h3>{{ research.best.classifier }}</h3><p class="score">{{ research.best.accuracy_display }}</p><p>{{ research.best.description }}.</p><p><strong>ROC AUC {{ research.best.auc_display }}</strong> · F1 {{ research.best.f1_display }}</p><p><strong>95% Wilson accuracy interval: {{ research.best.ci_display }}</strong></p><p>Precision {{ research.best.precision | round: 4 }} · Recall {{ research.best.recall | round: 4 }}</p><p class="small">Exact stored AUC: {{ research.best.roc_auc }}.<br>Exact stored F1: {{ research.best.f1 }}.</p></div><div><table class="confusion"><caption>Confusion matrix · rows: actual class; columns: predicted class</caption><thead><tr><th scope="col">Actual / predicted</th><th scope="col">REAL</th><th scope="col">FAKE</th></tr></thead><tbody><tr><th scope="row">REAL</th><td class="correct">{{ research.best.tn }}</td><td>{{ research.best.fp }}</td></tr><tr><th scope="row">FAKE</th><td>{{ research.best.fn }}</td><td class="correct">{{ research.best.tp }}</td></tr></tbody></table><p class="small">FAKE is the positive class. Off-diagonal cells are errors; diagonal cells are correct predictions.</p></div></div>
+
+## Statistical uncertainty and paired comparisons
+
+{% include research_paired_tests.html %}
 
 ## Interpretation
 
-Noise-residual features add information that the spectral features do not
-capture: the best configuration combines both. RBF SVM has the highest observed
+The observed fusion gain is consistent with complementary predictive information
+in these residual and spectral statistics: the best configuration combines both. RBF SVM has the highest observed
 accuracy in each of the three compared spectral feature sets. Nonlinear separation is useful here, but the result does not identify a
 universal generator artifact. Weaker performance from the evaluated KNN, Naive
 Bayes, and tree configurations may relate to correlated or individually weak

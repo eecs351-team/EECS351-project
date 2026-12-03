@@ -1,11 +1,10 @@
 ---
 title: Progress
-nav_exclude: true
-has_children: true
+layout: technical_page
+nav_section: overview
 ---
 
-# Progress
-{: .no_toc }
+<span id="progress" class="legacy-anchor" aria-hidden="true"></span>
 
 What is done, what changed along the way, and what comes next.
 {: .lead }
@@ -20,12 +19,12 @@ What is done, what changed along the way, and what comes next.
 | Dataset: GenImage | Dropped | Its split ZIP archive could not be reassembled into a usable file |
 | Dataset: CIFAKE | Done | Used to check the feature extraction on small 32x32 images |
 | Dataset: 140k Real and Fake Faces | Done | Main dataset: 256x256 real and StyleGAN-generated faces |
-| Feature extraction (Task 1) | Done | 11 basic energy-share features from the Fast Fourier, Discrete Cosine, and Discrete Wavelet Transforms |
-| [Logistic Regression (Task 2)](../docs/task2.md) | Done | Basic and finer spectral features; Hann window; see canonical Results |
-| [Other classifiers (Task 3)](../docs/task3.md) | Done | Six-classifier comparison; see canonical Results |
+| Interpretable DSP extraction | Done | 11 basic energy-share features from the Fast Fourier, Discrete Cosine, and Discrete Wavelet Transforms |
+| [Spectral representation comparison](../docs/task2.md) | Done | Basic and finer spectral features; Hann window; see canonical Results |
+| [Conventional classifier comparison](../docs/task3.md) | Done | Six-classifier comparison; see canonical Results |
 | Final untouched test set | Next | See below |
 | Compression and resizing tests | Next | See below |
-| [Noise-residual features (Task 4)](../docs/task4.md) | Done | 53 classical noise features; with spectral features, best 78.4% (significant gain); see canonical Results |
+| [Noise-residual and fusion analysis](../docs/task4.md) | Done | 53 residual descriptors joined to spectral features; see canonical Results for data-driven scores and paired uncertainty |
 | Explaining the model | Next | See below |
 
 ## What changed from the proposal
@@ -52,8 +51,8 @@ What is done, what changed along the way, and what comes next.
    that the dataset's own resizing removed most generator traces. It also applies the course's
    sampling and aliasing topic to real images.
 3. **Test the noise features under compression.** The noise-residual study (done) showed that
-   fine noise carries information the spectrum does not. Noise is the first thing JPEG removes,
-   so the recompression test should report noise and spectral features separately.
+   residual descriptors improve observed fusion performance. Their sensitivity to JPEG
+   compression remains a hypothesis; report spectral and residual results separately.
 4. **Explain the model.** Show which frequencies the Logistic Regression weights rely on, next
    to where the two classes differ most.
 5. **Final evaluation and report.** Fix the final features and classifiers, evaluate them once
@@ -61,11 +60,11 @@ What is done, what changed along the way, and what comes next.
 
 ## Limitations
 
-- The face images were shrunk to 256x256 and saved as JPEG by the dataset authors, which likely
-  removed the finest generator traces.
+- The face images were shrunk to 256x256 and saved as JPEG by the dataset authors, which may
+  affect fine-detail statistics; their causal effect has not been established.
 - All results come from one dataset and one generator (StyleGAN), so they do not show how well
   the method works on other generators.
-- Formal uncertainty intervals have not been reported; small score differences need independent evaluation.
+- The residual study reports Wilson intervals and paired tests on the reused test images; independent final evaluation remains necessary.
 - CIFAKE and the face dataset differ in content, resolution, and generator, so they cannot be
   compared directly.
 

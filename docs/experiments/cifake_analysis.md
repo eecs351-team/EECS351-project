@@ -1,10 +1,8 @@
 ---
 title: CIFAKE DSP analysis workflow
-parent: Reproducibility
-nav_exclude: true
 ---
 
-# CIFAKE DSP analysis
+<span id="cifake-dsp-analysis" class="legacy-anchor" aria-hidden="true"></span>
 
 `src.experiments.cifake_analysis` validates local native 32 x 32 images, samples
 balanced original train/test partitions, extracts eleven FFT/DCT/DWT features,

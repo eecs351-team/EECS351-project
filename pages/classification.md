@@ -1,11 +1,11 @@
 ---
 title: Classification
-nav_exclude: true
+layout: technical_page
+nav_section: methods
 ---
 
 
-# Classification
-{: .no_toc }
+<span id="classification" class="legacy-anchor" aria-hidden="true"></span>
 
 Model definitions and evaluation context. The canonical numerical comparisons
 are on the [Results](results/index.md#classifier-comparison) page.
