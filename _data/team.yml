@@ -44,15 +44,15 @@
     scope: "Dataset selection and processing; collaborative experimental work."
     evidence: [80ab312]
   contributions:
-    - text: "Developed the early FFT, DCT, and DWT feature pipeline and contributed to dataset preparation."
+    - text: "Developed early FFT/DCT/DWT features and prepared datasets."
       basis: contributor_confirmed
       corroborating_commits: [6434514, 90fc8db]
       evidence_note: "The matching implementation exists in these commits; the contributor confirmation establishes personal credit independently of account mapping."
-    - text: "Refactored the Python codebase into modular, maintainable, and extensible packages."
+    - text: "Refactored Python modules for maintainability and extensibility."
       basis: contributor_confirmed
       corroborating_commits: [8e23c62]
       evidence_note: "Credit is for the engineering architecture; relocating existing algorithms does not imply originally implementing every experiment."
-    - text: "Designed and developed the Michigan-inspired website, including its information structure, shared components, and research charts."
+    - text: "Designed and built the Michigan-inspired website and charts."
       basis: contributor_confirmed
       corroborating_commits: [fedaf66]
   unresolved_questions:
