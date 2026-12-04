@@ -222,3 +222,97 @@ def extract_noise(rgb: np.ndarray) -> dict[str, np.ndarray]:
         "noise_grid": grid_noise(gray),
         "noise_color": color_noise(rgb, gray),
     }
+
+
+EXTRA_GAUSSIAN_SIGMAS = (0.5, 1.0, 1.5, 2.0)
+EXTRA_MEDIAN_SIZES = (3, 5)
+_RESIDUAL_DESCRIPTOR_NAMES = (
+    "log_std", "log_mad_sigma", "skewness", "log_kurtosis",
+    "acf_x1", "acf_y1", "near_zero_fraction",
+)
+MULTISCALE_NOISE_COLUMNS = (
+    tuple(f"gaussian_sigma_{sigma:.1f}_{name}"
+          for sigma in EXTRA_GAUSSIAN_SIGMAS for name in _RESIDUAL_DESCRIPTOR_NAMES)
+    + tuple(f"median_size_{size}_{name}"
+            for size in EXTRA_MEDIAN_SIZES for name in _RESIDUAL_DESCRIPTOR_NAMES)
+    + tuple(f"wavelet_level_{level}_{orientation}_log_std"
+            for level in (1, 2) for orientation in ("H", "V", "D"))
+    + (
+        "gaussian_sigma_0.5_over_2.0_std",
+        "gaussian_sigma_1.0_over_2.0_std",
+        "gaussian_sigma_1.5_over_2.0_std",
+        "median_size_3_over_5_std",
+        "wavelet_level1_over_2_HH_std",
+        "wavelet_level1_H_over_V",
+        "wavelet_level1_H_over_D",
+        "wavelet_level1_V_over_D",
+    )
+)
+
+
+def _residual_descriptor(residual: np.ndarray) -> np.ndarray:
+    """Seven scale-independent shape descriptors for one residual image."""
+    values = residual.ravel()
+    if values.std() < TINY:
+        return np.array([np.log10(TINY), np.log10(TINY), 0.0, np.log10(3.0),
+                         0.0, 0.0, 1.0])
+    return np.array([
+        np.log10(values.std() + TINY),
+        np.log10(np.median(np.abs(values)) / MAD_SCALE + TINY),
+        float(skew(values)),
+        np.log10(kurtosis(values, fisher=False) + TINY),
+        autocorrelation(residual, 0, 1),
+        autocorrelation(residual, 1, 0),
+        float(np.mean(np.abs(values) < ZERO_TOL)),
+    ])
+
+
+def multiscale_noise(rgb: np.ndarray) -> np.ndarray:
+    """Return multi-filter and multi-level residual descriptors (56 values).
+
+    The original 53-feature set keeps one scale for each residual family. This
+    extension adds scale diversity and second-order differences, which let a
+    classifier distinguish broad processing blur from fine residual texture.
+    """
+    rgb = np.asarray(rgb, dtype=np.float64)
+    gray = gray_from_rgb(rgb)
+    gaussian = []
+    for sigma in EXTRA_GAUSSIAN_SIGMAS:
+        residual = gray - gaussian_filter(gray, sigma, mode="reflect")
+        gaussian.append(_residual_descriptor(residual))
+    median = []
+    for size in EXTRA_MEDIAN_SIZES:
+        residual = gray - median_filter(gray, size=size, mode="reflect")
+        median.append(_residual_descriptor(residual))
+
+    details = pywt.wavedec2(gray, WAVELET, mode="periodization", level=2)[1:]
+    wavelet = []
+    for level in (1, 2):
+        level_index = 0 if level == 2 else 1
+        for orientation in details[level_index]:
+            wavelet.append(np.log10(orientation.std() + TINY))
+
+    gaussian_scales = np.vstack(gaussian)
+    median_scales = np.vstack(median)
+    wavelet_values = np.asarray(wavelet)
+    level2_hh = wavelet_values[3]
+    level1_h = wavelet_values[0]
+    level1_v = wavelet_values[1]
+    level1_d = wavelet_values[2]
+    ratios = np.array([
+        gaussian_scales[0, 0] - gaussian_scales[3, 0],
+        gaussian_scales[1, 0] - gaussian_scales[3, 0],
+        gaussian_scales[2, 0] - gaussian_scales[3, 0],
+        median_scales[0, 0] - median_scales[1, 0],
+        level1_d - level2_hh,
+        level1_h - level1_v,
+        level1_h - level1_d,
+        level1_v - level1_d,
+    ])
+    values = np.concatenate((gaussian_scales.ravel(), median_scales.ravel(),
+                             wavelet_values, ratios))
+    if values.shape != (len(MULTISCALE_NOISE_COLUMNS),):
+        raise ValueError("Multiscale noise feature contract changed unexpectedly.")
+    if not np.isfinite(values).all():
+        raise ValueError("Nonfinite multiscale noise feature encountered.")
+    return values

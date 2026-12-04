@@ -1,0 +1,9 @@
+split,baseline,candidate,baseline_accuracy,candidate_accuracy,baseline_only_correct,candidate_only_correct,p_value
+reference,published_baseline,block_aware,0.783,0.7925,73,92,0.16092184628215245
+reference,published_baseline,pca_weight_tuned,0.783,0.7925,73,92,0.16092184628215245
+reference,published_baseline,rich_features,0.783,0.8095,119,172,0.002245988557149137
+reference,published_baseline,oof_stack,0.783,0.824,89,171,4.1083826527183976e-07
+holdout,published_baseline,block_aware,0.785,0.8085,63,110,0.0004368915202139494
+holdout,published_baseline,pca_weight_tuned,0.785,0.8085,63,110,0.0004368915202139494
+holdout,published_baseline,rich_features,0.785,0.8225,121,196,2.987785576895078e-05
+holdout,published_baseline,oof_stack,0.785,0.836,90,192,1.2012437560890556e-09

@@ -131,3 +131,14 @@ remaining robustness and holdout work.
 
 [Feature report](../../docs/task2.md) · [Classifier report](../../docs/task3.md) ·
 [Residual report](../../docs/task4.md) · [CIFAKE observations](cifake.md)
+
+## Experimental fusion follow-up
+
+A separate advanced workflow evaluates block-aware preprocessing, angular spectral
+features, multiscale residual descriptors, and OOF stacking on a 2,000-image
+holdout drawn from test-shard records disjoint from the existing reference set.
+All choices use training CV only. The best OOF stack reaches **83.60% holdout
+accuracy**, **0.834 F1**, and **0.913 ROC AUC**; the published-style baseline on
+the same holdout reaches 78.50%. This is experimental evidence from the same
+FFHQ/StyleGAN dataset, not a replacement for the canonical table above or proof
+of cross-generator generalization. [Protocol, results, and limitations](../../docs/experiments/fusion_improvement.html).

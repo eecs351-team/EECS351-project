@@ -1,0 +1,315 @@
+{
+  "train_file": "validation-00000-of-00002.parquet",
+  "test_file": "test-00000-of-00002.parquet",
+  "spectral_dir": "C:\\Users\\12596\\OneDrive\\\u6587\u4ef6\\NUS\\Y3S1 SEP\\EECS351\\EECS351-project\\outputs\\faces\\features",
+  "seed": 42,
+  "counts": {
+    "train": 10000,
+    "reference": 2000,
+    "holdout": 2000
+  },
+  "stack_cv_note": "Meta-CV uses out-of-fold base scores; it is an approximate estimate, while reference and holdout predictions use bases refitted on all training rows.",
+  "protocol": "All tuning uses repeated stratified CV on train only. Reference is the previously inspected 2,000-image test set. Holdout contains disjoint unused records from the same test shard and is never used for selection.",
+  "feature_dimensions": {
+    "spectral": 1194,
+    "noise": 53,
+    "advanced_spectral": 63,
+    "multiscale_noise": 56
+  },
+  "feature_columns": {
+    "advanced_spectral": [
+      "angular_radial_0.00_0.10_bin_00",
+      "angular_radial_0.00_0.10_bin_01",
+      "angular_radial_0.00_0.10_bin_02",
+      "angular_radial_0.00_0.10_bin_03",
+      "angular_radial_0.00_0.10_bin_04",
+      "angular_radial_0.00_0.10_bin_05",
+      "angular_radial_0.00_0.10_bin_06",
+      "angular_radial_0.00_0.10_bin_07",
+      "angular_radial_0.00_0.10_bin_08",
+      "angular_radial_0.00_0.10_bin_09",
+      "angular_radial_0.00_0.10_bin_10",
+      "angular_radial_0.00_0.10_bin_11",
+      "angular_radial_0.10_0.20_bin_00",
+      "angular_radial_0.10_0.20_bin_01",
+      "angular_radial_0.10_0.20_bin_02",
+      "angular_radial_0.10_0.20_bin_03",
+      "angular_radial_0.10_0.20_bin_04",
+      "angular_radial_0.10_0.20_bin_05",
+      "angular_radial_0.10_0.20_bin_06",
+      "angular_radial_0.10_0.20_bin_07",
+      "angular_radial_0.10_0.20_bin_08",
+      "angular_radial_0.10_0.20_bin_09",
+      "angular_radial_0.10_0.20_bin_10",
+      "angular_radial_0.10_0.20_bin_11",
+      "angular_radial_0.20_0.35_bin_00",
+      "angular_radial_0.20_0.35_bin_01",
+      "angular_radial_0.20_0.35_bin_02",
+      "angular_radial_0.20_0.35_bin_03",
+      "angular_radial_0.20_0.35_bin_04",
+      "angular_radial_0.20_0.35_bin_05",
+      "angular_radial_0.20_0.35_bin_06",
+      "angular_radial_0.20_0.35_bin_07",
+      "angular_radial_0.20_0.35_bin_08",
+      "angular_radial_0.20_0.35_bin_09",
+      "angular_radial_0.20_0.35_bin_10",
+      "angular_radial_0.20_0.35_bin_11",
+      "angular_radial_0.35_0.50_bin_00",
+      "angular_radial_0.35_0.50_bin_01",
+      "angular_radial_0.35_0.50_bin_02",
+      "angular_radial_0.35_0.50_bin_03",
+      "angular_radial_0.35_0.50_bin_04",
+      "angular_radial_0.35_0.50_bin_05",
+      "angular_radial_0.35_0.50_bin_06",
+      "angular_radial_0.35_0.50_bin_07",
+      "angular_radial_0.35_0.50_bin_08",
+      "angular_radial_0.35_0.50_bin_09",
+      "angular_radial_0.35_0.50_bin_10",
+      "angular_radial_0.35_0.50_bin_11",
+      "quadrant_top_left_share",
+      "quadrant_top_right_share",
+      "quadrant_bottom_left_share",
+      "quadrant_bottom_right_share",
+      "quadrant_top_minus_bottom",
+      "quadrant_left_minus_right",
+      "quadrant_main_minus_anti_diagonal",
+      "radial_log_level",
+      "radial_log_slope_full",
+      "radial_log_slope_low",
+      "radial_log_slope_high",
+      "radial_log_curvature",
+      "radial_entropy",
+      "radial_peak_position",
+      "radial_peak_prominence"
+    ],
+    "noise": {
+      "noise_level": [
+        "log wavelet MAD sigma",
+        "log Gaussian residual std",
+        "log median residual std",
+        "log block std p10",
+        "log block std p25",
+        "log block std p50"
+      ],
+      "noise_nlf": [
+        "log flat variance, brightness 0.000-0.125",
+        "log flat variance, brightness 0.125-0.250",
+        "log flat variance, brightness 0.250-0.375",
+        "log flat variance, brightness 0.375-0.500",
+        "log flat variance, brightness 0.500-0.625",
+        "log flat variance, brightness 0.625-0.750",
+        "log flat variance, brightness 0.750-0.875",
+        "log flat variance, brightness 0.875-1.000"
+      ],
+      "noise_stats": [
+        "Gaussian residual skewness",
+        "Gaussian residual log kurtosis",
+        "Gaussian residual near-zero fraction",
+        "median residual skewness",
+        "median residual log kurtosis",
+        "median residual zero fraction"
+      ],
+      "noise_acf": [
+        "ACF lag (0,1)",
+        "ACF lag (0,2)",
+        "ACF lag (1,-2)",
+        "ACF lag (1,-1)",
+        "ACF lag (1,0)",
+        "ACF lag (1,1)",
+        "ACF lag (1,2)",
+        "ACF lag (2,-2)",
+        "ACF lag (2,-1)",
+        "ACF lag (2,0)",
+        "ACF lag (2,1)",
+        "ACF lag (2,2)"
+      ],
+      "noise_grid": [
+        "tile r0 c0 log MAD sigma",
+        "tile r0 c1 log MAD sigma",
+        "tile r0 c2 log MAD sigma",
+        "tile r0 c3 log MAD sigma",
+        "tile r1 c0 log MAD sigma",
+        "tile r1 c1 log MAD sigma",
+        "tile r1 c2 log MAD sigma",
+        "tile r1 c3 log MAD sigma",
+        "tile r2 c0 log MAD sigma",
+        "tile r2 c1 log MAD sigma",
+        "tile r2 c2 log MAD sigma",
+        "tile r2 c3 log MAD sigma",
+        "tile r3 c0 log MAD sigma",
+        "tile r3 c1 log MAD sigma",
+        "tile r3 c2 log MAD sigma",
+        "tile r3 c3 log MAD sigma"
+      ],
+      "noise_color": [
+        "corr R-G residual",
+        "corr R-B residual",
+        "corr G-B residual",
+        "log std(R-G) / std(Y)",
+        "log std(B-(R+G)/2) / std(Y)"
+      ]
+    },
+    "multiscale_noise": [
+      "gaussian_sigma_0.5_log_std",
+      "gaussian_sigma_0.5_log_mad_sigma",
+      "gaussian_sigma_0.5_skewness",
+      "gaussian_sigma_0.5_log_kurtosis",
+      "gaussian_sigma_0.5_acf_x1",
+      "gaussian_sigma_0.5_acf_y1",
+      "gaussian_sigma_0.5_near_zero_fraction",
+      "gaussian_sigma_1.0_log_std",
+      "gaussian_sigma_1.0_log_mad_sigma",
+      "gaussian_sigma_1.0_skewness",
+      "gaussian_sigma_1.0_log_kurtosis",
+      "gaussian_sigma_1.0_acf_x1",
+      "gaussian_sigma_1.0_acf_y1",
+      "gaussian_sigma_1.0_near_zero_fraction",
+      "gaussian_sigma_1.5_log_std",
+      "gaussian_sigma_1.5_log_mad_sigma",
+      "gaussian_sigma_1.5_skewness",
+      "gaussian_sigma_1.5_log_kurtosis",
+      "gaussian_sigma_1.5_acf_x1",
+      "gaussian_sigma_1.5_acf_y1",
+      "gaussian_sigma_1.5_near_zero_fraction",
+      "gaussian_sigma_2.0_log_std",
+      "gaussian_sigma_2.0_log_mad_sigma",
+      "gaussian_sigma_2.0_skewness",
+      "gaussian_sigma_2.0_log_kurtosis",
+      "gaussian_sigma_2.0_acf_x1",
+      "gaussian_sigma_2.0_acf_y1",
+      "gaussian_sigma_2.0_near_zero_fraction",
+      "median_size_3_log_std",
+      "median_size_3_log_mad_sigma",
+      "median_size_3_skewness",
+      "median_size_3_log_kurtosis",
+      "median_size_3_acf_x1",
+      "median_size_3_acf_y1",
+      "median_size_3_near_zero_fraction",
+      "median_size_5_log_std",
+      "median_size_5_log_mad_sigma",
+      "median_size_5_skewness",
+      "median_size_5_log_kurtosis",
+      "median_size_5_acf_x1",
+      "median_size_5_acf_y1",
+      "median_size_5_near_zero_fraction",
+      "wavelet_level_1_H_log_std",
+      "wavelet_level_1_V_log_std",
+      "wavelet_level_1_D_log_std",
+      "wavelet_level_2_H_log_std",
+      "wavelet_level_2_V_log_std",
+      "wavelet_level_2_D_log_std",
+      "gaussian_sigma_0.5_over_2.0_std",
+      "gaussian_sigma_1.0_over_2.0_std",
+      "gaussian_sigma_1.5_over_2.0_std",
+      "median_size_3_over_5_std",
+      "wavelet_level1_over_2_HH_std",
+      "wavelet_level1_H_over_V",
+      "wavelet_level1_H_over_D",
+      "wavelet_level1_V_over_D"
+    ]
+  },
+  "selected": {
+    "block_search": {
+      "C": 300.0,
+      "gamma": 0.000196078431372549,
+      "weight": 1.5
+    },
+    "pca": {
+      "components": 100,
+      "whiten": false,
+      "cv_accuracy": 0.7973999999999999,
+      "cv_accuracy_std": 0.009805100713404213,
+      "cv_f1": 0.8024269535902013,
+      "cv_roc_auc": 0.8741329999999999,
+      "cv_seconds": 116.95797300338745
+    },
+    "weight": {
+      "residual_weight": 1.5,
+      "cv_accuracy": 0.8026,
+      "cv_accuracy_std": 0.008662563131083094,
+      "cv_f1": 0.8069062981435629,
+      "cv_roc_auc": 0.8819142,
+      "cv_seconds": 119.04556655883789
+    },
+    "rich_search": {
+      "C": 300.0,
+      "gamma": 0.00011152416356877323,
+      "weight": 1.5
+    },
+    "stack": {
+      "spectral": {
+        "C": 10.0,
+        "gamma": 0.001,
+        "pca_components": 100
+      },
+      "noise": {
+        "C": 10.0,
+        "gamma": 0.018867924528301886
+      },
+      "meta": {
+        "classifier": "LogisticRegression",
+        "C": 1.0
+      }
+    },
+    "params": {
+      "published_baseline": {
+        "params": {
+          "C": 100.0,
+          "gamma": 0.0006535947712418301,
+          "components": 100,
+          "whiten": false,
+          "residual_weight": 1.0
+        }
+      },
+      "block_aware": {
+        "params": {
+          "C": 300.0,
+          "gamma": 0.000196078431372549,
+          "components": 100,
+          "whiten": false,
+          "residual_weight": 1.5
+        }
+      },
+      "pca_weight_tuned": {
+        "params": {
+          "C": 300.0,
+          "gamma": 0.000196078431372549,
+          "components": 100,
+          "whiten": false,
+          "residual_weight": 1.5
+        }
+      },
+      "rich_features": {
+        "params": {
+          "C": 300.0,
+          "gamma": 0.00011152416356877323,
+          "components": 160,
+          "whiten": false,
+          "residual_weight": 1.5
+        }
+      },
+      "oof_stack": {
+        "spectral": {
+          "C": 10.0,
+          "gamma": 0.001,
+          "pca_components": 100
+        },
+        "noise": {
+          "C": 10.0,
+          "gamma": 0.018867924528301886
+        },
+        "meta": {
+          "classifier": "LogisticRegression",
+          "C": 1.0
+        }
+      }
+    }
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "PyWavelets": "1.10.0",
+    "Pillow": "12.3.0",
+    "scikit-learn": "1.9.1"
+  }
+}
