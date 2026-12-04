@@ -11,7 +11,7 @@ from PIL import Image
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from src.data.face_parquet import decode_face, iter_faces
+from src.data.face_parquet import decode_face, iter_faces, iter_selected_faces
 from src.features.spectral import (GRID, GRID_FEATURES, dct_log_blocks, grid_columns, grid_features,
                           hann_2d, power_spectrum, radial_spectrum)
 from src.features.band_features import FEATURE_COLUMNS
@@ -106,6 +106,22 @@ class FaceLoaderTests(unittest.TestCase):
             self.assertEqual(report["REAL"]["processed"], 4)
             with self.assertRaises(ValueError):
                 list(iter_faces(shard, "train", 7, 7, {}))
+
+    def test_disjoint_holdout_and_selected_record_order(self):
+        with TemporaryDirectory() as temporary:
+            shard = Path(temporary) / "shard.parquet"
+            write_shard(shard, 6, 0)
+            reference = list(iter_faces(shard, "reference", 3, 7, {}))
+            excluded = {record for record, *_ in reference}
+            holdout = list(iter_faces(shard, "holdout", 3, 7, {},
+                                      excluded_records=excluded))
+            self.assertFalse(excluded & {record for record, *_ in holdout})
+            self.assertEqual(len(holdout), 6)
+            records = [reference[0][0], reference[-1][0]]
+            report = {}
+            selected = [record for record, *_ in iter_selected_faces(shard, records, report)]
+            self.assertEqual(selected, records)
+            self.assertEqual(sum(value["processed"] for value in report.values()), 2)
 
     def test_end_to_end_detects_synthetic_grid(self):
         with TemporaryDirectory() as temporary:

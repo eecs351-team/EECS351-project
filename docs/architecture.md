@@ -20,13 +20,16 @@ src/
     transforms.py               Validated FFT, orthonormal DCT-II, db4 DWT
     band_features.py            Eleven ordered energy/concentration features
     spectral.py                 Radial/Hann spectra, DCT blocks, grid features
-    noise.py                    Noise residuals (Gaussian, median, wavelet) and 53 noise features
+    advanced_spectral.py        Angular, quadrant, and radial-shape diagnostics
+    noise.py                    Noise residuals (Gaussian, median, wavelet), 53 noise features,
+                                plus multiscale residual descriptors
     registry.py                 Stored groups, report groups, matrix assembly
   models/
     logistic.py                 Feature comparison's LogisticRegressionCV
     classifiers.py              Six estimators and their unchanged grids
     model_selection.py          Pipeline, conditional PCA, GridSearchCV, evaluation;
                                 two-block PCA + passthrough search (make_joint_search)
+    fusion_search.py            Block weighting, RBF fusion search, and OOF scores
   evaluation/
     metrics.py                  FAKE-positive metrics and continuous scores
     statistics.py               Class summaries, effect sizes, JPEG statistics,

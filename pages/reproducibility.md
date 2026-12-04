@@ -43,6 +43,7 @@ output directories. Each guide provides the full command and artifact contract.
 | Spectral feature comparison | Local face Parquet shards | [Export and compare features](../docs/experiments/feature_comparison.md) |
 | Classifier comparison | Matching feature-comparison NPZ exports | [Compare six classifiers](../docs/experiments/classifier_comparison.md) |
 | Noise residuals and fusion | Face shards plus matching spectral exports for fusion | [Run residual analysis](../docs/experiments/noise_residual.md) |
+| Fusion improvement search | Cached spectral NPZ plus face shards | [Compare PCA, block weights, richer features, and OOF stacking](../docs/experiments/fusion_improvement.md) |
 
 </div>
 
