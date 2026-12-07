@@ -4,7 +4,7 @@ title: Software architecture
 
 <span id="software-architecture" class="legacy-anchor" aria-hidden="true"></span>
 
-The five experiments coordinate reusable functional modules. Numerical methods,
+The six experiments coordinate reusable functional modules. Numerical methods,
 sample order, estimator settings, and historical artifact contracts are preserved.
 There is no plugin framework, dataset inheritance hierarchy, or new dependency.
 

@@ -25,6 +25,7 @@ What is done, what changed along the way, and what comes next.
 | Final untouched test set | Next | See below |
 | Compression and resizing tests | Next | See below |
 | [Noise-residual and fusion analysis](../docs/task4.md) | Done | 53 residual descriptors joined to spectral features; see canonical Results for data-driven scores and paired uncertainty |
+| [Improved fusion and disjoint holdout](../docs/experiments/fusion_improvement.md) | Done | Block-aware tuning, 63 angular spectral features, 56 multiscale residual features, and OOF stacking reach 83.60% on a disjoint 2,000-image holdout |
 | Explaining the model | Next | See below |
 
 ## What changed from the proposal
@@ -38,6 +39,9 @@ What is done, what changed along the way, and what comes next.
   boundary leakage. The measured comparison is on the Results page.
 - **Wavelet transform.** The prototype's one-dimensional wavelet decomposition was replaced by a
   true two-dimensional one.
+- **Richer fusion.** We added angular spectral descriptors, multiscale residual statistics,
+  block-aware preprocessing, and OOF stacking. The new holdout controls the image sample within
+  each comparison while keeping the reference set for direct historical comparison.
 
 ## Next steps
 
@@ -53,8 +57,8 @@ What is done, what changed along the way, and what comes next.
 3. **Test the noise features under compression.** The noise-residual study (done) showed that
    residual descriptors improve observed fusion performance. Their sensitivity to JPEG
    compression remains a hypothesis; report spectral and residual results separately.
-4. **Explain the model.** Show which frequencies the Logistic Regression weights rely on, next
-   to where the two classes differ most.
+4. **Explain the model.** Show which frequencies and residual statistics drive the OOF stack,
+   next to where the two classes differ most.
 5. **Final evaluation and report.** Fix the final features and classifiers, evaluate them once
    on the untouched test set, and summarize what simple frequency features can and cannot do.
 
@@ -64,7 +68,9 @@ What is done, what changed along the way, and what comes next.
   affect fine-detail statistics; their causal effect has not been established.
 - All results come from one dataset and one generator (StyleGAN), so they do not show how well
   the method works on other generators.
-- The residual study reports Wilson intervals and paired tests on the reused test images; independent final evaluation remains necessary.
+- The improved fusion result is paired on identical reference and disjoint-holdout records, but
+  the holdout still belongs to the same FFHQ/StyleGAN dataset; cross-generator evaluation remains
+  necessary.
 - CIFAKE and the face dataset differ in content, resolution, and generator, so they cannot be
   compared directly.
 

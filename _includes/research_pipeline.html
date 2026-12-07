@@ -1,9 +1,13 @@
+{% assign rich = site.data.fusion_improvement.selected.params.rich_features.params %}
+{% assign spectral_total = 1194 | plus: 63 %}
+{% assign residual_total = 53 | plus: 56 %}
+{% assign model_inputs = rich.components | plus: residual_total %}
 <div class="pipeline-panel">
-  <ol class="pipeline" aria-label="Spectral and noise-residual fusion pipeline">
+  <ol class="pipeline" aria-label="Improved spectral and residual fusion pipeline">
     <li><strong>Image</strong><span>Native 256 × 256<br>RGB + matching grayscale</span></li>
-    <li class="pipeline-branches"><strong>Two feature branches</strong><span><b>Spectral · 1,194</b>Scale + PCA → 100</span><span><b>Residual · 53</b>Scale → 53</span></li>
-    <li><strong>Fuse</strong><span>1,247 original features<br>153 classifier inputs</span></li>
-    <li><strong>Classify &amp; evaluate</strong><span>Training-fold selection<br>REAL / FAKE predictions</span></li>
+    <li class="pipeline-branches"><strong>Two richer feature branches</strong><span><b>Spectral · {{ spectral_total }}</b>Scale + PCA → {{ rich.components }}</span><span><b>Residual · {{ residual_total }}</b>Scale → {{ residual_total }}</span></li>
+    <li><strong>Fuse</strong><span>{{ spectral_total | plus: residual_total }} original features<br>{{ rich.components }} + {{ residual_total }} = {{ model_inputs }} classifier inputs</span></li>
+    <li><strong>Stack &amp; evaluate</strong><span>3 OOF RBF SVMs → logistic meta-model<br>REAL / FAKE predictions</span></li>
   </ol>
-  <p class="small">Fusion preprocessing is fitted within training folds. PCA applies only to the spectral branch.</p>
+  <p class="small">Block weights, PCA, C, gamma, and stack settings are selected within training CV. The fixed disjoint holdout is evaluated only after selection.</p>
 </div>

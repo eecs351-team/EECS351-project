@@ -1,0 +1,25 @@
+{% assign improvement = site.data.fusion_improvement %}
+{% if improvement %}
+<div class="interactive-results" data-improvement-chart>
+  <div class="chart-controls">
+    <label>Evaluation records<select id="improvement-split" disabled><option value="holdout" selected>Disjoint holdout · 2,000 images</option><option value="reference">Previously inspected reference · 2,000 images</option></select></label>
+    <label>Metric<select id="improvement-metric" disabled><option value="test_accuracy">Test accuracy · 95% Wilson interval</option><option value="roc_auc">ROC AUC</option><option value="f1">F1 score</option><option value="precision">Precision</option><option value="recall">Recall</option></select></label>
+  </div>
+  <p class="chart-status small" aria-live="polite" aria-atomic="true">The four-stage comparison uses the same fixed records within each split. All model choices use training CV only.</p>
+  <div data-improvement-bars>
+    {% assign initial = improvement.chart_models | where: 'split', 'holdout' %}
+    <div class="bar-chart" role="group" aria-label="Improved fusion test accuracy on the disjoint holdout">
+      <div class="chart-axis" aria-hidden="true"><span>0%</span><span>50% chance</span><span>100%</span></div>
+      {% for row in initial %}<div class="bar-row{% if row.model == 'oof_stack' %} best{% endif %}"><div class="bar-label">{{ row.model_label }}</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: {{ row.test_accuracy | times: 100 }}%"></span></div><strong class="bar-value">{{ row.accuracy_display }}</strong></div><p class="small">95% Wilson interval: {{ row.ci_display }}</p>{% endfor %}
+    </div>
+  </div>
+  <noscript><p>Interactive switching requires JavaScript. The complete reference and holdout table remains available below.</p></noscript>
+</div>
+<script type="application/json" id="improvement-chart-data">{{ improvement.chart_models | jsonify }}</script>
+<details class="data-details" markdown="block"><summary>Exact improvement metrics · reference and disjoint holdout</summary>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Improved fusion metrics on identical reference and holdout records"><table><caption>Every candidate uses the same records within each split and the same training-only selection protocol. FAKE is the positive class.</caption><thead><tr><th scope="col">Records</th><th scope="col">Stage</th><th scope="col">CV accuracy</th><th scope="col">Test accuracy</th><th scope="col">95% Wilson interval</th><th scope="col">ROC AUC</th><th scope="col">F1</th><th scope="col">TN / FP / FN / TP</th></tr></thead><tbody>{% for row in improvement.models %}<tr><th scope="row">{{ row.split_label }}</th><td>{{ row.model_label }}</td><td>{{ row.cv_accuracy_display }}</td><td>{{ row.accuracy_display }}</td><td>{{ row.ci_display }}</td><td>{{ row.auc_display }}</td><td>{{ row.f1_display }}</td><td>{{ row.tn }} / {{ row.fp }} / {{ row.fn }} / {{ row.tp }}</td></tr>{% endfor %}</tbody></table></div>
+<p><a href="{{ '/docs/results/fusion_improvement_metrics.csv' | relative_url }}">Download full precision metrics, CV scores, and selected parameters</a></p>
+</details>
+{% else %}
+<p>Improved fusion data is unavailable. <a href="{{ '/docs/results/fusion_improvement_metrics.csv' | relative_url }}">Download the experiment CSV.</a></p>
+{% endif %}

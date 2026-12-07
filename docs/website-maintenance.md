@@ -23,8 +23,10 @@ _includes/
   research_breadcrumb.html      Parent section and current document
   research_toc.html             Static links to rendered H2 sections
   research_pipeline.html        Spectral and residual pathways
-  research_composition.html     Spectral dimensions and definitions together
+  research_composition.html     Published spectral dimensions
+  research_improvement_composition.html  Improved spectral/residual dimensions
   research_*chart.html          Data-driven charts and complete tables
+  research_improvement_pairs.html  Improved paired comparisons
   research_paired_tests.html    Stored paired outcomes and qualifications
   figure.html                   Original-image link, alt text, caption, dimensions
   head_custom.html              Favicon and MathJax
@@ -44,9 +46,11 @@ assets/icons/lucide.svg          Eight pinned Lucide symbols, served locally
 assets/icons/LICENSE.txt         ISC and applicable Feather MIT notices
 assets/icons/NOTICE.txt          Source revision and subset provenance
 _data/navigation.yml            Six primary sections
-_data/research.json              Generated from published CSV/JSON; never hand-edit
+_data/research.json              Generated canonical data; never hand-edit
+_data/fusion_improvement.json    Generated disjoint-holdout data; never hand-edit
 _data/team.yml                   Draft contribution descriptions and evidence
-scripts/sync_site_data.py        Source validation, derived data, hashes, PNG sizes
+scripts/sync_site_data.py        Canonical source validation and derived data
+scripts/sync_fusion_improvement_data.py  Improved-fusion validation and derived data
 scripts/check_website.py         Shell, URLs, fragments, assets, search, safety checks
 ```
 
@@ -118,22 +122,27 @@ Never edit historical evidence to alter a chart.
 
 ```bash
 python scripts/sync_site_data.py
+python scripts/sync_fusion_improvement_data.py
 python scripts/sync_site_data.py --check
+python scripts/sync_fusion_improvement_data.py --check
 ```
 
-The standard-library generator checks seeds, balanced counts, labels, score
-ranges, confusion counts, spectral-baseline agreement, residual feature groups,
-fusion dimensions, stored intervals, and paired accuracy/count consistency. It
-derives best overall and spectral-only rows, records SHA-256 hashes of actual
-source bytes, and sorts PNG paths for deterministic figure metadata. Different
-checkout line endings can change byte hashes without changing measurements.
-Commit reviewed generated data with the sources that produced it.
+The canonical generator checks seeds, balanced counts, labels, score ranges,
+confusion counts, spectral-baseline agreement, residual feature groups, fusion
+dimensions, stored intervals, and paired accuracy/count consistency. The
+improvement generator separately validates the reference/holdout totals, feature
+dimensions, display model set, paired gains, and stored confidence intervals.
+Both record SHA-256 hashes of actual source bytes. Different checkout line endings
+can change byte hashes without changing measurements. Commit reviewed generated
+data with the sources that produced it.
 
 Liquid provides headlines, exact tables, static bars, intervals, paired
-comparisons, and confusion matrices from `_data/research.json`. Results embeds
-that same data once for both JavaScript charts. Accuracy/AUC use a 0.50 chance
-reference; F1, precision, and recall do not. Wilson intervals are available only
-where stored, for accuracy. Never invent ROC curves or uncertainty from an AUC.
+comparisons, and confusion matrices from `_data/research.json` and
+`_data/fusion_improvement.json`. Results embeds chart data separately: the
+canonical JSON for the original charts and the improvement JSON for the
+reference/holdout comparison. Accuracy/AUC use a 0.50 chance reference; F1,
+precision, and recall do not. Wilson intervals are available only where stored,
+for accuracy. Never invent ROC curves or uncertainty from an AUC.
 
 For a new experiment, retain existing evidence, publish separately named records,
 and deliberately extend the generator's source selection, validation, and

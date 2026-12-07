@@ -2,7 +2,7 @@
 title: Methods
 layout: research_page
 nav_section: methods
-description: "Measure spectral structure and residual variation, then evaluate their predictive value."
+description: "Measure spectral structure, multiscale residual variation, and use a disjoint holdout to evaluate an OOF RBF-SVM stack."
 ---
 <span id="methods" class="legacy-anchor" aria-hidden="true"></span>
 <span id="pipeline" class="legacy-anchor" aria-hidden="true"></span>
@@ -22,13 +22,16 @@ the same processing, with no automatic resizing, cropping, or sharpening.
 
 ## Finer frequency features (faces)
 
-Broader bands discard spectral shape. The combined representation retains radial
-frequency detail, local cosine structure, and spatial variation:
+Broader bands discard spectral shape. The published combined representation keeps
+radial frequency detail, local cosine structure, and spatial variation:
 
 {% include research_composition.html %}
 
-[Complete feature definitions](../../docs/task2.md#features) specify thresholds,
-normalization, ordering, and extraction details.
+The improved follow-up adds 63 angular, quadrant, and radial-shape descriptors.
+Together with the original 1,194 columns, the richer spectral branch contains
+1,257 values before PCA. [Complete feature definitions](../../docs/task2.md#features)
+and the [fusion improvement guide](../../docs/experiments/fusion_improvement.md)
+specify thresholds, normalization, ordering, and extraction details.
 
 ## Hann windowing
 
@@ -40,7 +43,7 @@ the original **unwindowed** radial spectrum.
 
 [Inspect the measured comparison](../results/index.md#hann-window-comparison).
 
-## Noise residuals
+## Noise and multiscale residuals
 
 Subtracting a Gaussian-smoothed image emphasizes fine variation:
 
@@ -53,29 +56,49 @@ it does not isolate sensor noise. Gaussian and 3 × 3 median filters use reflect
 boundaries. The finest diagonal db4 band uses periodization and a robust
 MAD-based level estimate, distinct from the symmetric two-level spectral DWT.
 
-The 53 descriptors summarize level, brightness dependence, distribution shape,
-autocorrelation, spatial variation, and RGB relationships.
-[Residual equations and all six feature groups](../../docs/task4.md#features)
+The original 53 descriptors summarize level, brightness dependence, distribution
+shape, autocorrelation, spatial variation, and RGB relationships. The improved
+follow-up adds 56 multiscale descriptors from Gaussian smoothers at
+`sigma = 0.5, 1.0, 1.5, 2.0`, median filters at `3×3` and `5×5`, two-level DWT
+detail, scale ratios, skewness, kurtosis, autocorrelation, and near-zero fractions.
+The enhanced residual branch therefore contains 109 values.
+[Residual equations and all six original feature groups](../../docs/task4.md#features)
 remain in the technical report.
 
-## Spectral–noise fusion
+## Improved spectral–residual fusion
 
 {% include research_pipeline.html %}
 
+The spectral branch is standardized and reduced with PCA; the residual branch is
+standardized and passed through. Spectral-only, noise-only, and rich-feature RBF
+SVMs generate out-of-fold decision scores on the training data. A logistic
+meta-model combines those scores. All preprocessing, hyperparameters, PCA, block
+weights, and stacking settings are selected inside training CV only.
+
+## Evaluation protocol
+
+The original reference experiment uses {{ site.data.research.totals_display.train }}
+training images and {{ site.data.research.totals_display.test }} test images. The
+improved follow-up keeps that training set, retains the reference set for direct
+historical comparison, and adds {{ site.data.fusion_improvement.counts_display.holdout }}
+records from unused test-shard positions. These holdout records are disjoint from
+the reference subset. They are fixed before model selection and are not used to
+choose features, PCA, C, gamma, block weights, or stack settings.
+
 ## Classifiers
 
-The experiments use different training procedures; their progression is not a
-controlled single-variable ablation.
+The experiments use different training procedures; their historical progression
+is not a controlled single-variable ablation.
 
 | Study | Preprocessing and selection |
 | --- | --- |
 | Feature representations | StandardScaler fits the full training set before LogisticRegressionCV's internal five folds; no PCA. This fit scope can affect CV estimates. |
 | Six-classifier comparison | StandardScaler, conditional PCA, and classifier fit inside shuffled stratified five-fold GridSearchCV. Sets wider than 200 columns request 100 PCA components. |
-| Residuals and fusion | The same fold-fitted search; noise-only uses scaling, while fusion applies PCA only to spectral columns. |
+| Reference residuals and fusion | The same fold-fitted search; noise-only uses scaling, while fusion applies PCA only to spectral columns. |
+| Improved fusion | Block-aware C/gamma/weight search, PCA-dimension and whitening sweeps, richer spectral/residual features, and OOF stacking. |
 
-The six models are Logistic Regression, linear/RBF SVM, KNN, Gaussian Naive Bayes,
-and Decision Tree. Hyperparameters use training data. The repeatedly inspected
-test set is not an untouched final validation set.
+The evaluated models include Logistic Regression, linear/RBF SVMs, KNN, Gaussian
+Naive Bayes, Decision Tree, and the final stacked RBF-SVM ensemble.
 [Model definitions and grids](../classification.md).
 
 <span id="connection-to-eecs-351" class="legacy-anchor" aria-hidden="true"></span>

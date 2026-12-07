@@ -17,14 +17,11 @@ Ethan Kocheril, Jiayuan Zhu, Zhirui Wang, Ziyi Xie
 photographs from generated images?** We study FFT, DCT, and wavelet representations,
 then evaluate classical machine learning on face images.
 
-The best observed configuration is **spectral–noise fusion with RBF SVM: 78.35%
-test accuracy, ROC AUC 0.857344, and F1 0.784898**. These results describe the current
-balanced FFHQ/StyleGAN face test set, which has informed research decisions;
-unseen-generator performance remains unestablished.
+The best improved configuration is an **OOF stack of spectral, residual, and rich-feature RBF SVMs: 83.60% accuracy, ROC AUC 0.913254, and F1 0.834343 on a 2,000-image disjoint holdout**. The same model reaches 82.40% on the original reference test set. The earlier published fusion baseline reached 78.35%; neither result establishes cross-generator performance.
 
-Five completed workflows cover CIFAKE DSP analysis, streamed RajuFace exploration,
-spectral feature comparison, six-classifier comparison, and noise-residual analysis
-with spectral fusion. The [website](https://eecs351-team.github.io/EECS351-project/)
+Six completed workflows cover CIFAKE DSP analysis, streamed RajuFace exploration,
+spectral feature comparison, six-classifier comparison, noise-residual fusion, and
+the disjoint-holdout fusion-improvement study. The [website](https://eecs351-team.github.io/EECS351-project/)
 presents the research; [architecture](docs/architecture.md) and
 [reproducibility](docs/reproducibility.md) document the implementation.
 
@@ -156,7 +153,7 @@ and the Windows joblib workaround are in the
 ## Usage
 
 Run from the repository root and choose fresh output directories to preserve
-published results. The five semantic entry points are:
+published results. The six semantic entry points are:
 
 | Workflow | Python module | Guide |
 | --- | --- | --- |
@@ -165,6 +162,7 @@ published results. The five semantic entry points are:
 | Spectral feature comparison | `src.experiments.feature_comparison` | [Feature exports and models](docs/experiments/feature_comparison.md) |
 | Six-classifier comparison | `src.experiments.classifier_comparison` | [Classifier search](docs/experiments/classifier_comparison.md) |
 | Noise residuals and fusion | `src.experiments.noise_residual` | [Residual and fusion study](docs/experiments/noise_residual.md) |
+| Fusion improvement | `src.experiments.fusion_improvement` | [Disjoint holdout and OOF stacking](docs/experiments/fusion_improvement.md) |
 
 For example, after preparing the face Parquet shards:
 
@@ -174,6 +172,9 @@ For example, after preparing the face Parquet shards:
 
 # Join matching spectral exports with noise-residual features
 .venv/Scripts/python.exe -m src.experiments.noise_residual --spectral-dir outputs/faces-new/features --seed 42 --output-dir outputs/noise-new
+
+# Compare block-aware tuning, richer features, and OOF stacking
+.venv/Scripts/python.exe -m src.experiments.fusion_improvement --spectral-dir outputs/faces-new/features --output-dir outputs/fusion-improvement
 
 # Run the existing offline test suite
 .venv/Scripts/python.exe -m unittest discover -s tests -v
@@ -195,7 +196,7 @@ src/
   models/                Logistic CV and fold-fitted classifier searches
   evaluation/            Metrics, Wilson intervals, paired tests
   visualization/         Scientific figure generation
-  experiments/           Five executable experiment workflows
+  experiments/           Six executable experiment workflows
   utils/                 CLI and artifact utilities
 tests/                   Scientific, integration, and regression checks
 docs/
@@ -207,7 +208,8 @@ docs/
 index.md, pages/          Research presentation and technical pages
 _layouts/, _includes/    Shared Jekyll shell and components
 _sass/, assets/          Styles, local SVG icons, charts, and search
-_data/research.json       Generated scientific presentation data
+_data/research.json       Generated canonical website data
+_data/fusion_improvement.json  Generated disjoint-holdout fusion data
 _data/team.yml            Public contribution descriptions and evidence
 scripts/                  Data synchronization and website checks
 datasets/, outputs/, tmp/ Local data, runs, and verification files (ignored)
@@ -256,8 +258,7 @@ The local Lucide SVG subset includes its [license notices](assets/icons/LICENSE.
 and [source revision](assets/icons/NOTICE.txt).
 
 Published CSV/JSON files in `docs/results/` are authoritative.
-`scripts/sync_site_data.py` generates `_data/research.json` for website metrics and
-charts; do not hand-edit generated values. The website is a student course
+`scripts/sync_site_data.py` generates `_data/research.json`; `scripts/sync_fusion_improvement_data.py` generates `_data/fusion_improvement.json` for the improved fusion results. Do not hand-edit generated values. The website is a student course
 project. This repository does not provide an interactive detector or inference
 service.
 
@@ -265,6 +266,7 @@ With Ruby/Bundler installed, use the existing GitHub Pages-compatible Gemfile:
 
 ```bash
 python scripts/sync_site_data.py --check
+python scripts/sync_fusion_improvement_data.py --check
 bundle install
 bundle exec jekyll build
 python scripts/check_website.py --site _site

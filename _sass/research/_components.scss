@@ -54,7 +54,7 @@
 .resource h3 { margin-top: 0; }
 .resource p { color: var(--color-text-secondary); }
 .link-list { display: flex; gap: 1rem 1.5rem; flex-wrap: wrap; padding: 0; list-style: none; }
-.split-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
+.split-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; margin: 2rem 0; }
 .balanced-bar { display: flex; min-height: 3.5rem; }
 .balanced-bar span { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 650; font-size: 0.9375rem; padding: 0.5rem; }
 .balanced-bar .real { color: white; background: var(--michigan-blue); }

@@ -188,6 +188,7 @@ From the repository root, run:
 
 ```bash
 python scripts/sync_site_data.py --check
+python scripts/sync_fusion_improvement_data.py --check
 bundle install
 bundle exec jekyll build
 python scripts/check_website.py --site _site

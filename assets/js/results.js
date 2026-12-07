@@ -98,3 +98,51 @@
   }
   metric.disabled = false; metric.addEventListener("change", render); render();
 })();
+
+(() => {
+  const root = document.querySelector("[data-improvement-chart]");
+  if (!root) return;
+  const split = root.querySelector("#improvement-split");
+  const metric = root.querySelector("#improvement-metric");
+  const bars = root.querySelector("[data-improvement-bars]");
+  const status = root.querySelector(".chart-status");
+  const names = { test_accuracy: "test accuracy", roc_auc: "ROC AUC", f1: "F1 score", precision: "precision", recall: "recall" };
+  let rows;
+  try {
+    rows = JSON.parse(document.getElementById("improvement-chart-data").textContent);
+    if (!Array.isArray(rows) || rows.length !== 8 || rows.some(row => Object.keys(names).some(key => !Number.isFinite(row[key]) || row[key] < 0 || row[key] > 1))) throw new Error("Invalid improvement data");
+  } catch (_) {
+    status.textContent = "Interactive improvement data is unavailable. Use the static chart, exact table, or experiment CSV below.";
+    return;
+  }
+  function render() {
+    const selected = rows.filter(row => row.split === split.value);
+    if (selected.length !== 4) return;
+    const key = metric.value;
+    const highest = Math.max(...selected.map(row => row[key]));
+    const chance = ["test_accuracy", "roc_auc"].includes(key);
+    const chart = document.createElement("div");
+    chart.className = "bar-chart";
+    chart.classList.toggle("no-chance-baseline", !chance);
+    chart.setAttribute("role", "group");
+    chart.setAttribute("aria-label", `${names[key]} for the improved fusion stages`);
+    const axis = document.createElement("div"); axis.className = "chart-axis"; axis.setAttribute("aria-hidden", "true");
+    ["0", chance ? "0.50 chance" : "0.50", "1.00"].forEach(label => { const span = document.createElement("span"); span.textContent = label; axis.append(span); });
+    chart.append(axis);
+    selected.forEach(row => {
+      const item = document.createElement("div"); item.className = "bar-row" + (row[key] === highest ? " best" : "");
+      const label = document.createElement("div"); label.className = "bar-label"; label.textContent = row.model_label; item.append(label);
+      const track = document.createElement("div"); track.className = "bar-track"; track.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("span"); fill.className = "bar-fill"; fill.style.setProperty("--bar-value", `${row[key] * 100}%`); track.append(fill); item.append(track);
+      const value = document.createElement("strong"); value.className = "bar-value"; value.textContent = key === "test_accuracy" ? row.accuracy_display : row[key].toFixed(3); item.append(value);
+      chart.append(item);
+      if (key === "test_accuracy") { const interval = document.createElement("p"); interval.className = "small"; interval.textContent = `95% Wilson interval: ${row.ci_display}`; chart.append(interval); }
+    });
+    bars.replaceChildren(chart);
+    const baseline = selected.find(row => row.model === "published_baseline");
+    const best = selected.find(row => row[key] === highest);
+    status.textContent = `${selected[0].split_label} · ${names[key]} · ${baseline.model_label}: ${key === "test_accuracy" ? baseline.accuracy_display : baseline[key].toFixed(3)}; best: ${best.model_label}: ${key === "test_accuracy" ? best.accuracy_display : best[key].toFixed(3)}.`;
+  }
+  split.disabled = false; metric.disabled = false;
+  split.addEventListener("change", render); metric.addEventListener("change", render); render();
+})();

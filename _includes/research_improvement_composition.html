@@ -1,0 +1,8 @@
+{% assign improvement = site.data.fusion_improvement %}
+{% assign rich = improvement.selected.params.rich_features.params %}
+<div class="resource-grid">
+  <section class="resource"><h3>Spectral branch · {{ 1194 | plus: 63 }} features</h3><p>The published 1,194 spectral vector adds 63 angular, quadrant, and radial-shape descriptors before PCA.</p></section>
+  <section class="resource"><h3>Residual branch · {{ 53 | plus: 56 }} features</h3><p>The original 53 residual descriptors add 56 multiscale Gaussian, median, and wavelet statistics.</p></section>
+  <section class="resource"><h3>Fusion · 1,366 sources</h3><p>PCA retains {{ rich.components }} spectral components and all 109 residual features, giving {{ rich.components | plus: 109 }} classifier inputs.</p></section>
+</div>
+<p class="small">The richer representation raises the training-CV result to {{ improvement.best.cv_accuracy_display }} before final evaluation. The fixed disjoint holdout is used only after selection.</p>

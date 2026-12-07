@@ -10,14 +10,21 @@ description: "Two image sources: a small-image method check and a native-resolut
   <section class="dataset-panel" id="cifake-method-check"><h2>CIFAKE</h2><dl><dt>Resolution</dt><dd>32 × 32</dd><dt>REAL source</dt><dd>CIFAR-10 photographs</dd><dt>FAKE source</dt><dd>Stable Diffusion 1.4</dd><dt>Source images</dt><dd>120,000, balanced classes</dd><dt>Project role</dt><dd>Exploratory DSP method check; no classifier trained</dd></dl><a href="https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images">Dataset and provenance</a></section>
 </div>
 
-## Historical face experiment split
+## Face experiment splits
 
-{% assign research = site.data.research %}{% assign counts = research.counts %}
-<div class="split-bars"><section><h3>Training · {{ research.totals_display.train }}</h3><div class="balanced-bar"><span class="real">REAL {{ counts.train.REAL }}</span><span class="fake">FAKE {{ counts.train.FAKE }}</span></div><p class="small">validation-00000-of-00002.parquet</p></section><section><h3>Testing · {{ research.totals_display.test }}</h3><div class="balanced-bar"><span class="real">REAL {{ counts.test.REAL }}</span><span class="fake">FAKE {{ counts.test.FAKE }}</span></div><p class="small">test-00000-of-00002.parquet</p></section></div>
+{% assign research = site.data.research %}{% assign counts = research.counts %}{% assign improvement = site.data.fusion_improvement %}{% assign holdout_per_class = improvement.counts.holdout | divided_by: 2 %}
+<div class="split-bars"><section><h3>Training · {{ research.totals_display.train }}</h3><div class="balanced-bar"><span class="real">REAL {{ counts.train.REAL }}</span><span class="fake">FAKE {{ counts.train.FAKE }}</span></div><p class="small">validation-00000-of-00002.parquet</p></section><section><h3>Reference · {{ research.totals_display.test }}</h3><div class="balanced-bar"><span class="real">REAL {{ counts.test.REAL }}</span><span class="fake">FAKE {{ counts.test.FAKE }}</span></div><p class="small">Previously inspected test records</p></section><section><h3>Disjoint holdout · {{ improvement.counts_display.holdout }}</h3><div class="balanced-bar"><span class="real">REAL {{ holdout_per_class }}</span><span class="fake">FAKE {{ holdout_per_class }}</span></div><p class="small">Unused records from the same test shard</p></section></div>
 
 The source **validation** shard supplies training data in this study; the test
 shard is separate. Sampling uses seed {{ research.seed }}, with REAL = 0 and
 FAKE = 1. Balanced classes give a 50% chance accuracy baseline.
+
+The improved fusion experiment keeps this training set and the original 2,000
+reference images, then adds a separate 2,000-image holdout from unused records in
+the same test shard. The reference and holdout record sets are disjoint. All
+improved-fusion choices use training CV only; the holdout is evaluated after
+selection. This controls the image sample within each comparison without treating
+the new holdout as a cross-generator test set.
 
 ## One face source, two access workflows
 

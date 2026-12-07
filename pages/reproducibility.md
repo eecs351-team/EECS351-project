@@ -2,7 +2,7 @@
 title: Reproducibility
 layout: research_page
 nav_section: reproducibility
-description: "Prepare the data, run five existing workflows, and inspect the original evidence."
+description: "Prepare the data, run six existing workflows, and inspect the original evidence."
 ---
 <span id="reproducibility" class="legacy-anchor" aria-hidden="true"></span>
 
@@ -34,7 +34,7 @@ are maintained in the run guide.
 Run from the repository root with fresh
 output directories. Each guide provides the full command and artifact contract.
 
-<div class="table-scroll" tabindex="0" role="region" aria-label="Five experiment workflows and their prerequisites" markdown="block">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Six experiment workflows and their prerequisites" markdown="block">
 
 | Workflow | Input / prerequisite | Guide |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ remain in the comprehensive guide.
 <h2 id="software-architecture">{% include icon.html name="folder-tree" %} Software architecture</h2>
 
 Reusable data, feature, model,
-evaluation, and visualization modules support the five experiment entry points.
+evaluation, and visualization modules support the six experiment entry points.
 [Package structure and extension guide](../docs/architecture.md).
 
 <h2 id="testing-and-validation">{% include icon.html name="shield-check" %} Testing and validation</h2>
