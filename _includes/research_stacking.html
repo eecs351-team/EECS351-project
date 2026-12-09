@@ -1,0 +1,43 @@
+{% assign improvement = site.data.fusion_improvement %}
+{% assign dimensions = improvement.feature_dimensions %}
+{% assign rich_params = improvement.selected.params.rich_features.params %}
+{% assign rich_spectral = dimensions.spectral | plus: dimensions.advanced_spectral %}
+{% assign rich_residual = dimensions.noise | plus: dimensions.multiscale_noise %}
+<figure class="stack-diagram" aria-labelledby="stack-caption">
+  <p class="eyebrow">Model-level parallelism · three base learners</p>
+  <div class="stack-models">
+    <section class="stack-model">
+      <h3>Spectral-only RBF SVM</h3>
+      <ol>
+        <li>Original <strong>1,194 spectral features</strong></li>
+        <li>StandardScaler → PCA</li>
+        <li><strong>{{ improvement.selected.stack.spectral.pca_components }} model inputs</strong></li>
+      </ol>
+      <p class="stack-score">Spectral decision score <span aria-hidden="true">↓</span></p>
+    </section>
+    <section class="stack-model">
+      <h3>Noise-only RBF SVM</h3>
+      <ol>
+        <li>Original <strong>{{ dimensions.noise }} residual features</strong></li>
+        <li>StandardScaler</li>
+        <li><strong>{{ dimensions.noise }} model inputs</strong></li>
+      </ol>
+      <p class="stack-score">Residual decision score <span aria-hidden="true">↓</span></p>
+    </section>
+    <section class="stack-model">
+      <h3>Rich-feature RBF SVM</h3>
+      <ol>
+        <li><strong>{{ rich_spectral }} spectral + {{ rich_residual }} residual = {{ rich_spectral | plus: rich_residual }} features</strong></li>
+        <li>Spectral: StandardScaler → PCA {{ rich_params.components }}<br>Residual: scale, retain {{ rich_residual }}; weight × {{ rich_params.residual_weight }}</li>
+        <li><strong>{{ rich_params.components }} + {{ rich_residual }} = {{ rich_params.components | plus: rich_residual }} model inputs</strong></li>
+      </ol>
+      <p class="stack-score">Rich-feature decision score <span aria-hidden="true">↓</span></p>
+    </section>
+  </div>
+  <div class="stack-convergence">
+    <p><strong>Three OOF decision scores per training image</strong></p>
+    <p><span aria-hidden="true">↓ </span>StandardScaler → <strong>Logistic Regression meta-model</strong><span aria-hidden="true"> ↓</span></p>
+    <p class="stack-prediction">REAL / FAKE prediction</p>
+  </div>
+  <figcaption id="stack-caption" class="small">Feature-level fusion occurs inside the rich learner. Model-level stacking combines the three learners' scores. Scaling and PCA are fitted within each base learner's training folds.</figcaption>
+</figure>

@@ -1,0 +1,103 @@
+// Methods diagrams and the matching Results progression. No global shell changes.
+.research-content > .method-overview { max-width: none; }
+.method-overview {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  gap: 2rem;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+  li { position: relative; border-top: 3px solid var(--michigan-maize); padding-top: 0.85rem; }
+  strong, span { display: block; }
+  strong { color: var(--michigan-blue); }
+  span { margin-top: 0.4rem; color: var(--color-text-secondary); font-size: 0.875rem; }
+  li:not(:last-child)::after { content: "→"; position: absolute; right: -1.45rem; top: 0.75rem; color: var(--color-accent-blue); }
+}
+.feature-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-block: 1.75rem; }
+.feature-branch {
+  min-width: 0;
+  border-top: 3px solid var(--michigan-maize);
+  padding-top: 1rem;
+  > h3 { margin-top: 0; }
+  .branch-question { color: var(--color-text-secondary); }
+}
+.residual-branch { border-top-color: var(--michigan-blue); }
+.branch-stages {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  > li { position: relative; margin: 0 0 0 0.75rem; padding: 0 0 1.5rem 1.5rem; border-left: 1px solid #71869a; }
+  > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  h4 { margin: 0 0 0.65rem; font-size: 1rem; line-height: 1.45; }
+  p, ul { font-size: 0.9375rem; }
+  ul { padding-left: 1.1rem; margin-block: 0.75rem; }
+}
+.stage-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--michigan-blue);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.branch-stages .stage-number { position: absolute; top: 0; left: -0.8rem; }
+.feature-count { display: block; font-weight: 400; font-size: 0.875rem; color: var(--color-text-secondary); }
+.residual-equation { font-size: 1.1rem; color: var(--michigan-blue); }
+.stack-diagram { margin: 1.75rem 0; }
+.stack-models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.stack-model {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 2px solid var(--michigan-blue);
+  padding: 1rem 1rem 0;
+  background: var(--color-surface);
+  h3 { margin-top: 0; }
+  ol { list-style: none; padding: 0; margin: 0 0 0.5rem; font-size: 0.9375rem; }
+  li + li { padding-top: 0.5rem; border-top: 1px solid var(--color-border); }
+  .stack-score { margin: auto 0 0; padding-block: 0.65rem; border-top: 1px solid #71869a; font-size: 0.875rem; }
+  .stack-score span { display: block; color: var(--color-accent-blue); font-size: 1.25rem; }
+}
+.stack-convergence {
+  position: relative;
+  text-align: center;
+  padding: 1.25rem 1rem 0.5rem;
+  margin-top: 1rem;
+  &::before { content: ""; position: absolute; left: 16.67%; right: 16.67%; top: -1rem; height: 1rem; border: solid #71869a; border-width: 0 1px 1px; }
+  p { margin-bottom: 0.6rem; }
+}
+.stack-prediction { display: inline-block; background: var(--michigan-blue); color: white; padding: 0.35rem 1rem; font-weight: 650; }
+.protocol-splits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-block: 1.5rem;
+  > div { border-top: 2px solid var(--color-border); padding-top: 0.8rem; }
+  dt { font-weight: 650; color: var(--michigan-blue); }
+  dd { margin: 0.5rem 0 0; font-size: 0.9375rem; }
+}
+.improvement-chart [data-improvement-bars] {
+  .bar-chart { counter-reset: improvement-stage; }
+  .bar-label::before { counter-increment: improvement-stage; content: counter(improvement-stage) ". "; font-weight: 700; color: var(--michigan-blue); }
+}
+.result-headline .metrics { padding-top: 0.5rem; }
+@media (max-width: 63.99rem) {
+  .method-overview { gap: 1.5rem; font-size: 0.9375rem; }
+  .method-overview li:not(:last-child)::after { right: -1.2rem; }
+  .feature-branches { gap: 1.75rem; }
+}
+@media (max-width: 47.99rem) {
+  .method-overview, .feature-branches, .stack-models, .protocol-splits { grid-template-columns: 1fr; }
+  .method-overview { gap: 1rem; }
+  .method-overview li { padding-bottom: 0.7rem; }
+  .method-overview li:not(:last-child)::after { content: "↓"; top: auto; bottom: -1rem; right: 0.5rem; }
+  .feature-branches { gap: 2rem; }
+  .stack-convergence { margin-top: 0.75rem; border-top: 2px solid var(--michigan-maize); text-align: left; }
+  .stack-convergence::before { display: none; }
+  .protocol-splits { gap: 1rem; }
+}

@@ -23,6 +23,9 @@ _includes/
   research_breadcrumb.html      Parent section and current document
   research_toc.html             Static links to rendered H2 sections
   research_pipeline.html        Spectral and residual pathways
+  research_method_overview.html Methods-only input → DSP → classification → evaluation
+  research_feature_branches.html Methods-only parallel feature refinements
+  research_stacking.html        Methods-only three-SVM OOF architecture
   research_composition.html     Published spectral dimensions
   research_improvement_composition.html  Improved spectral/residual dimensions
   research_*chart.html          Data-driven charts and complete tables
@@ -36,6 +39,7 @@ _sass/research/
   _layout.scss                  Shell, typography, responsive navigation
   _components.scss              Scientific figures, tables, content components
   _charts.scss                  Shared scales and chart layouts
+  _methodology.scss             Responsive Methods diagrams and Results stage numbers
   _technical.scss               Reading column, breadcrumbs, TOC, search
 assets/css/research.scss         One stylesheet entry point
 assets/js/navigation.js          Mobile disclosure, Escape, and focus behavior
@@ -90,18 +94,23 @@ contextual links rather than repeating full numerical tables.
 
 Primary pages tell the essential story. Dataset revisions and loading commands
 belong in the run guide; complete feature equations belong in technical reports.
-Overview shows the shared fusion pipeline and four findings. Methods combines
-feature dimensions with definitions in one composition component. Results uses
-one primary chart per comparison; full tables, diagnostics, and original plots
-use accessible disclosure sections. Essential findings, paired discordant counts,
-and limitations remain visible. Team keeps member profiles separate from compact
+Overview shows the compact shared pipeline and four findings. Methods separates
+the two DSP feature branches from the three parallel base classifiers and their
+OOF logistic meta-model. Its dedicated includes keep the full architecture off
+the homepage. Results leads with the final holdout finding, then distinguishes
+historical feature/classifier/reference-fusion comparisons from the four-stage
+disjoint-holdout progression and final evaluation. Full tables, diagnostics,
+original plots, and PCA/weight sweeps use accessible disclosure sections.
+Essential findings, paired discordant counts, and limitations remain visible.
+Team keeps member profiles separate from compact
 Project resources, retaining the `course-deliverables` anchor.
 
 The footer contains course context, one student-project qualification, and a
 small resource navigation. Avoid adding repeated introductions, all member names,
 extra chart copies, or decorative cards to fill space. The unused historical
-progression display and duplicate residual/fusion diagram were removed; retain
-one `research_pipeline.html` for both feature branches.
+progression display and duplicate residual/fusion diagram were removed. Keep
+`research_pipeline.html` concise for Overview; use `research_stacking.html` to
+show the different feature dimensions and preprocessing of all three learners.
 
 ## Technical documentation styling
 

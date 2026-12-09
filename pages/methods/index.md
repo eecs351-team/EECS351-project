@@ -2,105 +2,108 @@
 title: Methods
 layout: research_page
 nav_section: methods
-description: "Measure spectral structure, multiscale residual variation, and use a disjoint holdout to evaluate an OOF RBF-SVM stack."
+description: "From two complementary DSP feature branches to three RBF SVMs and an out-of-fold stacking model."
 ---
 <span id="methods" class="legacy-anchor" aria-hidden="true"></span>
 <span id="pipeline" class="legacy-anchor" aria-hidden="true"></span>
+{% assign improvement = site.data.fusion_improvement %}
 
-## Preprocessing
+## Overall methodology
 
-Images retain native resolution. Spectral extraction uses Pillow L grayscale,
-approximately $$0.299R + 0.587G + 0.114B$$, converted to float64 in [0, 1].
-Residual extraction also retains RGB for channel statistics. Both classes receive
-the same processing, with no automatic resizing, cropping, or sharpening.
+Can interpretable signal measurements distinguish photographed from generated
+faces? We measure **frequency structure** and **fine spatial variation** in parallel,
+refine what each representation retains, and combine complementary predictions.
 
-## Basic features: 11 energy shares
+{% include research_method_overview.html %}
 
-<div class="resource-grid"><section class="resource"><h3>FFT · frequency</h3><p>Three non-DC energy shares describe low, middle, and high spatial frequencies.</p><a href="{{ '/pages/methods/fft.html' | relative_url }}">Fourier equations</a></section><section class="resource"><h3>DCT · cosine basis</h3><p>Low/high AC shares and concentration describe cosine-coefficient energy.</p><a href="{{ '/pages/methods/dct.html' | relative_url }}">Cosine equations</a></section><section class="resource"><h3>DWT · scale &amp; direction</h3><p>Two-level db4 separates directional and fine/coarse detail energy.</p><a href="{{ '/pages/methods/dwt.html' | relative_url }}">Wavelet equations</a></section></div>
+## Image preprocessing
 
-{% include figure.html src="/docs/figures/rajuface_transforms.png" scroll=true alt="A real and a generated face with grayscale, Fourier, cosine, and wavelet representations" caption="Native-resolution streaming examples. Log displays aid inspection; numerical features use squared coefficient energy." %}
+<span id="preprocessing" class="legacy-anchor" aria-hidden="true"></span>
+The main study uses the **140k Real and Fake Faces** dataset: FFHQ photographs
+(REAL) and StyleGAN faces (FAKE), stored as native **256 × 256 JPEGs**.
+Both classes receive identical preprocessing: Pillow's 8-bit L grayscale is scaled
+to float64 in [0, 1] for spectral extraction; matching normalized RGB is retained
+for color-dependent residual features. Images keep their native resolution.
+[Dataset provenance and splits](../datasets.md).
 
-## Finer frequency features (faces)
+## Two complementary feature branches
 
-Broader bands discard spectral shape. The published combined representation keeps
-radial frequency detail, local cosine structure, and spatial variation:
+Spectral descriptors summarize how detail is distributed across frequency,
+direction, and location. Residual descriptors summarize the fine variation left
+after smoothing, including its scale, spatial correlation, and color relationships.
 
-{% include research_composition.html %}
+{% include research_feature_branches.html %}
 
-The improved follow-up adds 63 angular, quadrant, and radial-shape descriptors.
-Together with the original 1,194 columns, the richer spectral branch contains
-1,257 values before PCA. [Complete feature definitions](../../docs/task2.md#features)
-and the [fusion improvement guide](../../docs/experiments/fusion_improvement.md)
-specify thresholds, normalization, ordering, and extraction details.
+<details class="data-details" markdown="block"><summary>See the transforms and spatial residuals</summary>
 
-## Hann windowing
+{% include figure.html src="/docs/figures/rajuface_transforms.png" scroll=true alt="A real and a generated face with grayscale, Fourier, cosine, and wavelet representations" caption="Native-resolution streaming examples illustrate the spectral branch. Log displays aid inspection; basic energy features use squared coefficients." %}
 
-A Fourier transform treats the image as periodic. A separable 2D Hann window
-tapers mismatched edges, reducing boundary leakage while widening spectral peaks.
-The implementation removes the mean and normalizes window power. Hann radial
-features are a separate representation; the combined spectral vector retains
-the original **unwindowed** radial spectrum.
+{% include figure.html src="/docs/figures/noise/noise_examples.png" alt="A real and generated face with Gaussian residuals and magnified crops showing hair, edges, and fine texture" caption="The spatial branch subtracts broad structure. Visible edges and texture explain why residuals cannot be interpreted as pure sensor noise." %}
 
-[Inspect the measured comparison](../results/index.md#hann-window-comparison).
+</details>
 
-## Noise and multiscale residuals
+<span id="hann-windowing" class="legacy-anchor" aria-hidden="true"></span>
+**Separate diagnostic: Hann windowing.** A Fourier transform treats image edges as
+periodic. A 2D Hann taper reduces boundary leakage while widening spectral peaks;
+the implementation removes the mean and normalizes window power. The original
+combined 1,194-feature vector uses **unwindowed radial FFT**, as do the added
+directional descriptors. [Inspect the Hann comparison](../results/index.md#hann-window-comparison).
 
-Subtracting a Gaussian-smoothed image emphasizes fine variation:
+## Classification architecture
 
-$$
-r = I - (g_\sigma * I), \qquad \sigma = 1\ \text{pixel}
-$$
+<span id="improved-spectralresidual-fusion" class="legacy-anchor" aria-hidden="true"></span>
+The original fusion experiment concatenates spectral PCA components and residual
+features for one classifier. The final architecture keeps **three parallel RBF
+SVM base learners**, each with its own inputs and preprocessing:
 
-The residual contains noise, texture, edges, and processing/compression artifacts;
-it does not isolate sensor noise. Gaussian and 3 × 3 median filters use reflect
-boundaries. The finest diagonal db4 band uses periodization and a robust
-MAD-based level estimate, distinct from the symmetric two-level spectral DWT.
+{% include research_stacking.html %}
 
-The original 53 descriptors summarize level, brightness dependence, distribution
-shape, autocorrelation, spatial variation, and RGB relationships. The improved
-follow-up adds 56 multiscale descriptors from Gaussian smoothers at
-`sigma = 0.5, 1.0, 1.5, 2.0`, median filters at `3×3` and `5×5`, two-level DWT
-detail, scale ratios, skewness, kurtosis, autocorrelation, and near-zero fractions.
-The enhanced residual branch therefore contains 109 values.
-[Residual equations and all six original feature groups](../../docs/task4.md#features)
-remain in the technical report.
+For each training image, out-of-fold (OOF) scores come from base learners fitted
+on the other folds. The meta-model learns from these three scores per image.
+For evaluation, each base learner is refitted on all training images; their new
+decision scores pass through the fitted meta-model to predict REAL / FAKE.
+[How this architecture performs](../results/index.md#final-model-evaluation).
 
-## Improved spectral–residual fusion
+## Training and evaluation protocol
 
-{% include research_pipeline.html %}
+<span id="evaluation-protocol" class="legacy-anchor" aria-hidden="true"></span>
+<dl class="protocol-splits">
+  <div><dt>{{ improvement.counts_display.train }} training images</dt><dd>Balanced by class. Feature, PCA, hyperparameter, block-weight, and model choices use training cross-validation only.</dd></div>
+  <div><dt>{{ improvement.counts_display.reference }} reference images</dt><dd>Previously inspected during earlier research; retained for historical comparison.</dd></div>
+  <div><dt>{{ improvement.counts_display.holdout }} disjoint-holdout images</dt><dd>Balanced, fixed unused records in the same test shard, with no overlap with the reference subset. Excluded from every selection step.</dd></div>
+</dl>
 
-The spectral branch is standardized and reduced with PCA; the residual branch is
-standardized and passed through. Spectral-only, noise-only, and rich-feature RBF
-SVMs generate out-of-fold decision scores on the training data. A logistic
-meta-model combines those scores. All preprocessing, hyperparameters, PCA, block
-weights, and stacking settings are selected inside training CV only.
+The holdout measures performance on new records from the **same face dataset and
+generator family**. Cross-generator and cross-dataset validation remain open.
+[Results and limitations](../results/index.md#limitations).
 
-## Evaluation protocol
-
-The original reference experiment uses {{ site.data.research.totals_display.train }}
-training images and {{ site.data.research.totals_display.test }} test images. The
-improved follow-up keeps that training set, retains the reference set for direct
-historical comparison, and adds {{ site.data.fusion_improvement.counts_display.holdout }}
-records from unused test-shard positions. These holdout records are disjoint from
-the reference subset. They are fixed before model selection and are not used to
-choose features, PCA, C, gamma, block weights, or stack settings.
-
-## Classifiers
-
-The experiments use different training procedures; their historical progression
-is not a controlled single-variable ablation.
+<span id="classifiers" class="legacy-anchor" aria-hidden="true"></span>
+<details class="data-details" markdown="block"><summary>Why the historical experiments use different training procedures</summary>
 
 | Study | Preprocessing and selection |
 | --- | --- |
-| Feature representations | StandardScaler fits the full training set before LogisticRegressionCV's internal five folds; no PCA. This fit scope can affect CV estimates. |
-| Six-classifier comparison | StandardScaler, conditional PCA, and classifier fit inside shuffled stratified five-fold GridSearchCV. Sets wider than 200 columns request 100 PCA components. |
-| Reference residuals and fusion | The same fold-fitted search; noise-only uses scaling, while fusion applies PCA only to spectral columns. |
-| Improved fusion | Block-aware C/gamma/weight search, PCA-dimension and whitening sweeps, richer spectral/residual features, and OOF stacking. |
+| Spectral feature representations | StandardScaler fits the full training matrix before LogisticRegressionCV's internal five folds; no PCA. This fit scope can affect CV estimates. |
+| Six-classifier comparison | StandardScaler, conditional PCA, and classifier fit inside shuffled stratified five-fold GridSearchCV. Combined spectral features use 100 PCA inputs. |
+| Original residuals and fusion | Fold-fitted searches; noise-only uses scaling, while fusion applies PCA only to spectral columns. |
+| Improved fusion and stacking | Training-only stratified five-fold CV, block-aware searches, PCA/weight sweeps, rich descriptors, and OOF scores. The published run uses one repeat. |
 
-The evaluated models include Logistic Regression, linear/RBF SVMs, KNN, Gaussian
-Naive Bayes, Decision Tree, and the final stacked RBF-SVM ensemble.
-[Model definitions and grids](../classification.md).
+These studies form a research progression, **not a controlled single-variable
+ablation**. Meta-CV on the OOF score matrix is an approximate estimate; the
+reported holdout scores come from the fully refitted base learners.
+[Classifier definitions and search grids](../classification.md).
+
+</details>
+
+## Technical details
+
+Transform equations remain in the [FFT](fft.md), [DCT](dct.md), and [DWT](dwt.md)
+guides. The [spectral report](../../docs/task2.md#features) specifies frequency
+bins and coefficient blocks; the [residual report](../../docs/task4.md#features)
+specifies filters, boundary conventions, and all six original descriptor groups.
+The [fusion improvement guide](../../docs/experiments/fusion_improvement.md)
+documents refined features, model selection, and reproducible commands.
 
 <span id="connection-to-eecs-351" class="legacy-anchor" aria-hidden="true"></span>
-The [filtering and sampling demonstration](filtering-sampling.md) connects FIR
-filtering and aliasing to the course. Face resizing robustness remains future work.
+[Filtering and sampling](filtering-sampling.md) separately demonstrates FIR
+prefiltering and aliasing. [CIFAKE](../results/cifake.md) remains an initial DSP
+exploration at 32 × 32; it is separate from the face-classification evaluation.
