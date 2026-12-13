@@ -28,10 +28,7 @@ def hann_2d(shape: tuple[int, int]) -> np.ndarray:
 def power_spectrum(image: np.ndarray, window: bool = False) -> np.ndarray:
     """Centered FFT power of the mean-removed image, optionally Hann-windowed.
 
-    The DFT treats the image as periodic, so a mismatch between opposite edges acts
-    like a sharp step and leaks power along the frequency axes (a bright "+" in the
-    spectrum). Tapering the edges to zero with a Hann window removes that leakage
-    at the cost of slightly wider spectral peaks.
+    Hann window removes edge leakage (the bright "+").
 
     Accepts H x W grayscale in [0, 1]; returns H x W float64 squared magnitudes
     using NumPy's unnormalized forward FFT. No per-pixel energy rescaling is used.
@@ -44,18 +41,12 @@ def power_spectrum(image: np.ndarray, window: bool = False) -> np.ndarray:
 
 
 def log_power_spectrum(image: np.ndarray, window: bool = False) -> np.ndarray:
-    """Centered log10 power of the mean-removed image (DC power is then zero)."""
+    """log10 of power_spectrum."""
     return np.log10(power_spectrum(image, window) + LOG_EPS)
 
 
 def radial_spectrum(image: np.ndarray, window: bool = False) -> np.ndarray:
-    """Azimuthal average of FFT power in 1-cycle-per-image rings, log10 scale.
-
-    Ring k contains frequencies with k <= N * radius < k + 1 (radius in
-    cycles/pixel), for k = 1 .. N/2 - 1; DC and the corners beyond Nyquist are
-    excluded. Returns N/2 - 1 values for an N x N image. Removing the mean only
-    changes DC, so the unwindowed result equals the raw-image spectrum.
-    """
+    """log10 mean FFT power in rings k = 1 .. N/2 - 1 (no DC, no corners)."""
     image = validate_image(image)
     height, width = image.shape
     if height != width:
@@ -73,9 +64,7 @@ def radial_spectrum(image: np.ndarray, window: bool = False) -> np.ndarray:
 def dct_log_blocks(image: np.ndarray, block: int = DCT_BLOCK) -> np.ndarray:
     """log10 |DCT-II| averaged over block x block groups of coefficients.
 
-    A 256x256 image gives a 32x32 map (1024 values), ordered low -> high
-    frequency along each axis. Averaging keeps the dimension practical for a
-    linear classifier while preserving where in the spectrum energy sits.
+    256x256 -> 32x32 map (1024 values), low -> high frequency.
     Input is float64 grayscale in [0, 1]; output is a float64 vector in row-major
     block order. Magnitudes use a 1e-12 floor before log10; DC is retained.
     """
@@ -88,11 +77,7 @@ def dct_log_blocks(image: np.ndarray, block: int = DCT_BLOCK) -> np.ndarray:
 
 
 def grid_features(image: np.ndarray, grid: int = GRID) -> np.ndarray:
-    """Basic high-frequency features computed on each tile of a grid x grid split.
-
-    Faces are aligned, so each tile covers roughly the same content (background,
-    hair, skin, eyes) in every image. Order: tile row, tile column, feature.
-    """
+    """Basic high-frequency features on each tile (row, column, feature)."""
     image = validate_image(image)
     height, width = image.shape
     if height % grid or width % grid:

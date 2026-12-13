@@ -1,17 +1,8 @@
-"""Noise-residual features on 140k Real and Fake Faces.
+"""Task 4: noise-residual features on 140k Real and Fake Faces.
 
-Camera photographs contain sensor noise; generated faces do not have a sensor.
-This experiment removes each image's smooth content with a low-pass filter and
-describes what is left (see ``src.features.noise``). It asks two questions:
-
-1. How well do noise features alone separate REAL from FAKE?
-2. Do they add information to the combined spectral features?
-
-The same seeded images as the feature comparison are used (5,000 per class from
-the validation shard for training, 1,000 per class from the test shard), so the
-two feature sets can be joined row by row. Every preprocessing step and
-hyperparameter is fitted inside 5-fold cross-validation on the training shard
-only; the test shard is used once.
+1. Noise features alone
+2. Spectral + noise vs. spectral only
+Same seeded images as the feature comparison; tuning on training shard only.
 """
 
 import argparse
@@ -39,7 +30,7 @@ from ..visualization.classification import plot_classifier_comparison
 from ..visualization.noise import (plot_noise_acf, plot_noise_effects, plot_noise_examples,
                                    plot_noise_level)
 
-# Evaluation sets in report order: (key, display name).
+# (key, display name)
 SETS = (
     ("noise_level", "Noise level (6)"),
     ("noise_nlf", "Noise vs. brightness (8)"),
@@ -52,12 +43,11 @@ SETS = (
     ("spectral_noise", "Spectral + noise (1247)"),
 )
 SET_NAMES = dict(SETS)
-# Logistic Regression on every set; the RBF SVM (best in the classifier
-# comparison) on the three sets that answer the two questions above.
+# LR on every set, RBF SVM on the main three
 PLAN = {key: ("lr",) for key, _ in SETS}
 PLAN.update({key: ("lr", "svm_rbf") for key in ("noise_all", "spectral", "spectral_noise")})
 N_NOISE = sum(len(columns) for columns in NOISE_COLUMNS.values())
-# Paired McNemar comparisons on the same test images: (baseline, candidate).
+# McNemar pairs: (baseline, candidate)
 PAIRS = (
     (("spectral", "lr"), ("spectral_noise", "lr")),
     (("spectral", "svm_rbf"), ("spectral_noise", "svm_rbf")),
@@ -68,7 +58,7 @@ PAIRS = (
 
 def load_split(shard: Path, split: str, per_class: int, seed: int, report: dict,
                keep_examples: bool) -> dict:
-    """Extract the six noise groups for a balanced, seeded subset of one shard."""
+    """Noise features for a balanced subset of one shard."""
     data = {group: [] for group in NOISE_GROUPS}
     data.update(records=[], labels=[])
     examples, face_sum = {}, {label: None for label in LABELS.values()}
@@ -94,7 +84,7 @@ def load_split(shard: Path, split: str, per_class: int, seed: int, report: dict,
 
 
 def attach_spectral(data: dict, path: Path) -> bool:
-    """Add the combined spectral features if they cover the same images in order."""
+    """Load Task 2 combined features (same images, same order)."""
     if not path.is_file():
         return False
     with np.load(path) as stored:
@@ -118,9 +108,7 @@ def feature_matrix(data: dict, key: str) -> np.ndarray:
 
 
 def build_search(name: str, key: str, n_features: int, seed: int):
-    """Noise sets and ``spectral`` use the classifier comparison's pipeline as is
-    (``spectral`` therefore reproduces its combined-feature rows). For
-    ``spectral_noise`` only the spectral columns go through PCA."""
+    """Same pipeline as Task 3; for spectral_noise only spectral columns get PCA."""
     if key == "spectral_noise":
         return make_joint_search(name, n_features - N_NOISE, N_NOISE, seed)
     return make_search(name, n_features, seed)
@@ -157,7 +145,7 @@ def evaluate(train: dict, test: dict, key: str, name: str, seed: int):
 
 
 def paired_tests(correct: dict) -> list[dict]:
-    """Exact McNemar test for each available (baseline, candidate) pair in PAIRS."""
+    """McNemar test for each pair in PAIRS."""
     rows = []
     for baseline, candidate in PAIRS:
         if baseline not in correct or candidate not in correct:

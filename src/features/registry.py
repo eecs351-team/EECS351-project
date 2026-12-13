@@ -9,14 +9,14 @@ import numpy as np
 from .band_features import FEATURE_COLUMNS, extract_features
 from .spectral import dct_log_blocks, grid_features, radial_spectrum
 
-# Feature arrays stored per image; evaluation groups below select from these.
+# Stored per image
 GROUPS = ("band", "radial", "radial_hann", "dct_blocks", "grid")
-# Columns of the 11 band ratios that belong to each transform.
+# Band-ratio columns per transform
 TRANSFORM_COLUMNS = {
     prefix: [i for i, name in enumerate(FEATURE_COLUMNS) if name.startswith(f"{prefix}_")]
     for prefix in ("fft", "dct", "dwt")
 }
-# Evaluation groups in report order: (key, display name, stage).
+# (key, display name, stage)
 EVAL_GROUPS = (
     ("fft", "FFT band ratios (3)", "basic"),
     ("dct", "DCT band ratios (3)", "basic"),
@@ -26,7 +26,7 @@ EVAL_GROUPS = (
     ("dct_blocks", "log-DCT blocks (1024)", "extended"),
     ("grid", "Tile high-freq (32)", "extended"),
     ("combined", "Combined spectral (1194)", "extended"),
-    # Diagnostics: does windowing matter, and is it the spectrum's shape or level?
+    # Diagnostics: window, shape vs. level
     ("radial_hann", "Radial FFT, Hann window (127)", "diagnostic"),
     ("radial_shape", "Radial shape only, Hann (127)", "diagnostic"),
     ("radial_level", "Radial level only, Hann (1)", "diagnostic"),
@@ -63,8 +63,7 @@ def feature_matrix(data, group: str) -> np.ndarray:
         return data["band"][:, TRANSFORM_COLUMNS[group]]
     if group == "combined":
         return np.hstack([data[name] for name in COMBINED])
-    # Split each log spectrum into its overall level (mean over rings) and the
-    # shape left after subtracting that level (a per-image gain normalization).
+    # level = mean over rings, shape = spectrum - level
     if group == "radial_level":
         return data["radial_hann"].mean(axis=1, keepdims=True)
     if group == "radial_shape":

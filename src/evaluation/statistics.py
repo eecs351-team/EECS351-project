@@ -42,7 +42,7 @@ def table_summary(data: dict) -> dict:
 
 
 def wilson_interval(correct: int, total: int, z: float = 1.959963984540054) -> tuple[float, float]:
-    """Wilson score interval for an accuracy of ``correct / total`` (95% by default)."""
+    """Wilson interval for correct / total (95% default)."""
     if total < 1:
         raise ValueError("total must be positive")
     p = correct / total
@@ -52,12 +52,7 @@ def wilson_interval(correct: int, total: int, z: float = 1.959963984540054) -> t
 
 
 def mcnemar_exact(first_correct: np.ndarray, second_correct: np.ndarray) -> dict:
-    """Exact (binomial) McNemar test for two classifiers on the same test images.
-
-    Only discordant images count: those that exactly one of the two models gets
-    right. Under the null hypothesis of equal accuracy each discordant image is a
-    fair coin flip, so the two-sided p-value is a Binomial(n, 0.5) tail.
-    """
+    """Exact McNemar test on the same test images (binomial on discordant pairs)."""
     from scipy.stats import binomtest
 
     first, second = np.asarray(first_correct, bool), np.asarray(second_correct, bool)

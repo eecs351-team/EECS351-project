@@ -1,4 +1,4 @@
-"""Noise-residual figures: example residuals, noise level, autocorrelation, effects."""
+"""Task 4 noise-residual figures."""
 
 from pathlib import Path
 
@@ -76,7 +76,7 @@ def plot_noise_acf(acf: dict[int, np.ndarray], destination: Path) -> None:
 
     maps = {label: acf_map(values.mean(axis=0)) for label, values in acf.items()}
     for grid in maps.values():
-        grid[2, 2] = np.nan  # lag 0 is 1 by definition
+        grid[2, 2] = np.nan  # lag 0
     difference = maps[1] - maps[0]
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.2), layout="constrained")
     limit = np.nanmax(np.abs([maps[0], maps[1]]))

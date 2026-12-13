@@ -40,14 +40,7 @@ def make_search(name: str, n_features: int, seed: int) -> GridSearchCV:
 
 def make_joint_search(name: str, n_reduced: int, n_passthrough: int,
                       seed: int) -> GridSearchCV:
-    """Two-block variant of make_search for [wide block | small block] matrices.
-
-    The first ``n_reduced`` columns are standardized and reduced to 100 PCA
-    components; the remaining ``n_passthrough`` columns are only standardized, so
-    a small feature group is not drowned out by a wide one. Everything is fitted
-    inside the training folds, with the same classifiers, grids, and CV as
-    make_search (RBF gamma scales with the 100 + n_passthrough model inputs).
-    """
+    """make_search for [wide | small] features: PCA on the wide block only."""
     reduced = Pipeline([("scale", StandardScaler()),
                         ("pca", PCA(n_components=PCA_COMPONENTS, random_state=seed))])
     features = ColumnTransformer([

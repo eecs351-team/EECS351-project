@@ -66,7 +66,7 @@ class NoiseFeatureTests(unittest.TestCase):
         white = residual_acf(noisy(0.03))
         far = [ACF_LAGS.index(lag) for lag in ((0, 2), (2, 0), (2, 2))]
         self.assertTrue(np.all(np.abs(white[far]) < 0.05))
-        # Horizontally smoothed noise is correlated along rows, not columns.
+        # Smoothed along x -> correlated along x only
         noise = uniform_filter1d(np.random.default_rng(3).standard_normal((256, 256)), 3, axis=1)
         acf = residual_acf(np.clip(0.5 + 0.03 * noise, 0, 1))
         self.assertGreater(acf[ACF_LAGS.index((0, 1))], acf[ACF_LAGS.index((1, 0))] + 0.2)
@@ -119,7 +119,7 @@ class PairedStatisticsTests(unittest.TestCase):
         rng = np.random.default_rng(6)
         labels = np.repeat([0, 1], 80)
         x = rng.standard_normal((labels.size, 215))
-        x[:, -2:] += 4.0 * labels[:, None]  # the signal lives in the small block
+        x[:, -2:] += 4.0 * labels[:, None]  # signal only in the small block
         search = make_joint_search("lr", 210, 5, seed=0)
         search.fit(x, labels)
         self.assertEqual(search.best_estimator_[-1].n_features_in_, PCA_COMPONENTS + 5)
@@ -144,7 +144,7 @@ class NoiseResidualRunTests(unittest.TestCase):
                 self.assertTrue((root / "out" / "figures" / f"{name}.png").is_file())
             self.assertEqual(result["metadata"]["counts"]["train"]["REAL"]["processed"], 15)
 
-            # Task 2 features for different images must be rejected, not silently joined.
+            # Mismatched Task 2 features must raise
             path = root / "spectral.npz"
             np.savez(path, records=np.array(["other"] * 30))
             with np.load(root / "out" / "features" / "train_noise_features.npz") as stored:

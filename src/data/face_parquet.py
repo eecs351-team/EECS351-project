@@ -1,8 +1,4 @@
-"""140k Real and Fake Faces parquet shards: balanced selection and preprocessing.
-
-REAL images are FFHQ photographs and FAKE images come from StyleGAN; both are
-stored as 256x256 JPEG bytes inside Hugging Face parquet shards.
-"""
+"""Load 140k Real and Fake Faces parquet shards (REAL = FFHQ, FAKE = StyleGAN)."""
 
 from io import BytesIO
 from pathlib import Path
@@ -21,13 +17,9 @@ IMAGE_SIZE = (256, 256)
 
 def decode_face(data: bytes, recompress_quality: int | None = None, color: bool = False
                 ) -> tuple[np.ndarray, int | None]:
-    """JPEG bytes -> ITU-R 601 L grayscale in [0, 1], plus the luminance table sum.
+    """JPEG bytes -> grayscale in [0, 1] (or RGB with color), plus JPEG table sum.
 
-    The quantization-table sum is a compression fingerprint: a smaller sum means
-    finer quantization (higher JPEG quality). With ``recompress_quality`` both
-    classes are re-encoded identically before conversion to remove that cue.
-    With ``color`` the decoded H x W x 3 float64 RGB array in [0, 1] is returned
-    instead of grayscale (used by the noise-residual experiment).
+    recompress_quality: re-encode both classes the same way.
     """
     with Image.open(BytesIO(data)) as image:
         if (image.height, image.width) != IMAGE_SIZE:
@@ -52,8 +44,7 @@ def iter_faces(shard: Path, split: str, per_class: int, seed: int, report: dict,
                excluded_records: set[str] | None = None):
     """Yield (record id, label, image, table sum) for a balanced, seeded subset.
 
-    The shard's own ``label`` column uses real=0 and fake=1, matching LABELS.
-    Corrupt or wrong-sized images are skipped and replaced deterministically.
+    Bad images are skipped and replaced.
     Previously used records can be excluded to create a disjoint holdout.
     """
     shard = Path(shard)
