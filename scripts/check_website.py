@@ -141,7 +141,7 @@ def main():
     for name in sorted(expected_pages):
         if name not in pages:
             errors.append((name, 'Public source URL missing'))
-    for folder in ('src', 'tests', 'scripts', 'datasets', 'outputs', 'tmp', '.venv', '.cache', '.python', '__pycache__', '.git', '.agents', '.codex', '.aws', 'node_modules', 'vendor'):
+    for folder in ('src', 'tests', 'scripts', 'datasets', 'outputs', 'tmp', 'submission', '.bundle', '.venv', '.cache', '.python', '__pycache__', '.git', '.agents', '.codex', '.aws', 'node_modules', 'vendor'):
         if (site / folder).exists():
             errors.append((folder, 'Private source/runtime directory was published'))
     config = (root / '_config.yml').read_text(encoding='utf-8')

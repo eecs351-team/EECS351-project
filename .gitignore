@@ -15,3 +15,6 @@ _site/
 .jekyll-cache/
 .sass-cache/
 /demo/output/
+/submission/
+/.bundle/
+/vendor/

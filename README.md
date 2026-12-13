@@ -4,292 +4,194 @@
 
 Ethan Kocheril, Jiayuan Zhu, Zhirui Wang, Ziyi Xie
 
-[Project website](https://eecs351-team.github.io/EECS351-project/) |
-[Team repository](https://github.com/eecs351-team/EECS351-project)
+[Final report website](https://eecs351-team.github.io/EECS351-project/) ·
+[Repository](https://github.com/eecs351-team/EECS351-project) ·
+[Team contributions](pages/team.md)
 
-[Overview](#project-overview) | [Datasets](#datasets) | [Methods](#methodology) |
-[Results](#results-and-discussion) | [Usage](#usage) | [Limitations](#limitations-and-future-work) |
-[Team](#team-contributions) | [Website](#github-pages-and-documentation)
+Can interpretable signal-processing features distinguish real photographs from
+AI-generated images? We extract frequency and residual statistics, compare
+classical classifiers, and combine complementary predictions. Our final model
+reaches **83.60% accuracy on 2,000 disjoint holdout faces** from the FFHQ/StyleGAN
+dataset. This is a same-dataset result; performance on other generators is unknown.
 
-## Project Overview
+## Quick demo for grading
 
-**Can interpretable spectral and noise-residual features distinguish real
-photographs from generated images?** We study FFT, DCT, and wavelet representations,
-then evaluate classical machine learning on face images.
+**Run `demo/run_demo.py`.** This is the self-contained demonstration included in
+the submission. It needs no dataset download, API key, or model checkpoint.
 
-The best improved configuration is an **OOF stack of spectral, residual, and rich-feature RBF SVMs: 83.60% accuracy, ROC AUC 0.913254, and F1 0.834343 on a 2,000-image disjoint holdout**. The same model reaches 82.40% on the original reference test set. The earlier published fusion baseline reached 78.35%; neither result establishes cross-generator performance.
-
-Six completed workflows cover CIFAKE DSP analysis, streamed RajuFace exploration,
-spectral feature comparison, six-classifier comparison, noise-residual fusion, and
-the disjoint-holdout fusion-improvement study. The [website](https://eecs351-team.github.io/EECS351-project/)
-presents the research; [architecture](docs/architecture.md) and
-[reproducibility](docs/reproducibility.md) document the implementation.
-
-## Datasets
-
-| Property | CIFAKE | RajuFace / 140k Real and Fake Faces |
-| --- | --- | --- |
-| Source | [Kaggle](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images) | [Hugging Face](https://huggingface.co/datasets/RajuFace/140k-Real-and-Fake-Faces) |
-| Images | 120,000: 60,000 REAL + 60,000 FAKE | 140,000: 70,000 REAL + 70,000 FAKE |
-| Native resolution | 32 × 32 | 256 × 256 |
-| REAL source | CIFAR-10 photographs | FFHQ face photographs |
-| FAKE source | Stable Diffusion 1.4 | StyleGAN |
-| Original splits | Train 100,000; test 20,000 | Train 100,000; validation 20,000; test 20,000 |
-| Project role | Exploratory transform analysis | Streaming exploration and local Parquet classification |
-
-RajuFace streaming and local Parquet classification use the same underlying face
-dataset through separate workflows. Both datasets use **REAL = 0, FAKE = 1** and
-retain native image resolution. Their differences in content, resolution, and
-provenance prevent a controlled diffusion-versus-GAN comparison.
-
-See [Datasets](pages/datasets.md) for scope and limitations, and
-[dataset preparation](docs/reproducibility.md#dataset-preparation) for pinned
-revisions, downloads, and sampling instructions.
-
-## Methodology
-
-```text
-Native 256 × 256 face image
-  ├─ Spectral features: 1,194 → StandardScaler + PCA → 100 inputs
-  └─ Noise-residual features: 53 → StandardScaler   →  53 inputs
-                                                   ──────────
-                                Concatenate → 153 classifier inputs
-                                            → REAL / FAKE prediction
-```
-
-- **Spectral representation:** 11 FFT/DCT/DWT band features + 127 unwindowed
-  radial FFT values + 1,024 log-DCT values + 32 spatial-grid features = 1,194.
-  Hann-windowed radial features are evaluated separately.
-- **Residual representation:** 53 descriptors summarize residual level,
-  brightness relationships, statistics, autocorrelation, spatial regions, and
-  color channels. Gaussian residuals include edges, texture, and processing
-  artifacts as well as noise; they do not isolate sensor noise.
-- **Fusion and evaluation:** the 1,247 original features become 100 spectral PCA
-  components plus all 53 standardized noise features. Classifier and fusion
-  comparisons fit preprocessing inside training folds. The earlier feature
-  comparison instead fits StandardScaler before LogisticRegressionCV's internal
-  folds, without PCA; these procedures are distinct.
-
-Grayscale conversion uses Pillow's 8-bit `L` mode followed by float64 scaling to
-[0, 1]. The noise branch also uses matching RGB data. Native dimensions are kept;
-Gaussian smoothing is used to compute residuals, rather than replace the input.
-See [Methods](pages/methods/index.md) and the
-[feature contracts](docs/architecture.md#feature-contracts) for full definitions.
-
-### Connection to EECS 351
-
-The work connects basis representations and frequency analysis to FFT/DCT/DWT,
-linear filtering to residual extraction, and statistical features to classical
-classification. A separate [synthetic filtering and sampling demonstration](pages/methods/filtering-sampling.md)
-illustrates aliasing with and without prefiltering. Formal course-requirement
-coverage remains subject to instructor confirmation.
-
-## Results and Discussion
-
-### Experiment 1: CIFAKE
-
-Exploratory analysis used 1,000 REAL + 1,000 FAKE training images and exported
-200 + 200 test images, with seed 42. Generated images have higher mean values for
-the three highlighted fine-detail ratios, with substantial class overlap.
-[CIFAKE observations](pages/results/cifake.md) retain the original figures and
-tables; this workflow does not train a classifier.
-
-### Experiment 2: RajuFace
-
-Streaming exploration used a 10-per-class demo followed by a 200-per-class
-test-split sample, with seed 42. Those samples overlap. Several fine-detail ratios
-show the opposite mean direction from CIFAKE, again with substantial overlap.
-See the [RajuFace observations](pages/results/rajuface.md) for the complete record.
-
-### Interpretation
-
-Similar-looking transform plots can contain useful numerical differences, but
-visual inspection alone does not establish classification performance or a causal
-generator fingerprint. The separate local Parquet studies evaluate richer
-features on balanced face training and test samples.
-
-### Face feature and classifier comparisons
-
-The stored face studies use **10,000 training images and 2,000 test images**,
-balanced by class, at native 256 × 256 resolution with seed 42. The fusion study
-compares the following representations on the same test images:
-
-| Classifier | Spectral only | Noise only | Spectral + noise |
-| --- | ---: | ---: | ---: |
-| Logistic Regression | 68.80% | 66.40% | 72.15% |
-| RBF SVM | 74.20% | 76.70% | **78.35%** |
-
-The best fusion model has a **95% Wilson accuracy interval of 76.5–80.1%** and
-confusion counts TN=777, FP=223, FN=210, TP=790. Compared with spectral-only RBF SVM,
-fusion gains **4.15 percentage points**: 129 images are correct only with spectral
-features and 212 only with fusion, for 83 net additional correct predictions.
-The stored exact two-sided McNemar p-value is **8.1464 × 10⁻⁶**.
-
-[Results](pages/results/index.md) contains the full feature, six-classifier,
-residual, fusion, and paired comparisons. Authoritative records are
-[feature metrics](docs/results/faces_metrics.csv),
-[classifier metrics](docs/results/task3_metrics.csv),
-[noise/fusion metrics](docs/results/noise_metrics.csv), and
-[paired tests](docs/results/noise_paired_tests.csv), with corresponding metadata.
-Historical figures and reports remain available unchanged.
-
-## Installation
-
-Use **Python 3.10+** and the existing [requirements](requirements.txt). From the
-repository root in Windows PowerShell:
-
-```powershell
-py -3 -m venv .venv
-.venv/Scripts/python.exe -m pip install -r requirements.txt
-```
-
-On macOS/Linux, use `python3 -m venv .venv` and `.venv/bin/python` for commands.
-Follow [dataset preparation](docs/reproducibility.md#dataset-preparation) before
-running experiments. CIFAKE folders and face Parquet shards require local
-preparation; RajuFace exploration streams from Hugging Face. Observed versions
-and the Windows joblib workaround are in the
-[environment guide](docs/reproducibility.md#installation).
-
-## Usage
-
-**Quick demo (no download, about 2 s):** `python demo/run_demo.py` runs our spectral
-and noise-residual features on 10 sample faces, then prints the full-run results.
-See [demo/README.md](demo/README.md).
-
-Run from the repository root and choose fresh output directories to preserve
-published results. The six semantic entry points are:
-
-| Workflow | Python module | Guide |
-| --- | --- | --- |
-| CIFAKE DSP analysis | `src.experiments.cifake_analysis` | [CIFAKE](docs/experiments/cifake_analysis.md) |
-| RajuFace streaming exploration | `src.experiments.rajuface_analysis` | [Streaming analysis](docs/experiments/rajuface_analysis.md) |
-| Spectral feature comparison | `src.experiments.feature_comparison` | [Feature exports and models](docs/experiments/feature_comparison.md) |
-| Six-classifier comparison | `src.experiments.classifier_comparison` | [Classifier search](docs/experiments/classifier_comparison.md) |
-| Noise residuals and fusion | `src.experiments.noise_residual` | [Residual and fusion study](docs/experiments/noise_residual.md) |
-| Fusion improvement | `src.experiments.fusion_improvement` | [Disjoint holdout and OOF stacking](docs/experiments/fusion_improvement.md) |
-
-For example, after preparing the face Parquet shards:
-
-```powershell
-# Export spectral features using the historical sample counts
-.venv/Scripts/python.exe -m src.experiments.feature_comparison --train-per-class 5000 --test-per-class 1000 --seed 42 --output-dir outputs/faces-new
-
-# Join matching spectral exports with noise-residual features
-.venv/Scripts/python.exe -m src.experiments.noise_residual --spectral-dir outputs/faces-new/features --seed 42 --output-dir outputs/noise-new
-
-# Compare block-aware tuning, richer features, and OOF stacking
-.venv/Scripts/python.exe -m src.experiments.fusion_improvement --spectral-dir outputs/faces-new/features --output-dir outputs/fusion-improvement
-
-# Run the existing offline test suite
-.venv/Scripts/python.exe -m unittest discover -s tests -v
-```
-
-Fusion requires matching feature-comparison exports; classifier comparison need
-not run first. Without spectral exports, the residual workflow can run noise-only
-analysis. Counts, seed, labels, and ordered image records must match for fusion.
-Every entry point supports `--help`. Complete commands, defaults, artifact
-contracts, and validation procedures stay in the
-[reproducibility guide](docs/reproducibility.md).
-
-## Project Structure
-
-```text
-src/
-  data/                  Dataset loading, sampling, and preprocessing
-  features/              Transforms, spectral/residual features, registry
-  models/                Logistic CV and fold-fitted classifier searches
-  evaluation/            Metrics, Wilson intervals, paired tests
-  visualization/         Scientific figure generation
-  experiments/           Six executable experiment workflows
-  utils/                 CLI and artifact utilities
-tests/                   Scientific, integration, and regression checks
-docs/
-  architecture.md        Package responsibilities and feature contracts
-  reproducibility.md     Setup, commands, versions, artifact contracts
-  experiments/           Workflow-specific guides
-  figures/, results/     Original scientific evidence
-  *.pdf                  Original course reports
-index.md, pages/          Research presentation and technical pages
-_layouts/, _includes/    Shared Jekyll shell and components
-_sass/, assets/          Styles, local SVG icons, charts, and search
-_data/research.json       Generated canonical website data
-_data/fusion_improvement.json  Generated disjoint-holdout fusion data
-_data/team.yml            Public contribution descriptions and evidence
-scripts/                  Data synchronization and website checks
-datasets/, outputs/, tmp/ Local data, runs, and verification files (ignored)
-```
-
-See [architecture](docs/architecture.md) for module responsibilities and extension
-guidance, and the [engineering report](docs/refactoring-report.md) for the dated
-migration and validation record.
-
-## Limitations and Future Work
-
-- Face classification covers one dataset and one generator family. Cross-dataset,
-  unseen-generator, resizing, and compression robustness remain unestablished.
-- The test set has informed repeated research decisions and is not an untouched
-  final holdout. Paired significance does not account for dataset shift or the
-  multiple comparisons examined.
-- Handcrafted features can reflect content, compression, alignment, and processing
-  differences. Residual measurements do not establish a sensor-noise mechanism.
-- CIFAKE's 32 × 32 resolution limits fine-detail analysis; streamed RajuFace
-  sampling can reflect source ordering. Neither exploratory workflow establishes
-  cross-generator classification accuracy.
-- Feature-comparison and classifier/fusion procedures use different scaler/CV
-  scopes. Their historical progression is not a controlled ablation. The best
-  fusion SVM selects C=100, at the edge of its tested grid.
-
-[Project history](pages/progress.md) records planned independent evaluation.
-
-## Team Contributions
-
-The [Team page](pages/team.md) presents all four members' contributions from the
-single maintained source, [_data/team.yml](_data/team.yml). Descriptions combine
-repository evidence, documented assignments, and contributor-confirmed work,
-including Ziyi Xie's early DSP implementation, Python architecture refactoring,
-and Michigan-inspired website development. Jiayuan Zhu retains credit for the
-initial website. Detailed evidence stays in the data; summaries remain available
-for team review. Git activity does not capture all collaborative or offline work.
-
-## GitHub Pages and Documentation
-
-The website uses one local Michigan-inspired **Jekyll, Liquid, SCSS, and vanilla
-JavaScript** shell. Six primary sections—Overview, Datasets, Methods, Results,
-Reproducibility, and Team—share navigation, typography, and a compact footer with
-the technical guides and historical reports. Wide figures retain full-resolution
-links; detailed tables and diagnostics use accessible disclosure sections.
-The local Lucide SVG subset includes its [license notices](assets/icons/LICENSE.txt)
-and [source revision](assets/icons/NOTICE.txt).
-
-Published CSV/JSON files in `docs/results/` are authoritative.
-`scripts/sync_site_data.py` generates `_data/research.json`; `scripts/sync_fusion_improvement_data.py` generates `_data/fusion_improvement.json` for the improved fusion results. Do not hand-edit generated values. The website is a student course
-project. This repository does not provide an interactive detector or inference
-service.
-
-With Ruby/Bundler installed, use the existing GitHub Pages-compatible Gemfile:
+Use Python 3.10+ from the extracted project folder:
 
 ```bash
+python -m venv .venv
+# Windows PowerShell:
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe demo/run_demo.py
+```
+
+On macOS/Linux, replace `.venv/Scripts/python.exe` with `.venv/bin/python`.
+Dependency installation requires internet; the demo then runs offline, usually
+in a few seconds after startup.
+
+Dependencies: **NumPy/SciPy/PyWavelets** for DSP, **Pillow** for image decoding,
+**Matplotlib** for plots, **scikit-learn** for classifiers/PCA, and
+**datasets/PyArrow** for the full dataset workflows. Versions are specified in
+`requirements.txt`; [requirements-tested.txt](requirements-tested.txt) is the
+exact Python 3.13 verification environment. Website builds additionally use
+Ruby/Bundler and the dependencies in `Gemfile`.
+
+The demo uses **10 included JPEGs: 5 REAL and 5 FAKE**, calls the same feature
+functions as the experiments, prints FFT/DCT/DWT and residual measurements, and
+saves **`demo/output/demo_output.png`**. Open that image to see example faces,
+FFT spectra, spatial residuals, radial spectra, and wavelet noise estimates.
+[Demo instructions and expected output](demo/README.md) ·
+[Saved example](demo/example_output.png).
+
+The features and plot are computed during the demo. The full-experiment
+accuracies printed afterward are **read from saved CSV results**; the demo does
+not train a classifier or make per-image REAL/FAKE predictions. The older root
+`demo.py` is a separate CIFAKE experiment requiring external data; use
+`demo/run_demo.py` for this submission.
+
+## Data included and original sources
+
+**The full datasets are large and are not included in the ZIP.** The submission
+includes only the 10 demo faces (about **295 KB total**), their original record
+IDs in [sources.csv](demo/sample_faces/sources.csv), and the published result
+tables, metadata, and figures. The original JPEG bytes were copied without
+re-encoding.
+
+| Dataset and source URL | Original size | How we used it |
+| --- | --- | --- |
+| [140k Real and Fake Faces / RajuFace](https://huggingface.co/datasets/RajuFace/140k-Real-and-Fake-Faces) | 140,000 images, 256 × 256 | Main classification study and source of the 10 demo samples; REAL images originate from FFHQ, FAKE images from StyleGAN. |
+| [CIFAKE](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images) | 120,000 images, 32 × 32 | Initial FFT/DCT/DWT exploration on 2,000 training images, with 400 test-image feature exports; no classifier trained in this workflow. REAL images originate from CIFAR-10, FAKE images from Stable Diffusion 1.4. |
+
+Labels are **REAL = 0, FAKE = 1**. See the
+[FFHQ source attribution and license](https://github.com/NVlabs/ffhq-dataset#licenses)
+before reusing the real images. Dataset preparation, the pinned Hugging Face
+revision, and required Parquet filenames are in the
+[full run guide](docs/reproducibility.md#dataset-preparation).
+Full feature caches and fitted model files are not included; full experiments
+recompute them from the external data.
+
+## What we implemented
+
+1. **Spectral features:** FFT/DCT/DWT energy ratios, radial FFT spectra,
+   log-DCT blocks, and spatial-grid measurements (1,194 original features).
+   We separately tested Hann windowing and added 63 directional/radial-shape
+   descriptors in the final study (1,257 spectral features).
+2. **Residual features:** Gaussian-filter residuals with level, correlation,
+   spatial, brightness, and color descriptors (53 original features), extended
+   with 56 multiscale descriptors (109 residual features).
+3. **Models:** six conventional classifier comparisons, spectral/residual
+   fusion, block-aware scaling/PCA and parameter searches, then three RBF SVMs
+   combined with out-of-fold (OOF) stacking:
+
+```text
+Native 256 × 256 face → matching grayscale and RGB
+  ├─ Original spectral features → scaling + PCA → spectral RBF SVM
+  ├─ Original residual features → scaling       → residual RBF SVM
+  └─ Rich spectral + residual features → block preprocessing → rich RBF SVM
+               Three OOF decision scores → logistic meta-model → REAL / FAKE
+```
+
+All final feature/model choices use training cross-validation. The final study
+uses 10,000 balanced training images, 2,000 previously inspected reference
+images, and 2,000 additional holdout images disjoint from the reference set.
+The holdout comes from the same dataset/test shard and is excluded from selection.
+
+## DSP course tools and tools beyond the course
+
+| Tool | Concrete use and evidence |
+| --- | --- |
+| **Course: processing signals in a different basis** | Express images in Fourier, cosine, and wavelet bases; [FFT](pages/methods/fft.md), [DCT](pages/methods/dct.md), [DWT](pages/methods/dwt.md), `src/features/transforms.py`. |
+| **Course: frequency-domain analysis** | Non-DC band energies, radial profiles, directional descriptors, and Hann-window diagnostics; [spectral results](pages/results/index.md#dsp-feature-comparison), `src/features/spectral.py`. |
+| **Course: linear filtering and convolution** | Gaussian smoothing and residual extraction; a window-designed FIR low-pass and its frequency response; [filtering method](pages/methods/filtering-sampling.md), `src/features/noise.py`. |
+| **Course: sampling, Nyquist frequency, and aliasing** | A synthetic two-frequency image is decimated by 2 with/without FIR prefiltering; [sampling results](pages/methods/filtering-sampling.md), `src/visualization/sampling.py`. This is a separate demonstration, not a classifier robustness result. |
+| **Beyond-course tools: RBF SVM, PCA, and OOF stacking** | Learn nonlinear class boundaries, reduce spectral dimension, and combine complementary model scores; [classification](pages/classification.md), `src/models/` and `src/experiments/fusion_improvement.py`. |
+
+The first three course topics are used in the detector; sampling is an additional
+synthetic demonstration.
+
+## Results, interpretation, and lessons
+
+| Comparison | Record set | Accuracy |
+| --- | --- | ---: |
+| 11 basic DSP ratios + Logistic Regression | Reference | 55.45% |
+| Combined spectral features + Logistic Regression | Reference | 68.20% |
+| Combined spectral features + RBF SVM | Reference | 74.20% |
+| Original spectral + residual fusion, RBF SVM | Reference | 78.35% |
+| Follow-up baseline, reproduced for paired comparison | Disjoint holdout | 78.50% |
+| **Final OOF stack** | **Disjoint holdout** | **83.60%** |
+
+Final holdout **ROC AUC = 0.913254**, **F1 = 0.834343**, and **95% Wilson
+accuracy interval = 81.91%–85.16%**. The same stack reaches 82.40% on the
+reference set. Against the follow-up baseline on identical holdout records,
+stacking gains **5.10 percentage points** (102 additional correct predictions).
+
+We learned that broad energy ratios lose useful spectral structure, residual
+statistics add complementary information, and nonlinear models can use patterns
+that linear boundaries miss. Residuals include edges and texture, so their
+predictive value does not establish a sensor-noise mechanism. The exploratory
+CIFAKE and face observations also differ: there is no universal high-frequency
+rule demonstrated here.
+
+**Limits:** one face dataset/generator family; no established cross-generator,
+compression, or resizing robustness. Earlier feature and classifier studies use
+different preprocessing/CV procedures, so their progression is not a controlled
+single-variable ablation. The reference set informed earlier research; the final
+disjoint holdout addresses new records from the same source, not dataset shift.
+See the website's [full results and limitations](pages/results/index.md).
+
+## Code and full reproduction
+
+- `demo/`: small offline demonstration, sample images, and provenance.
+- `src/`: reusable data, DSP features, models, evaluation, visualization, and
+  six executable experiments.
+- `docs/results/`, `docs/figures/`: saved scientific evidence.
+- `tests/`: synthetic, integration, artifact, and numerical regression checks.
+- `index.md`, `pages/`, `_layouts/`, `_includes/`, `_data/`, `_sass/`, `assets/`:
+  the Jekyll final-report website.
+- `docs/`: full [run guide](docs/reproducibility.md),
+  [architecture](docs/architecture.md), experiment guides, and historical reports.
+
+After preparing external data, follow the
+[six workflow guides](pages/reproducibility.md#running-the-experiments).
+Use fresh output directories. Fusion needs matching spectral exports, seed,
+labels, and ordered image records.
+
+```bash
+python -m unittest discover -s tests -v
 python scripts/sync_site_data.py --check
 python scripts/sync_fusion_improvement_data.py --check
+```
+
+The [run guide](docs/reproducibility.md#validation) includes the Windows joblib
+workaround. To build the website with Ruby/Bundler:
+
+```bash
 bundle install
 bundle exec jekyll build
 python scripts/check_website.py --site _site
-bundle exec jekyll serve
 ```
 
-Preview `http://localhost:4000/EECS351-project/`. Keep
-`baseurl: /EECS351-project` and the shared URL helpers.
-The [maintenance guide](docs/website-maintenance.md) documents content ownership,
-components, icons, search, contributor data, accessibility, and website checks.
+Final verification (December 13, 2026): **73 tests passed**; the demo ran from an
+extracted submission ZIP; all 34 website pages built and passed internal-link
+checks. Desktop (1440 px) and mobile (390 px) browser checks passed for the
+overview, methods, results, and reproducibility pages, including menus and chart
+controls.
 
-## References
+## Final submission
 
-- J. J. Bird and A. Lotfi, *CIFAKE: Image Classification and Explainable
-  Identification of AI-Generated Synthetic Images*, 2023.
-  [Paper](https://arxiv.org/abs/2303.14126); dataset linked above.
-- A. Krizhevsky, *Learning Multiple Layers of Features from Tiny Images*, 2009.
-  [CIFAR-10 source and report](https://www.cs.toronto.edu/~kriz/cifar.html).
-- RajuFace, *140k Real and Fake Faces*.
-  [Dataset card and source attribution](https://huggingface.co/datasets/RajuFace/140k-Real-and-Fake-Faces).
+Create the submission ZIP with `python scripts/package_submission.py`. It
+contains the code, website source, small demo dataset, documentation, and saved
+results, with a SHA-256 manifest. Local environments, full datasets, caches,
+generated demo outputs, Git history, and previous ZIPs are excluded.
 
-See [References](pages/references.md) for the complete research bibliography.
+Upload **`submission/EECS351_Final_Submission.zip`** to Canvas. Paste this website
+URL into the submission comments:
+
+**https://eecs351-team.github.io/EECS351-project/**
+
+The website is the final report. PDFs and task reports in `docs/` preserve
+earlier project stages; the website and final improvement CSVs describe the
+completed model.

@@ -183,6 +183,15 @@ the original published fusion reached {{ research.best.accuracy_display }}.
 These are separate recorded runs. The paired holdout comparison uses the
 follow-up baseline and stack predictions on identical records.
 
+## What we learned
+{: #what-we-learned }
+
+1. **Representation matters.** The 11 broad energy ratios reach {{ coarse.accuracy_display }}, while the finer spectral representation reaches {{ combined.accuracy_display }} under the same historical Logistic Regression procedure. Keeping spectral shape and spatial detail is more useful here than summarizing them into a few bands.
+2. **Residual and spectral measurements complement each other.** Original residual fusion improves reference accuracy from {{ research.best_spectral.accuracy_display }} spectral-only to {{ research.best.accuracy_display }}. This supports adding fine spatial statistics, while leaving their physical cause unresolved.
+3. **A better boundary and complementary scores help.** RBF SVM leads the six-classifier comparison; the final OOF stack improves on the follow-up baseline from {{ improvement.baseline_holdout.accuracy_display }} to {{ improvement.best.accuracy_display }} on identical holdout records. These are separate comparisons with different protocols, not one controlled ablation.
+4. **Visual patterns need numerical evaluation.** Class distributions overlap, and the CIFAKE and face explorations can show opposite fine-detail trends. A spectrum or noise-looking residual is not a universal generator fingerprint.
+5. **Evaluation design changes the claim we can make.** Training-only selection and disjoint holdout records strengthen same-dataset evidence. They do not establish performance on a new generator, compressed images, or resized inputs.
+
 ## Interpretation and limitations
 {: #limitations }
 
@@ -199,8 +208,8 @@ and OOF stacking improve the measured result. The evidence supports this
 - **Selection uncertainty:** the best block-aware and rich-feature searches select C = {{ improvement.selected.rich_search.C }}, at the tested grid's edge. Meta-CV on OOF base scores is approximate, rather than a fully nested performance estimate.
 
 <span id="current-progress-and-next-steps" class="legacy-anchor" aria-hidden="true"></span>
-[Project history and next steps](../progress.md) records planned robustness and
-independent evaluation. [CIFAKE observations](cifake.md) remain a separate initial
+[Project history and future work](../progress.md) separates completed evaluation
+from untested extensions. [CIFAKE observations](cifake.md) remain a separate initial
 DSP exploration; no CIFAKE classifier was trained here.
 
 ## Experimental records

@@ -15,6 +15,7 @@ permalink: /
       <p class="eyebrow">University of Michigan · EECS 351 · Fall 2026</p>
       <h1>Detecting AI-generated images through signal processing</h1>
       <p class="lede">Can interpretable spectral and residual statistics distinguish real photographs from generated images?</p>
+      <p>Convincing generated faces are difficult to judge by eye. We study whether measurable patterns in image detail can help: frequency features describe texture, residual features describe fine variation, and classical machine learning combines those clues.</p>
       <div class="actions"><a class="button button-primary" href="{{ '/pages/results/index.html#improved-fusion' | relative_url }}">Explore improved results</a><a class="button button-secondary" href="{{ '/pages/methods/index.html' | relative_url }}">View methods</a></div>
     </div>
     <figure class="hero-figure">
@@ -42,7 +43,8 @@ permalink: /
 </div></section>
 <section class="section" id="grader-cheat-sheet"><div class="container">
   <h2>Connection to EECS 351</h2>
-  <p>Basis representations, frequency analysis, filtering, sampling, multiscale residuals, and conventional machine learning underpin the research.</p>
+  <p>We apply <strong>change of basis (FFT/DCT/DWT)</strong>, <strong>frequency-domain analysis</strong>, and <strong>linear filtering and convolution</strong> in the detector, plus a separate <strong>sampling and aliasing</strong> demonstration. Beyond the course, we use <strong>RBF SVMs, PCA, and out-of-fold stacking</strong>.</p>
   <ul class="link-list"><li><a href="{{ '/pages/methods/index.html' | relative_url }}">FFT, DCT &amp; DWT</a></li><li><a href="{{ '/pages/methods/filtering-sampling.html' | relative_url }}">Filtering &amp; aliasing demonstration</a></li><li><a href="{{ '/pages/classification.html' | relative_url }}">Classifier definitions</a></li><li><a href="{{ '/pages/background.html' | relative_url }}">Research background</a></li></ul>
-  <p class="small">Formal course-requirement coverage remains subject to instructor confirmation.</p>
+  <p><a href="{{ '/pages/methods/index.html#course-tools' | relative_url }}">See how each tool is used and where its output appears</a>. Sampling is demonstrated separately on a synthetic signal; robustness to resizing real faces has not been established.</p>
+  <p><a href="{{ '/pages/results/index.html#what-we-learned' | relative_url }}">What we learned</a> · <a href="{{ '/pages/reproducibility.html#quick-demo' | relative_url }}">Run the small offline demo</a> · <a href="{{ '/pages/team.html' | relative_url }}">Who did what</a></p>
 </div></section>

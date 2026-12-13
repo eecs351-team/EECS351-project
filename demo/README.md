@@ -8,11 +8,12 @@ It uses 10 sample faces (5 REAL, 5 FAKE) that are already in this folder.
 From the repository root:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python demo/run_demo.py
 ```
 
-It takes about 2 seconds.
+Use Python 3.10+. Dependency installation requires internet; the demo then runs
+offline, usually in a few seconds after startup. No model checkpoint is needed.
 
 ## What it does
 
@@ -27,7 +28,8 @@ It takes about 2 seconds.
    `demo/output/demo_output.png`.
 5. Prints the test accuracy from our full runs (2,000 test images), read from
    `docs/results/`. Ten images are not enough to train a classifier, so the demo
-   does not train one.
+   does not train one or make per-image REAL/FAKE predictions. These saved
+   accuracies are not recomputed by the demo.
 
 ## Expected output
 
@@ -58,8 +60,8 @@ Full-run test accuracy (chance = 50%):
 
 ## Full experiments
 
-The full pipeline needs the 140k Real and Fake Faces parquet shards (see the main
-[README](../README.md#usage)).
+The full pipeline needs the 140k Real and Fake Faces parquet shards (see the
+[full reproduction guide](../docs/reproducibility.md#dataset-preparation)).
 
 ## Sample images
 

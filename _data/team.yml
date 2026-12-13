@@ -1,6 +1,7 @@
 # Review date: 2026-12-03 (America/New_York).
 # History cutoff: 0859f03a7d3fd7c500f2392341d7cc61e9bf8790, committed 2026-12-03.
 # Public profiles render only name, areas, and contribution text.
+# Demo credit added for final submission, confirmed by the user and commit edd1fbd.
 - name: Ethan Kocheril
   areas: "Research and experimental exploration"
   contributions:
@@ -24,6 +25,9 @@
       basis: repository_supported_and_documented
       evidence: [d487f61, 80ab312, e73d562]
       evidence_note: "Initial site development is distinct from the later Michigan redesign."
+    - text: "Prepared the offline Python demo, sample faces, and provenance documentation for the submission."
+      basis: contributor_confirmed_and_repository_supported
+      evidence: [edd1fbd]
 - name: Zhirui Wang
   areas: "Data preparation and experiments"
   contributions:

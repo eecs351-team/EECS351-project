@@ -28,6 +28,13 @@ the new holdout as a cross-generator test set.
 
 ## One face source, two access workflows
 
+The code submission contains **only 10 demo JPEGs (5 REAL + 5 FAKE, about
+295 KB)**, their original test-shard record IDs, and saved experimental evidence.
+The full public datasets are omitted because of their size. Source URLs above
+and the [pinned download instructions](../docs/reproducibility.md#dataset-preparation)
+support full reproduction; the [small demo](reproducibility.md#quick-demo) runs
+without those downloads.
+
 **Local Parquet classification** supports spectral features, classifier
 comparison, and noise-residual fusion. **RajuFace streaming** provides bounded,
 balanced DSP exploration without training a classifier. These are workflows over

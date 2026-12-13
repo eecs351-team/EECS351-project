@@ -16,6 +16,25 @@ refine what each representation retains, and combine complementary predictions.
 
 {% include research_method_overview.html %}
 
+## Course tools and beyond-course tools
+{: #course-tools }
+
+The detector applies three course tools: change of basis, frequency-domain
+analysis, and linear filtering. A separate sampling experiment demonstrates a
+fourth course topic. The machine-learning methods go beyond these DSP topics.
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Course and beyond-course tools with implementation and evidence" markdown="block">
+
+| Tool | What we did | Implementation and output |
+| --- | --- | --- |
+| **Course: processing signals in a different basis** | Express image content in Fourier, cosine, and wavelet coefficients, including orientation and scale. | `src/features/transforms.py`; [FFT](fft.md), [DCT](dct.md), [DWT](dwt.md), [transform examples](../results/rajuface.md). |
+| **Course: frequency-domain analysis** | Remove DC from energy ratios, retain radial power and directional structure, and test a Hann window to reduce boundary leakage. | `src/features/band_features.py`, `spectral.py`; [spectral comparisons](../results/index.md#dsp-feature-comparison). |
+| **Course: linear filtering and convolution** | Subtract Gaussian-smoothed images to measure fine variation; design a 25-tap Hamming-windowed FIR filter and inspect its frequency response. | `src/features/noise.py`, `src/visualization/sampling.py`; [residual results](../results/index.md#noise-residual-features), [FIR demonstration](filtering-sampling.md). |
+| **Course: sampling, Nyquist frequency, and aliasing** | Decimate a synthetic two-frequency image by 2, comparing outputs with and without low-pass prefiltering. | `src/visualization/sampling.py`; [sampling setup and figure](filtering-sampling.md). This is separate from face-classifier evaluation. |
+| **Beyond course: RBF SVM, PCA, and OOF stacking** | Learn nonlinear boundaries, reduce spectral dimension inside folds, and learn a logistic combination of three model scores. | `src/models/`, `src/experiments/fusion_improvement.py`; [classifier comparison](../classification.md), [final evaluation](../results/index.md#final-model-evaluation). |
+
+</div>
+
 ## Image preprocessing
 
 <span id="preprocessing" class="legacy-anchor" aria-hidden="true"></span>

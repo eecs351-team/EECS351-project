@@ -24,7 +24,10 @@ class ArchitectureTests(unittest.TestCase):
             with self.subTest(module=new):
                 path = ROOT / Path(*new.split(".")).with_suffix(".py")
                 tree = ast.parse(path.read_text(encoding="utf-8"))
-                calls = [ast.dump(node) for node in ast.walk(tree)
+                # Python 3.13 omits empty fields by default; the fixture uses
+                # the complete Python 3.12 representation of the same AST.
+                dump_options = {"show_empty": True} if sys.version_info >= (3, 13) else {}
+                calls = [ast.dump(node, **dump_options) for node in ast.walk(tree)
                          if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
                          and node.func.attr == "add_argument"]
                 self.assertEqual(calls, CONTRACT["cli_arguments"][old])

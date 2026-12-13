@@ -1,6 +1,7 @@
 """Spectral-feature and parquet-loader checks with synthetic data only."""
 
 from io import BytesIO
+from importlib.metadata import version
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -136,7 +137,13 @@ class FaceLoaderTests(unittest.TestCase):
             self.assertEqual(result["metadata"]["counts"]["test"]["FAKE"]["processed"], 10)
             baseline = json.loads((Path(__file__).parent / "regression/fixtures/contracts.json").read_text(encoding="utf-8"))
             self.assertEqual(result["metrics"], baseline["faces"]["metrics"])
-            self.assertEqual(result["metadata"], baseline["faces"]["metadata"])
+            # Scientific metadata stays frozen; provenance must describe the
+            # installed environment rather than the fixture author's versions.
+            expected_metadata = dict(baseline["faces"]["metadata"])
+            expected_metadata["versions"] = {
+                name: version(name) for name in expected_metadata["versions"]
+            }
+            self.assertEqual(result["metadata"], expected_metadata)
             for name in ("metrics.csv", "metadata.json", "features/train_features.npz",
                          "figures/mean_spectra.png", "figures/classification.png",
                          "figures/classification_basic.png", "figures/band_features.png",
