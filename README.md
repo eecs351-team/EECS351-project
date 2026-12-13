@@ -179,19 +179,3 @@ extracted submission ZIP; all 34 website pages built and passed internal-link
 checks. Desktop (1440 px) and mobile (390 px) browser checks passed for the
 overview, methods, results, and reproducibility pages, including menus and chart
 controls.
-
-## Final submission
-
-Create the submission ZIP with `python scripts/package_submission.py`. It
-contains the code, website source, small demo dataset, documentation, and saved
-results, with a SHA-256 manifest. Local environments, full datasets, caches,
-generated demo outputs, Git history, and previous ZIPs are excluded.
-
-Upload **`submission/EECS351_Final_Submission.zip`** to Canvas. Paste this website
-URL into the submission comments:
-
-**https://eecs351-team.github.io/EECS351-project/**
-
-The website is the final report. PDFs and task reports in `docs/` preserve
-earlier project stages; the website and final improvement CSVs describe the
-completed model.

@@ -2,6 +2,7 @@
 # History cutoff: 0859f03a7d3fd7c500f2392341d7cc61e9bf8790, committed 2026-12-03.
 # Public profiles render only name, areas, and contribution text.
 # Demo credit added for final submission, confirmed by the user and commit edd1fbd.
+# Finalization and website-update credit confirmed by the user on 2026-12-13.
 - name: Ethan Kocheril
   areas: "Research and experimental exploration"
   contributions:
@@ -44,6 +45,9 @@
   contributor_confirmation:
     received_on: "2026-12-03"
     source: "Explicit contributor-confirmed statement supplied in the final website refinement brief."
+  finalization_confirmation:
+    received_on: "2026-12-13"
+    source: "The contributor confirmed project finalization and website updates in this conversation."
   documented_assignments:
     scope: "Dataset selection and processing; collaborative experimental work."
     evidence: [80ab312]
@@ -56,9 +60,12 @@
       basis: contributor_confirmed
       corroborating_commits: [8e23c62]
       evidence_note: "Credit is for the engineering architecture; relocating existing algorithms does not imply originally implementing every experiment."
-    - text: "Designed and built the Michigan-inspired website and charts."
+    - text: "Designed, built, and updated the Michigan-inspired website and charts."
       basis: contributor_confirmed
-      corroborating_commits: [fedaf66]
+      corroborating_commits: [fedaf66, 9b2f093]
+    - text: "Completed final project documentation, reproducibility checks, and submission packaging."
+      basis: contributor_confirmed
+      corroborating_commits: [9b2f093]
   unresolved_questions:
     - "The contributor confirmed the work, not an exclusive ownership claim or a complete Git-account mapping."
     - "Current refinement work and AI-assisted consolidation are not attributed from Git credentials."
