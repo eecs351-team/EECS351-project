@@ -152,6 +152,10 @@ and the Windows joblib workaround are in the
 
 ## Usage
 
+**Quick demo (no download, about 2 s):** `python demo/run_demo.py` runs our spectral
+and noise-residual features on 10 sample faces, then prints the full-run results.
+See [demo/README.md](demo/README.md).
+
 Run from the repository root and choose fresh output directories to preserve
 published results. The six semantic entry points are:
 

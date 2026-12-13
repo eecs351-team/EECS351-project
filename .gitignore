@@ -14,3 +14,4 @@ __pycache__/
 _site/
 .jekyll-cache/
 .sass-cache/
+/demo/output/
