@@ -1,7 +1,7 @@
 {% if site.data.research %}
 <div class="bar-chart feature-chart" role="group" aria-label="Selected spectral representations, Logistic Regression test accuracy, zero to one hundred percent; all twelve groups in the table">
   <div class="chart-axis" aria-hidden="true"><span>0%</span><span>50% chance</span><span>100%</span></div>
-  {% assign shown = 'band,radial,radial_hann,combined' | split: ',' %}
+  {% assign shown = 'band,radial,radial_hann,dct_blocks,combined' | split: ',' %}
   {% for key in shown %}{% assign row = site.data.research.features | where: 'key', key | first %}<div class="bar-row{% if row.key == 'combined' %} best{% endif %}"><div class="bar-label">{{ row.label }}</div><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="--bar-value: {{ row.test_accuracy | times: 100 }}%"></span></div><strong class="bar-value">{{ row.accuracy_display }}</strong></div>{% endfor %}
 </div>
 <details class="data-details"><summary>Exact feature metrics · all 12 groups</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Full feature comparison results"><table><caption>Published feature experiment; StandardScaler + LogisticRegressionCV, without PCA.</caption><thead><tr><th scope="col">Features</th><th scope="col">Dimensions</th><th scope="col">Accuracy</th><th scope="col">ROC AUC</th><th scope="col">F1</th></tr></thead><tbody>{% for row in site.data.research.features %}<tr><th scope="row">{{ row.label }}</th><td>{{ row.n_features }}</td><td>{{ row.accuracy_display }}</td><td>{{ row.auc_display }}</td><td>{{ row.f1_display }}</td></tr>{% endfor %}</tbody></table></div></details>

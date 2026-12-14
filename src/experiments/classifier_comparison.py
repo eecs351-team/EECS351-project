@@ -1,9 +1,8 @@
 """Compare classifiers on exported DSP features (140k Real and Fake Faces).
 
 Reads the feature arrays saved by ``src.experiments.feature_comparison`` (no image is decoded again) and fits
-Logistic Regression, linear and RBF SVMs, K-Nearest Neighbors, Gaussian Naive Bayes,
-and a Decision Tree on the same feature sets. Every hyperparameter is chosen by
-5-fold cross-validation on the training shard only; the test shard is used once.
+LR, linear/RBF SVM, KNN, Naive Bayes, and a Decision Tree on the same feature sets.
+Tuning uses 5-fold CV on the training shard only.
 """
 
 import argparse

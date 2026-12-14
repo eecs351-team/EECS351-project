@@ -1,6 +1,6 @@
 {% assign improvement = site.data.fusion_improvement %}
 {% if improvement %}
-<div class="interactive-results" data-improvement-chart>
+<div class="interactive-results improvement-chart" data-improvement-chart>
   <div class="chart-controls">
     <label>Evaluation records<select id="improvement-split" disabled><option value="holdout" selected>Disjoint holdout · 2,000 images</option><option value="reference">Previously inspected reference · 2,000 images</option></select></label>
     <label>Metric<select id="improvement-metric" disabled><option value="test_accuracy">Test accuracy · 95% Wilson interval</option><option value="roc_auc">ROC AUC</option><option value="f1">F1 score</option><option value="precision">Precision</option><option value="recall">Recall</option></select></label>

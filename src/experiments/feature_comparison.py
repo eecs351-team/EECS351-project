@@ -1,12 +1,8 @@
 """Compare DSP features + Logistic Regression on 140k Real and Fake Faces.
 
-Training images come from one parquet shard and held-out test images from a
-different shard. Every preprocessing and model choice (feature scaling and the
-regularization strength chosen by 5-fold cross-validation) uses training data only.
-
-Feature groups come in two stages. The basic stage follows the project proposal:
-the 11 basic band ratios, split by transform (FFT, DCT, DWT) and all together.
-The extended stage adds finer spectral features that keep the spectrum's shape.
+Train and test come from different shards; tuning uses training data only.
+Basic stage: the 11 band ratios, by transform and together.
+Extended stage: finer spectral features.
 """
 
 import argparse
@@ -35,7 +31,7 @@ def load_split(shard: Path, split: str, per_class: int, seed: int, report: dict,
     """Coordinate balanced loading, stored features, and optional training plot summaries."""
     data = {group: [] for group in GROUPS}
     data.update(records=[], labels=[], table_sums=[])
-    # Running sums of log spectra per class: without and with a Hann window.
+    # Sum of log spectra per class (no window / Hann)
     spectra = {window: {label: 0.0 for label in LABELS.values()} for window in (False, True)}
     images = {label: None for label in LABELS.values()}
     examples = {}
@@ -84,7 +80,7 @@ def run(train_file: Path, test_file: Path, output_dir: Path, train_per_class: in
                                 table_sums=data["table_sums"],
                                 **{group: data[group] for group in GROUPS})
 
-        # The JPEG control is meaningless after re-encoding (one table for every image).
+        # Skip JPEG control after re-encoding
         groups = [key for key, *_ in EVAL_GROUPS
                   if not (key == "jpeg" and recompress_quality is not None)]
         metrics, confusions, models = [], {}, {}
@@ -106,7 +102,7 @@ def run(train_file: Path, test_file: Path, output_dir: Path, train_per_class: in
         figures = stage / "figures"
         plot_real_vs_fake(train_file, figures / "real_vs_fake.png", seed=seed)
         plot_face_examples(train["examples"], figures / "face_examples.png")
-        # Keep the class-average spectra so figures can be redrawn without re-extraction.
+        # Save mean spectra for redrawing figures
         np.savez_compressed(stage / "features" / "mean_spectra.npz",
                             **{f"{key}_{name}": train[key][label]
                                for key in ("mean_spectra", "mean_spectra_hann")

@@ -17,6 +17,16 @@ py -3 -m venv .venv
 On macOS/Linux use `python3 -m venv .venv` and `.venv/bin/python`. With an activated
 environment, the canonical commands below use `python`. Run at the repository root.
 
+For grading without external data, run **`python demo/run_demo.py`** after
+installation. The included 10 faces are sufficient; the older root `demo.py`
+requires CIFAKE. [Demo details](https://github.com/eecs351-team/EECS351-project/tree/main/demo).
+
+The scikit-learn requirement is capped below 1.10 because that release changes
+the LogisticRegressionCV API used by the historical experiment. The submitted
+[tested dependency snapshot](../requirements-tested.txt) records the environment
+used for final verification; install it with `python -m pip install -r
+requirements-tested.txt` when matching the regression fixtures.
+
 The refactoring baseline used Python 3.12.14, NumPy 2.5.4, SciPy 1.18.1,
 PyWavelets 1.10.0, Matplotlib 3.11.2, Pillow 12.3.0, datasets 4.8.5,
 PyArrow 26.0.1, scikit-learn 1.9.1, joblib 1.6.0, and huggingface-hub 1.33.0. These are observed
@@ -38,8 +48,12 @@ test-00000-of-00002.parquet         held-out test source
 ```
 
 The pinned dataset revision used in the reports is
-`1f99c8e831601e3a300dd3de670df23384a9be6c`. Download instructions remain on the
-[dataset preparation page](../pages/reproducibility.md). Do not merge shards.
+`1f99c8e831601e3a300dd3de670df23384a9be6c`. Download the named shards from the
+[pinned dataset file browser](https://huggingface.co/datasets/RajuFace/140k-Real-and-Fake-Faces/tree/1f99c8e831601e3a300dd3de670df23384a9be6c)
+and place them directly in `datasets/140k/` using the filenames above. Download
+CIFAKE from [its Kaggle source](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images).
+Do not merge shards. Full data are omitted from the submission; the 10 demo
+JPEGs and their source record IDs are included in `demo/sample_faces/`.
 The independent RajuFace exploratory workflow streams through Hugging Face and
 records a resolved commit. Its bounded prefix sampling is not globally uniform.
 
@@ -51,6 +65,7 @@ python -m src.experiments.rajuface_analysis --help
 python -m src.experiments.feature_comparison --help
 python -m src.experiments.classifier_comparison --help
 python -m src.experiments.noise_residual --help
+python -m src.experiments.fusion_improvement --help
 
 python demo.py --output-dir outputs/cifake-demo-new
 python -m src.experiments.cifake_analysis --train-per-class 1000 --test-per-class 200 --seed 42 --output-dir outputs/cifake-new
@@ -61,6 +76,7 @@ python -m src.experiments.rajuface_analysis --per-class 200 --seed 42 --revision
 python -m src.experiments.feature_comparison --train-per-class 5000 --test-per-class 1000 --seed 42 --output-dir outputs/faces-new
 python -m src.experiments.classifier_comparison --features-dir outputs/faces-new/features --seed 42 --output-dir outputs/classifiers-new
 python -m src.experiments.noise_residual --spectral-dir outputs/faces-new/features --seed 42 --output-dir outputs/noise-new
+python -m src.experiments.fusion_improvement --spectral-dir outputs/faces-new/features --train-per-class 5000 --reference-per-class 1000 --holdout-per-class 1000 --seed 42 --cv-repeats 1 --output-dir outputs/fusion-improvement-new
 
 # Optional existing compression control, kept separate from the historical run.
 python -m src.experiments.feature_comparison --recompress-quality 90 --output-dir outputs/faces-q90-new
@@ -68,7 +84,7 @@ python -m src.experiments.feature_comparison --recompress-quality 90 --output-di
 
 The feature comparison CLI default is **2,500 training images per class**; the
 published configuration explicitly requested **5,000**. The default test count
-is 1,000 per class, and all five default seeds are 42. CIFAKE defaults to 1,000/200
+is 1,000 per class, and all six default seeds are 42. CIFAKE defaults to 1,000/200
 per class; its demo uses 5/2. RajuFace defaults to 10 per class, buffer 128,
 maximum scan 10,000, split `test`, revision `main`. Pin a revision to reproduce data.
 
@@ -86,6 +102,7 @@ analysis; mismatched exports are rejected.
 | Feature comparison | `outputs/faces` | 12-group metrics, train/test and mean-spectra NPZ, 9 figures, metadata |
 | Classifier comparison | `outputs/task3` | 18-row metrics, classifier figure, grids/counts/version metadata |
 | Noise residual | `outputs/noise_residual` | 12-row metrics with 95% intervals, paired McNemar tests, noise/correctness NPZ, 5 figures, metadata |
+| Fusion improvement | `outputs/fusion_improvement` | Reference/holdout metrics, paired tests, PCA/weight sweeps, selected settings, feature caches, and holdout record IDs |
 
 Recompression skips the JPEG classifier control as before. Feature NPZ keys remain
 `records`, `labels`, `table_sums`, `band`, `radial`, `radial_hann`, `dct_blocks`,
@@ -102,8 +119,9 @@ point runs at `docs/results` or `docs/figures`.
 python -m unittest discover -s tests -v
 ```
 
-As of December 3, 2026, discovery finds **63 tests**, including the noise-residual
-suite. The 37- and 52-test counts below describe historical refactoring runs.
+The suite includes transform, advanced-feature, residual, fusion, model,
+artifact, and website-data checks. Counts below describe historical refactoring
+runs, rather than the final suite.
 
 Tests use local synthetic images, small parquet files, and mocked HF streams;
 they do not download data. They cover all six classifiers and three feature sets,

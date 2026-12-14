@@ -18,7 +18,7 @@ COLORS = ("#2667a0", "#c45932")
 def plot_mean_spectra(mean_spectra: dict[int, np.ndarray], counts: dict[int, int],
                       destination: Path,
                       title: str = "Class-average FFT spectra, training subset") -> None:
-    """Class-average log spectra and their difference; fingerprints show as peaks/grids."""
+    """Class-average log spectra and their difference."""
     real, fake = mean_spectra[0], mean_spectra[1]
     size = real.shape[0]
     extent = (-0.5, 0.5 - 1 / size, 0.5 - 1 / size, -0.5)

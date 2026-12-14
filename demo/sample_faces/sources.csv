@@ -1,0 +1,11 @@
+file,label,record
+real_1.jpg,REAL,test-00000-of-00002.parquet#7760
+real_2.jpg,REAL,test-00000-of-00002.parquet#7402
+real_3.jpg,REAL,test-00000-of-00002.parquet#7590
+real_4.jpg,REAL,test-00000-of-00002.parquet#8198
+real_5.jpg,REAL,test-00000-of-00002.parquet#7118
+fake_1.jpg,FAKE,test-00000-of-00002.parquet#2803
+fake_2.jpg,FAKE,test-00000-of-00002.parquet#17
+fake_3.jpg,FAKE,test-00000-of-00002.parquet#4857
+fake_4.jpg,FAKE,test-00000-of-00002.parquet#6713
+fake_5.jpg,FAKE,test-00000-of-00002.parquet#113

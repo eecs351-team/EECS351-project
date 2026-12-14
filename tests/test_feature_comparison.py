@@ -1,6 +1,7 @@
 """Spectral-feature and parquet-loader checks with synthetic data only."""
 
 from io import BytesIO
+from importlib.metadata import version
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -63,11 +64,10 @@ class SpectralTests(unittest.TestCase):
 
 
     def test_hann_window_removes_edge_leakage(self):
-        # A horizontal ramp jumps from 1 back to 0 at the periodic edge, which leaks
-        # power along the horizontal frequency axis unless the edges are tapered.
+        # Ramp has a jump at the periodic edge -> leakage
         ramp = np.tile(np.linspace(0, 1, 256), (256, 1))
         raw, windowed = power_spectrum(ramp), power_spectrum(ramp, window=True)
-        axis = (128, slice(128 + 64, 256))  # fy = 0, fx from 0.25 to 0.5 cycles/pixel
+        axis = (128, slice(128 + 64, 256))  # fy = 0, fx in [0.25, 0.5)
         self.assertLess(windowed[axis].sum(), 1e-3 * raw[axis].sum())
         self.assertAlmostEqual(float(np.mean(hann_2d((256, 256)) ** 2)), 1.0)
         # A pure grating still peaks in the right ring after windowing.
@@ -137,7 +137,13 @@ class FaceLoaderTests(unittest.TestCase):
             self.assertEqual(result["metadata"]["counts"]["test"]["FAKE"]["processed"], 10)
             baseline = json.loads((Path(__file__).parent / "regression/fixtures/contracts.json").read_text(encoding="utf-8"))
             self.assertEqual(result["metrics"], baseline["faces"]["metrics"])
-            self.assertEqual(result["metadata"], baseline["faces"]["metadata"])
+            # Scientific metadata stays frozen; provenance must describe the
+            # installed environment rather than the fixture author's versions.
+            expected_metadata = dict(baseline["faces"]["metadata"])
+            expected_metadata["versions"] = {
+                name: version(name) for name in expected_metadata["versions"]
+            }
+            self.assertEqual(result["metadata"], expected_metadata)
             for name in ("metrics.csv", "metadata.json", "features/train_features.npz",
                          "figures/mean_spectra.png", "figures/classification.png",
                          "figures/classification_basic.png", "figures/band_features.png",

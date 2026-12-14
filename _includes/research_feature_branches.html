@@ -1,0 +1,53 @@
+{% assign dimensions = site.data.fusion_improvement.feature_dimensions %}
+<div class="feature-branches">
+  <section class="feature-branch" aria-labelledby="spectral-domain-features">
+    <h3 id="spectral-domain-features">Spectral-domain features</h3>
+    <p class="branch-question">Frequency, direction, and regional structure</p>
+    <ol class="branch-stages">
+      <li>
+        <span id="basic-features-11-energy-shares" class="legacy-anchor" aria-hidden="true"></span>
+        <h4><span class="stage-number">1</span> Basic energy summaries <span class="feature-count">11 features</span></h4>
+        <ul>
+          <li><strong>FFT · 3:</strong> low-, middle-, and high-frequency non-DC energy shares.</li>
+          <li><strong>DCT · 3:</strong> low/high AC energy shares and cosine-coefficient concentration.</li>
+          <li><strong>DWT · 5:</strong> directional and fine/coarse detail energy across two db4 wavelet levels.</li>
+        </ul>
+        <p>Broad bands summarize detail strength, but discard the shape within each band.</p>
+      </li>
+      <li>
+        <span id="finer-frequency-features-faces" class="legacy-anchor" aria-hidden="true"></span>
+        <h4><span class="stage-number">2</span> Fine-grained structure <span class="feature-count">{{ dimensions.spectral }} features</span></h4>
+        <p><strong>11 basic + 127 radial FFT + 1,024 Log-DCT block + 32 spatial-grid values.</strong> Radial rings retain frequency-curve detail; cosine-coefficient blocks retain local structure in the DCT plane; a 4 × 4 image grid retains regional differences.</p>
+        <p>Radial averaging still discards direction: different orientations can share the same ring average.</p>
+      </li>
+      <li>
+        <h4><span class="stage-number">3</span> Direction and spectral shape <span class="feature-count">{{ dimensions.spectral | plus: dimensions.advanced_spectral }} features</span></h4>
+        <p><strong>Add {{ dimensions.advanced_spectral }}:</strong> 48 angular energy shares (12 angles × 4 bands), 7 quadrant shares/asymmetries, and 8 radial-shape descriptors.</p>
+        <p>These restore directional structure and describe asymmetry, slopes, curvature, entropy, and peaks. Dimensions shown are <strong>before PCA</strong>.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="feature-branch residual-branch" aria-labelledby="spatial-residual-features">
+    <h3 id="spatial-residual-features">Spatial residual and fine-detail features</h3>
+    <p class="branch-question">Fine variation after removing broad structure</p>
+    <ol class="branch-stages">
+      <li>
+        <span id="noise-and-multiscale-residuals" class="legacy-anchor" aria-hidden="true"></span>
+        <h4><span class="stage-number">1</span> Remove broad structure</h4>
+        <p class="residual-equation"><var>r</var> = <var>I</var> − Gaussian(<var>I</var>)</p>
+        <p>Gaussian smoothing with <strong>σ = 1 pixel</strong> estimates broad image structure. Subtracting it emphasizes texture, edges, fine-scale variation, noise-like patterns, and processing/compression artifacts.</p>
+        <p>The residual is <strong>not a pure sensor-noise measurement</strong>.</p>
+      </li>
+      <li>
+        <h4><span class="stage-number">2</span> Original residual descriptors <span class="feature-count">{{ dimensions.noise }} features</span></h4>
+        <p>Six groups measure noise level, noise versus brightness, residual statistics, residual autocorrelation, spatial-grid noise level, and color residual relationships.</p>
+        <p>“Noise” labels in the experiment records refer to this mixed residual signal. A fixed-scale strength estimate alone cannot describe all its structure.</p>
+      </li>
+      <li>
+        <h4><span class="stage-number">3</span> Multiscale refinement <span class="feature-count">{{ dimensions.noise | plus: dimensions.multiscale_noise }} features</span></h4>
+        <p><strong>Add {{ dimensions.multiscale_noise }}:</strong> Gaussian scales σ = 0.5, 1, 1.5, 2 pixels; 3 × 3 and 5 × 5 median filters; wavelet detail coefficients; cross-scale ratios; distribution statistics and autocorrelation.</p>
+        <p>Comparing scales and directions distinguishes fine texture from broader variation more richly than one residual-strength measurement.</p>
+      </li>
+    </ol>
+  </section>
+</div>

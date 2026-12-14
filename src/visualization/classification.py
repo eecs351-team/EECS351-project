@@ -24,7 +24,7 @@ def plot_classification(metrics: list[dict], confusion: np.ndarray, best: str,
     axes[0].set(xlim=(0, 1.08), xlabel="Held-out test accuracy", title=title)
     axes[0].invert_yaxis()
     axes[0].legend(loc="lower right")
-    # Fix the color scale at [0, row total] so shading and text color agree.
+    # Fixed color scale so text color matches
     axes[1].imshow(confusion, cmap="Blues", vmin=0, vmax=confusion.sum(axis=1).max())
     for (r, c), value in np.ndenumerate(confusion):
         axes[1].text(c, r, str(value), ha="center", va="center",

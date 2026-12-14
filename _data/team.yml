@@ -1,6 +1,8 @@
 # Review date: 2026-12-13 (America/New_York).
 # History cutoff: a28e9331f45aaf81c8760f1213783d41ffaffcd0, committed 2026-12-07.
 # Public profiles render only name, areas, and contribution text.
+# Demo credit added for final submission, confirmed by the user and commit edd1fbd.
+# Finalization and website-update credit confirmed by the user on 2026-12-13.
 - name: Ethan Kocheril
   areas: "Research and experimental exploration"
   contributions:
@@ -24,6 +26,9 @@
       basis: repository_supported_and_documented
       evidence: [d487f61, 80ab312, e73d562]
       evidence_note: "Initial site development is distinct from the later Michigan redesign."
+    - text: "Prepared the offline Python demo, sample faces, and provenance documentation for the submission."
+      basis: contributor_confirmed_and_repository_supported
+      evidence: [edd1fbd]
 - name: Zhirui Wang
   areas: "Data preparation, fusion experiments, and website integration"
   contributor_confirmation:
@@ -48,6 +53,9 @@
   contributor_confirmation:
     received_on: "2026-12-03"
     source: "Explicit contributor-confirmed statement supplied in the final website refinement brief."
+  finalization_confirmation:
+    received_on: "2026-12-13"
+    source: "The contributor confirmed project finalization and website updates in this conversation."
   documented_assignments:
     scope: "Dataset selection and processing; collaborative experimental work."
     evidence: [80ab312]
@@ -60,9 +68,12 @@
       basis: contributor_confirmed
       corroborating_commits: [8e23c62]
       evidence_note: "Credit is for the engineering architecture; relocating existing algorithms does not imply originally implementing every experiment."
-    - text: "Designed and built the Michigan-inspired website and charts."
+    - text: "Designed, built, and updated the Michigan-inspired website and charts."
       basis: contributor_confirmed
-      corroborating_commits: [fedaf66]
+      corroborating_commits: [fedaf66, 9b2f093]
+    - text: "Completed final project documentation, reproducibility checks, and submission packaging."
+      basis: contributor_confirmed
+      corroborating_commits: [9b2f093]
   unresolved_questions:
     - "The contributor confirmed the work, not an exclusive ownership claim or a complete Git-account mapping."
     - "Current refinement work and AI-assisted consolidation are not attributed from Git credentials."

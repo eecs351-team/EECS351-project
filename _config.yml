@@ -49,6 +49,7 @@ exclude:
   - src/
   - tests/
   - demo.py
+  - demo/
   - requirements.txt
   - datasets/
   - data/
@@ -63,3 +64,5 @@ exclude:
   - vendor/
   - node_modules/
   - scripts/
+  - submission/
+  - .bundle/

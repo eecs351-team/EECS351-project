@@ -26,7 +26,7 @@ def classifier_and_grid(name: str, n_inputs: int, seed: int):
         return (LinearSVC(max_iter=20000, random_state=seed),
                 {"C": np.logspace(-4, 0, 5)})
     if name == "svm_rbf":
-        # gamma relative to 1/n_inputs, the "scale" default for standardized data.
+        # gamma relative to 1/n_inputs
         return (SVC(kernel="rbf"),
                 {"C": [0.1, 1.0, 10.0, 100.0],
                  "gamma": [g / n_inputs for g in (0.01, 0.1, 1.0, 10.0)]})

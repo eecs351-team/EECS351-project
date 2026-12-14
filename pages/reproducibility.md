@@ -6,6 +6,34 @@ description: "Prepare the data, run six existing workflows, and inspect the orig
 ---
 <span id="reproducibility" class="legacy-anchor" aria-hidden="true"></span>
 
+## Quick offline demo for grading
+{: #quick-demo }
+
+The submission ZIP includes `demo/run_demo.py` and **10 sample JPEG faces
+(5 REAL + 5 FAKE, about 295 KB)**. After installing the requirements, run from
+the extracted project folder:
+
+```bash
+python -m pip install -r requirements.txt
+python demo/run_demo.py
+```
+
+The demo computes the project's FFT/DCT/DWT and residual features, prints a
+feature table, and saves `demo/output/demo_output.png`. Open the PNG to see the
+image, spectrum, residual, and feature comparisons. No full dataset download,
+API key, or model checkpoint is needed. Installation needs internet; execution
+uses local files only.
+
+Accuracies printed afterward come from the saved full-run CSVs; they are not
+new predictions on the 10 samples. The demo does not train a model.
+[Demo source, instructions, sample provenance, and saved preview](https://github.com/eecs351-team/EECS351-project/tree/main/demo).
+The older root `demo.py` requires external CIFAKE data and is a different entry point.
+
+The full 140,000-image face dataset and 120,000-image CIFAKE dataset are omitted
+from the submission because of their size. Full experiments require the original
+data linked on the [Datasets page](datasets.md); saved result tables, figures,
+metadata, and the small demo dataset are included.
+
 ## Environment setup
 
 Use Python 3.10+ and the repository's existing requirements. Create and activate
@@ -64,8 +92,8 @@ evaluation, and visualization modules support the six experiment entry points.
 
 <h2 id="testing-and-validation">{% include icon.html name="shield-check" %} Testing and validation</h2>
 
-The current suite contains **63 tests**,
-including synthetic residual checks and frozen numerical regressions.
+The suite covers synthetic DSP and residual checks, model and export integration,
+website data consistency, and frozen numerical regressions.
 
 ```bash
 python -m unittest discover -s tests -v
