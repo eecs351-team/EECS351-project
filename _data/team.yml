@@ -1,5 +1,5 @@
-# Review date: 2026-12-03 (America/New_York).
-# History cutoff: 0859f03a7d3fd7c500f2392341d7cc61e9bf8790, committed 2026-12-03.
+# Review date: 2026-12-13 (America/New_York).
+# History cutoff: a28e9331f45aaf81c8760f1213783d41ffaffcd0, committed 2026-12-07.
 # Public profiles render only name, areas, and contribution text.
 - name: Ethan Kocheril
   areas: "Research and experimental exploration"
@@ -25,16 +25,24 @@
       evidence: [d487f61, 80ab312, e73d562]
       evidence_note: "Initial site development is distinct from the later Michigan redesign."
 - name: Zhirui Wang
-  areas: "Data preparation and experiments"
+  areas: "Data preparation, fusion experiments, and website integration"
+  contributor_confirmation:
+    received_on: "2026-12-13"
+    source: "Explicit request to credit Zhirui Wang with the improved fusion and website integration work."
   contributions:
     - text: "Contributed to dataset selection and processing."
       basis: documented_assignment
       evidence: [80ab312]
-    - text: "Contributed collaborative experimental work."
-      basis: documented_assignment
-      evidence: [80ab312]
+    - text: "Developed the improved spectral-residual fusion and disjoint-holdout evaluation."
+      basis: contributor_confirmed
+      corroborating_commits: [6a7d898]
+      evidence_note: "The contributor request establishes attribution; the commit corroborates the combined research scope rather than Git-account mapping."
+    - text: "Integrated the improved fusion workflow and results into the project website."
+      basis: contributor_confirmed
+      corroborating_commits: [a28e933]
+      evidence_note: "The request establishes attribution for the presentation work; the commit corroborates the website scope."
   unresolved_questions:
-    - "Additional individual workflow ownership is not established by the available history."
+    - "Individual ownership of the remaining original workflows is not established by the available history."
 - name: Ziyi Xie
   areas: "DSP, software architecture, and website development"
   contributor_confirmation:
